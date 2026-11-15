@@ -1,14 +1,15 @@
 
 from flask import Flask, render_template, request, session, redirect, url_for
 import secrets
+import json
+import urllib.request
+import urllib.error
 from pymongo import MongoClient
 from dotenv import load_dotenv
 from werkzeug.security import generate_password_hash, check_password_hash
 from bson.objectid import ObjectId
 import os
 import re
-import smtplib
-from email.message import EmailMessage
 
 # ============================================================
 # LOAD ENVIRONMENT VARIABLES
@@ -43,7 +44,7 @@ def inject_csrf_token():
 mongo_uri = os.getenv("MONGO_URI")
 
 if not mongo_uri:
-    raise RuntimeError("MONGO_URI is missing. Please configure it in your .env file.")
+    raise RuntimeError("MONGO_URI is missing. Please configure it.")
 
 client = MongoClient(mongo_uri, serverSelectionTimeoutMS=10000)
 
@@ -73,34 +74,34 @@ def normalize_doctor_name(name):
 
 
 # ============================================================
-# EMAIL NOTIFICATION HELPER
+# RESEND EMAIL NOTIFICATION HELPER
 # ============================================================
 def send_appointment_status_email(appointment_record, status):
-    """Email the patient after a doctor accepts or rejects an appointment."""
+    """Send appointment status email using Resend API."""
+
+    api_key = os.getenv("RESEND_API_KEY")
+    sender = os.getenv("RESEND_FROM_EMAIL")
+
+    if not api_key or not sender:
+        print(
+            "Appointment email not sent: "
+            "RESEND_API_KEY or RESEND_FROM_EMAIL is missing."
+        )
+        return False
 
     try:
         patient = users.find_one({
             "_id": ObjectId(appointment_record["user_id"])
         })
-    except Exception:
-        patient = None
+    except Exception as e:
+        print("Unable to find patient for email:", e)
+        return False
 
     if not patient or not patient.get("email"):
         print("Appointment email not sent: patient email not found.")
         return False
 
-    smtp_server = os.getenv("MAIL_SERVER", "smtp.gmail.com")
-    smtp_port = int(os.getenv("MAIL_PORT", "587"))
-    smtp_username = os.getenv("MAIL_USERNAME")
-    smtp_password = os.getenv("MAIL_PASSWORD")
-    sender = os.getenv("MAIL_DEFAULT_SENDER") or smtp_username
-
-    if not smtp_username or not smtp_password or not sender:
-        print(
-            "Appointment email not sent: configure MAIL_USERNAME, "
-            "MAIL_PASSWORD, and MAIL_DEFAULT_SENDER in .env."
-        )
-        return False
+    patient_email = patient["email"].strip()
 
     patient_name = patient.get(
         "name",
@@ -112,57 +113,80 @@ def send_appointment_status_email(appointment_record, status):
     appointment_time = appointment_record.get("time", "Not specified")
 
     if status == "Accepted":
-        subject = "Your Mediverse Appointment Has Been Accepted"
+        subject = "Your MediVerse Appointment Has Been Accepted"
 
         message_text = (
             f"Dear {patient_name},\n\n"
-            f"Good news! Your appointment has been accepted by Dr. {doctor_name}.\n\n"
+            f"Good news! Your appointment has been accepted "
+            f"by Dr. {doctor_name}.\n\n"
             f"Appointment Date: {appointment_date}\n"
             f"Appointment Time: {appointment_time}\n"
             "Status: Accepted\n\n"
-            "Thank you for choosing Mediverse.\n"
-            "Mediverse Healthcare Team"
+            "Thank you for choosing MediVerse.\n"
+            "MediVerse Healthcare Team"
         )
 
     else:
-        subject = "Update on Your Mediverse Appointment"
+        subject = "Update on Your MediVerse Appointment"
 
         message_text = (
             f"Dear {patient_name},\n\n"
-            f"We are sorry to inform you that your appointment request "
+            f"We are sorry to inform you that your appointment "
             f"with Dr. {doctor_name} has been rejected.\n\n"
             f"Appointment Date: {appointment_date}\n"
             f"Appointment Time: {appointment_time}\n"
             "Status: Rejected\n\n"
-            "You may log in to Mediverse to book another appointment.\n"
-            "Mediverse Healthcare Team"
+            "You may log in to MediVerse to book another appointment.\n"
+            "MediVerse Healthcare Team"
         )
 
-    email_message = EmailMessage()
-    email_message["Subject"] = subject
-    email_message["From"] = sender
-    email_message["To"] = patient["email"]
-    email_message.set_content(message_text)
+    email_data = {
+        "from": sender,
+        "to": [patient_email],
+        "subject": subject,
+        "text": message_text
+    }
+
+    request_data = json.dumps(email_data).encode("utf-8")
+
+    email_request = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=request_data,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "MediVerse/1.0",
+            "Accept": "application/json"
+       },
+    )
 
     try:
-        with smtplib.SMTP(
-            smtp_server,
-            smtp_port,
+        print("Resend URL:", email_request.full_url)
+        with urllib.request.urlopen(
+            email_request,
             timeout=20
-        ) as server:
+        ) as response:
 
-            server.ehlo()
-            server.starttls()
-            server.ehlo()
-            server.login(smtp_username, smtp_password)
-            server.send_message(email_message)
+            response_data = json.loads(
+                response.read().decode("utf-8")
+            )
 
+            print(
+                f"Appointment {status.lower()} email accepted by "
+                f"Resend for {patient_email}. "
+                f"Email ID: {response_data.get('id')}"
+            )
+
+            return True
+
+    except urllib.error.HTTPError as e:
+        error_details = e.read().decode("utf-8", errors="replace")
         print(
-            f"Appointment {status.lower()} email sent to "
-            f"{patient['email']}"
+            "Resend email API error:",
+            e.code,
+            error_details
         )
-
-        return True
+        return False
 
     except Exception as e:
         print("Appointment email sending failed:", e)
@@ -218,7 +242,6 @@ def register():
         user_result = users.insert_one(user_data)
 
         if role == "doctor":
-
             doctors.update_one(
                 {"user_id": str(user_result.inserted_id)},
                 {
@@ -730,7 +753,6 @@ def appointment():
         else:
 
             try:
-
                 appointments.insert_one({
                     "patient_name": patient_name,
                     "phone": phone,
@@ -748,9 +770,7 @@ def appointment():
                 success = "Appointment booked successfully!"
 
             except Exception as e:
-
                 print("Appointment booking error:", e)
-
                 error = (
                     "Unable to book the appointment. "
                     "Please try again."
@@ -794,7 +814,6 @@ def cancel_appointment(appointment_id):
         return redirect(url_for("login"))
 
     try:
-
         appointments.update_one(
             {
                 "_id": ObjectId(appointment_id),
@@ -876,7 +895,6 @@ def update_appointment(appointment_id, status):
     if session.get("role") != "doctor":
         return "Access denied!", 403
 
-    # CSRF TOKEN VERIFICATION
     submitted_token = request.form.get("csrf_token")
     session_token = session.get("csrf_token")
 
@@ -969,7 +987,6 @@ def update_appointment(appointment_id, status):
     except Exception as e:
 
         print("Appointment update error:", e)
-
         return "Unable to update appointment."
 
     return redirect(url_for("doctor_appointments"))
@@ -1079,7 +1096,6 @@ def delete_user(user_id):
         return "Admin cannot delete their own account!"
 
     try:
-
         users.delete_one({
             "_id": ObjectId(user_id)
         })

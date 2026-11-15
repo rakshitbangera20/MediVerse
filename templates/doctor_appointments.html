@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -215,15 +216,22 @@
             margin-top: 20px;
         }
 
+        .button-container form {
+            flex: 1;
+        }
+
         .accept-btn,
         .reject-btn {
             display: inline-block;
+            width: 100%;
             padding: 11px 18px;
             color: white;
             text-decoration: none;
+            border: none;
             border-radius: 9px;
             font-weight: bold;
             font-size: 14px;
+            cursor: pointer;
             transition: 0.2s;
         }
 
@@ -270,6 +278,21 @@
         .no-appointment p {
             color: #78898d;
             font-size: 14px;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            color: #087f8c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
         }
 
         /* ================= FOOTER ================= */
@@ -324,6 +347,10 @@
                 flex-direction: column;
             }
 
+            .button-container form {
+                width: 100%;
+            }
+
             .accept-btn,
             .reject-btn {
                 text-align: center;
@@ -335,7 +362,6 @@
     </style>
 
 </head>
-
 
 <body>
 
@@ -352,7 +378,6 @@
         </a>
 
     </header>
-
 
     <!-- MAIN -->
 
@@ -375,7 +400,6 @@
             </p>
 
         </div>
-
 
         <div class="appointment-container">
 
@@ -407,7 +431,6 @@
 
                         </div>
 
-
                         <!-- APPOINTMENT DETAILS -->
 
                         <div class="details-grid">
@@ -424,7 +447,6 @@
 
                             </div>
 
-
                             <div class="detail-box">
 
                                 <span class="detail-label">
@@ -436,7 +458,6 @@
                                 </span>
 
                             </div>
-
 
                             <div class="detail-box">
 
@@ -450,7 +471,6 @@
 
                             </div>
 
-
                             <div class="detail-box">
 
                                 <span class="detail-label">
@@ -462,7 +482,6 @@
                                 </span>
 
                             </div>
-
 
                             <div class="detail-box">
 
@@ -477,7 +496,6 @@
                             </div>
 
                         </div>
-
 
                         <!-- STATUS -->
 
@@ -525,29 +543,51 @@
 
                         </div>
 
-
                         <!-- ACCEPT / REJECT -->
 
                         {% if appointment.status == "Booked" %}
 
                             <div class="button-container">
 
-                                <a
-                                    href="{{ url_for('update_appointment', appointment_id=appointment._id, status='Accepted') }}"
-                                    class="accept-btn"
-                                    onclick="return confirm('Accept this appointment?');"
-                                >
-                                    ✓ Accept Appointment
-                                </a>
+                                <!-- ACCEPT FORM -->
 
-
-                                <a
-                                    href="{{ url_for('update_appointment', appointment_id=appointment._id, status='Rejected') }}"
-                                    class="reject-btn"
-                                    onclick="return confirm('Reject this appointment?');"
+                                <form
+                                    action="{{ url_for('update_appointment', appointment_id=appointment._id, status='Accepted') }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Accept this appointment?');"
                                 >
-                                    ✕ Reject Appointment
-                                </a>
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token }}"
+                                    >
+
+                                    <button type="submit" class="accept-btn">
+                                        ✓ Accept Appointment
+                                    </button>
+
+                                </form>
+
+                                <!-- REJECT FORM -->
+
+                                <form
+                                    action="{{ url_for('update_appointment', appointment_id=appointment._id, status='Rejected') }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Reject this appointment?');"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token }}"
+                                    >
+
+                                    <button type="submit" class="reject-btn">
+                                        ✕ Reject Appointment
+                                    </button>
+
+                                </form>
 
                             </div>
 
@@ -579,7 +619,6 @@
 
         </div>
 
-
         <!-- BACK TO DASHBOARD -->
 
         <a href="/dashboard" class="back-btn">
@@ -588,13 +627,11 @@
 
     </main>
 
-
     <!-- FOOTER -->
 
     <footer>
         © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
     </footer>
-
 
 </body>
 </html>

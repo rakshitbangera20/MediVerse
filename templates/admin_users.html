@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users | MediVerse Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #17373d;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 25px;
+        }
+
+        .admin-badge {
+            background: #0aa6a6;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            color: white;
+            background: #dc3545;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #bb2d3b;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            color: #20363b;
+        }
+
+        .page-header p {
+            color: #667b80;
+            margin-top: 7px;
+            font-size: 15px;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            background: #087f8c;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .dashboard-btn:hover {
+            background: #066b75;
+        }
+
+        /* =========================
+           USER COUNT
+        ========================= */
+
+        .user-count {
+            background: white;
+            border: 1px solid #e1edef;
+            border-left: 5px solid #0aa6a6;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px rgba(32,54,59,0.06);
+        }
+
+        .count-label {
+            color: #667b80;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .user-count strong {
+            font-size: 28px;
+            color: #087f8c;
+        }
+
+        /* =========================
+           TABLE CARD
+        ========================= */
+
+        .table-card {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 16px;
+            box-shadow: 0 7px 22px rgba(32,54,59,0.07);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid #e6eff1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-header-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #edf9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .table-header h2 {
+            font-size: 18px;
+            color: #20363b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        thead {
+            background: #17373d;
+            color: white;
+        }
+
+        th {
+            padding: 15px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 15px 16px;
+            border-bottom: 1px solid #e8eff0;
+            font-size: 14px;
+            color: #43595e;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f7fcfc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .user-name {
+            color: #20363b;
+            font-weight: bold;
+        }
+
+        .email {
+            color: #5d7479;
+        }
+
+        .phone {
+            color: #5d7479;
+        }
+
+        /* =========================
+           ROLE BADGES
+        ========================= */
+
+        .role {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .role-patient {
+            background: #e5f6f7;
+            color: #087f8c;
+        }
+
+        .role-doctor {
+            background: #e7f7ee;
+            color: #198754;
+        }
+
+        .role-admin {
+            background: #eeeafd;
+            color: #6f42c1;
+        }
+
+        .role-hospital {
+            background: #fdebec;
+            color: #c0394b;
+        }
+
+        /* =========================
+           DELETE BUTTON
+        ========================= */
+
+        .delete-btn {
+            border: none;
+            background: #dc3545;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #bb2d3b;
+            transform: translateY(-1px);
+        }
+
+        .protected-btn {
+            background: #e8eef0;
+            color: #63777c;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+            text-align: center;
+            padding: 65px 20px;
+            color: #71868b;
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #edf9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .empty h2 {
+            color: #30494e;
+            margin-bottom: 8px;
+            font-size: 21px;
+        }
+
+        .empty p {
+            font-size: 14px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            color: #71868b;
+            font-size: 13px;
+            padding: 30px 15px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 15px 4%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .admin-badge {
+                display: none;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .dashboard-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .table-header {
+                padding: 16px;
+            }
+
+            .user-count {
+                padding: 16px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">🏥</span>
+        MediVerse
+        <span class="admin-badge">ADMIN</span>
+    </div>
+
+    <div>
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+            Logout
+        </a>
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>👥 User Management</h1>
+
+            <p>
+                View and manage all registered MediVerse users.
+            </p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- USER COUNT -->
+
+    <div class="user-count">
+
+        <div class="count-label">
+            Total Registered Users
+        </div>
+
+        <strong>
+            {{ users|length }}
+        </strong>
+
+    </div>
+
+
+    <!-- USERS TABLE -->
+
+    <div class="table-card">
+
+        {% if users %}
+
+        <div class="table-header">
+
+            <div class="table-header-icon">
+                👥
+            </div>
+
+            <h2>Registered Users</h2>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+                        <td>
+                            <span class="user-name">
+                                {{ user.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="email">
+                                {{ user.email }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="phone">
+                                {{ user.phone }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            {% if user.role == "patient" %}
+
+                                <span class="role role-patient">
+                                    Patient
+                                </span>
+
+                            {% elif user.role == "doctor" %}
+
+                                <span class="role role-doctor">
+                                    Doctor
+                                </span>
+
+                            {% elif user.role == "admin" %}
+
+                                <span class="role role-admin">
+                                    Admin
+                                </span>
+
+                            {% elif user.role == "hospital" %}
+
+                                <span class="role role-hospital">
+                                    Hospital
+                                </span>
+
+                            {% else %}
+
+                                <span class="role role-patient">
+                                    {{ user.role }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if user._id|string != session["user_id"] %}
+
+                                <button
+                                    class="delete-btn"
+                                    onclick="confirmDelete('{{ user._id }}', '{{ user.name }}')"
+                                >
+                                    🗑 Delete
+                                </button>
+
+                            {% else %}
+
+                                <span class="protected-btn">
+                                    🔒 Current Admin
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                👥
+            </div>
+
+            <h2>No Users Found</h2>
+
+            <p>
+                There are currently no registered users.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    © 2026 MediVerse — Smart Healthcare & Emergency Assistance Platform
+
+</footer>
+
+
+<!-- =========================
+     DELETE CONFIRMATION
+========================= -->
+
+<script>
+
+function confirmDelete(userId, userName) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete user:\n\n" +
+        userName +
+        "\n\nThis action cannot be undone."
+    );
+
+    if (confirmed) {
+
+        window.location.href =
+            "/delete-user/" + userId;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

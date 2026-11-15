@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - MediVerse</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+            min-height: 100vh;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: linear-gradient(135deg, #063f46, #087f8c);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .admin-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-left: 9px;
+            vertical-align: middle;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            color: white;
+            background: #dc3545;
+            padding: 9px 17px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #b02a37;
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        /* ================= WELCOME ================= */
+
+        .welcome {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(8, 127, 140, 0.20);
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            font-size: 15px;
+            opacity: 0.92;
+            line-height: 1.6;
+        }
+
+        /* ================= STAT CARDS ================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 15px;
+            border: 1px solid #e1edef;
+            box-shadow: 0 6px 20px rgba(15, 70, 75, 0.06);
+            transition: 0.2s;
+            border-top: 4px solid #087f8c;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 70, 75, 0.10);
+        }
+
+        .stat-icon {
+            font-size: 27px;
+            margin-bottom: 11px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            color: #087f8c;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #64777b;
+            font-size: 14px;
+        }
+
+        /* ================= SECTION ================= */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid #e1edef;
+            box-shadow: 0 6px 20px rgba(15, 70, 75, 0.06);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .section-title h2 {
+            color: #087f8c;
+            font-size: 21px;
+        }
+
+        .view-all {
+            text-decoration: none;
+            background: #087f8c;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .view-all:hover {
+            background: #066d77;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e8eff0;
+            font-size: 13px;
+        }
+
+        tr:hover td {
+            background: #f8fcfc;
+        }
+
+        .patient {
+            font-weight: bold;
+            color: #263f44;
+        }
+
+        .doctor {
+            color: #087f8c;
+            font-weight: 600;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .booked {
+            background: #e5f7f8;
+            color: #087f8c;
+        }
+
+        .accepted {
+            background: #e7f6ed;
+            color: #198754;
+        }
+
+        .rejected {
+            background: #fdecec;
+            color: #dc3545;
+        }
+
+        .cancelled {
+            background: #edf0f1;
+            color: #536267;
+        }
+
+        /* ================= ADMIN ACTIONS ================= */
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .action-card {
+            text-decoration: none;
+            background: #f8fcfc;
+            border: 1px solid #e1edef;
+            padding: 24px;
+            border-radius: 14px;
+            transition: 0.2s;
+            color: #20363b;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            border-color: #0aa6a6;
+            box-shadow: 0 8px 22px rgba(8, 127, 140, 0.10);
+        }
+
+        .action-icon {
+            font-size: 31px;
+            margin-bottom: 12px;
+        }
+
+        .action-card h3 {
+            color: #087f8c;
+            margin-bottom: 7px;
+            font-size: 18px;
+        }
+
+        .action-card p {
+            color: #687b7f;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #17373d;
+            color: #c9d9dc;
+            text-align: center;
+            padding: 22px 10px;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1100px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .admin-badge {
+                display: none;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            .section-title {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .view-all {
+                width: 100%;
+                text-align: center;
+            }
+
+            .logout-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            🏥 MediVerse
+
+            <span class="admin-badge">
+                ADMIN PANEL
+            </span>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-btn"
+        >
+            Logout
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+
+
+        <!-- ================= WELCOME ================= -->
+
+        <div class="welcome">
+
+            <h1>
+                Welcome, {{ name }} 👋
+            </h1>
+
+            <p>
+                Manage users, doctors, hospitals, donors and appointments
+                from your MediVerse administration panel.
+            </p>
+
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <div class="stats-grid">
+
+
+            <!-- USERS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    👥
+                </div>
+
+                <h3>
+                    {{ total_users }}
+                </h3>
+
+                <p>
+                    Total Users
+                </p>
+
+            </div>
+
+
+            <!-- DOCTORS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    👨‍⚕️
+                </div>
+
+                <h3>
+                    {{ total_doctors }}
+                </h3>
+
+                <p>
+                    Total Doctors
+                </p>
+
+            </div>
+
+
+            <!-- HOSPITALS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏥
+                </div>
+
+                <h3>
+                    {{ total_hospitals }}
+                </h3>
+
+                <p>
+                    Total Hospitals
+                </p>
+
+            </div>
+
+
+            <!-- DONORS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🩸
+                </div>
+
+                <h3>
+                    {{ total_donors }}
+                </h3>
+
+                <p>
+                    Blood Donors
+                </p>
+
+            </div>
+
+
+            <!-- APPOINTMENTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📅
+                </div>
+
+                <h3>
+                    {{ total_appointments }}
+                </h3>
+
+                <p>
+                    Appointments
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RECENT APPOINTMENTS ================= -->
+
+        <div class="section">
+
+            <div class="section-title">
+
+                <h2>
+                    📅 Recent Appointments
+                </h2>
+
+                <a
+                    href="{{ url_for('admin_appointments') }}"
+                    class="view-all"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                {% if recent_appointments %}
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Specialization</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for appointment in recent_appointments %}
+
+                                <tr>
+
+                                    <td>
+                                        <span class="patient">
+                                            {{ appointment.patient_name }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="doctor">
+                                            Dr. {{ appointment.doctor_name }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {{ appointment.specialization }}
+                                    </td>
+
+                                    <td>
+                                        {{ appointment.date }}
+                                    </td>
+
+                                    <td>
+                                        {{ appointment.time }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if appointment.status == "Booked" %}
+
+                                            <span class="status booked">
+                                                🔵 Booked
+                                            </span>
+
+                                        {% elif appointment.status == "Accepted" %}
+
+                                            <span class="status accepted">
+                                                🟢 Accepted
+                                            </span>
+
+                                        {% elif appointment.status == "Rejected" %}
+
+                                            <span class="status rejected">
+                                                🔴 Rejected
+                                            </span>
+
+                                        {% elif appointment.status == "Cancelled" %}
+
+                                            <span class="status cancelled">
+                                                ⚫ Cancelled
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status cancelled">
+                                                {{ appointment.status }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                {% else %}
+
+                    <p style="
+                        text-align: center;
+                        padding: 35px;
+                        color: #64777b;
+                    ">
+                        📅 No appointments available yet.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= ADMIN MANAGEMENT ================= -->
+
+        <div class="section">
+
+            <div class="section-title">
+
+                <h2>
+                    ⚙️ Admin Management
+                </h2>
+
+            </div>
+
+
+            <div class="actions-grid">
+
+
+                <!-- USERS -->
+
+                <a
+                    href="{{ url_for('admin_users') }}"
+                    class="action-card"
+                >
+
+                    <div class="action-icon">
+                        👥
+                    </div>
+
+                    <h3>
+                        Manage Users
+                    </h3>
+
+                    <p>
+                        View registered users and remove unwanted
+                        user accounts from the system.
+                    </p>
+
+                </a>
+
+
+                <!-- DOCTORS -->
+
+                <a
+                    href="{{ url_for('admin_doctors') }}"
+                    class="action-card"
+                >
+
+                    <div class="action-icon">
+                        👨‍⚕️
+                    </div>
+
+                    <h3>
+                        Manage Doctors
+                    </h3>
+
+                    <p>
+                        View doctor profiles, search doctors and
+                        remove doctor records when required.
+                    </p>
+
+                </a>
+
+
+                <!-- HOSPITALS -->
+
+                <a
+                    href="{{ url_for('admin_hospitals') }}"
+                    class="action-card"
+                >
+
+                    <div class="action-icon">
+                        🏥
+                    </div>
+
+                    <h3>
+                        Manage Hospitals
+                    </h3>
+
+                    <p>
+                        View hospital information, search hospitals
+                        and manage registered hospital records.
+                    </p>
+
+                </a>
+
+
+                <!-- DONORS -->
+
+                <a
+                    href="{{ url_for('admin_donors') }}"
+                    class="action-card"
+                >
+
+                    <div class="action-icon">
+                        🩸
+                    </div>
+
+                    <h3>
+                        Manage Blood Donors
+                    </h3>
+
+                    <p>
+                        View blood donor information, search donors
+                        and manage donor records.
+                    </p>
+
+                </a>
+
+
+                <!-- APPOINTMENTS -->
+
+                <a
+                    href="{{ url_for('admin_appointments') }}"
+                    class="action-card"
+                >
+
+                    <div class="action-icon">
+                        📅
+                    </div>
+
+                    <h3>
+                        Manage Appointments
+                    </h3>
+
+                    <p>
+                        View all appointments, search by patient or
+                        doctor, filter status and delete appointments.
+                    </p>
+
+                </a>
+
+
+                <!-- MAP -->
+
+                <a
+                    href="{{ url_for('map') }}"
+                    class="action-card"
+                >
+
+                    <div class="action-icon">
+                        🗺️
+                    </div>
+
+                    <h3>
+                        Healthcare Map
+                    </h3>
+
+                    <p>
+                        View doctors, hospitals and blood donors
+                        on the interactive MediVerse map.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 MediVerse |
+        Smart Healthcare & Emergency Assistance Platform
+
+    </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVerse | Book Appointment</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: white;
+            color: #087f8c;
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #e9ffff;
+            transform: translateY(-1px);
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 90%;
+            max-width: 720px;
+            margin: 45px auto;
+        }
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #e5f8f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            color: #17373d;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6b7f84;
+            font-size: 15px;
+        }
+
+        /* ================= FORM CARD ================= */
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #e1edef;
+            box-shadow: 0 10px 30px rgba(20, 90, 100, 0.08);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #087f8c;
+            margin-bottom: 22px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e7f0f1;
+        }
+
+        /* ================= SUCCESS / ERROR MESSAGE ================= */
+
+        .message-box {
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #eafaf1;
+            color: #1b7f4b;
+            border: 1px solid #b9e6cc;
+        }
+
+        .error-message {
+            background: #fff1f1;
+            color: #c62828;
+            border: 1px solid #f3b5b5;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #30484d;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d8e5e7;
+            border-radius: 9px;
+            font-size: 14px;
+            background: #fbfefe;
+            color: #20363b;
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #9aaeb2;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0aa6a6;
+            box-shadow: 0 0 0 3px rgba(10, 166, 166, 0.10);
+            background: white;
+        }
+
+        /* ================= DOCTOR SECTION ================= */
+
+        .doctor-box {
+            background: #edf9fa;
+            border: 1px solid #d9eeee;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .doctor-box-title {
+            color: #087f8c;
+            font-weight: bold;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        /* ================= DATE & TIME ================= */
+
+        .date-time-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* ================= SUBMIT ================= */
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 8px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(8, 127, 140, 0.18);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(8, 127, 140, 0.25);
+        }
+
+        /* ================= INFO ================= */
+
+        .info-box {
+            margin-top: 20px;
+            background: #f5fbfc;
+            border: 1px solid #dfeef0;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #547077;
+            line-height: 1.5;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            margin-top: 50px;
+            background: #17373d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        footer p {
+            color: #c7d7da;
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .back-btn {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .form-card {
+                padding: 23px;
+                border-radius: 15px;
+            }
+
+            .page-icon {
+                width: 62px;
+                height: 62px;
+                font-size: 29px;
+            }
+
+            .date-time-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 MediVerse
+        </div>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back-btn"
+        >
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+
+        <div class="page-header">
+
+            <div class="page-icon">
+                📅
+            </div>
+
+            <h1>Book Doctor Appointment</h1>
+
+            <p>
+                Schedule an appointment with your selected doctor
+            </p>
+
+        </div>
+
+
+        <div class="form-card">
+
+
+            <!-- ================= SUCCESS MESSAGE ================= -->
+
+            {% if success %}
+
+            <div class="message-box success-message">
+
+                ✅ {{ success }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ================= ERROR MESSAGE ================= -->
+
+            {% if error %}
+
+            <div class="message-box error-message">
+
+                ⚠ {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="section-title">
+
+                📋 Appointment Details
+
+            </div>
+
+
+            <form method="POST">
+
+
+                <!-- PATIENT INFORMATION -->
+
+                <div class="form-group">
+
+                    <label>
+                        Patient Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="patient_name"
+                        placeholder="Enter patient name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DOCTOR INFORMATION -->
+
+                <div class="doctor-box">
+
+                    <div class="doctor-box-title">
+
+                        👨‍⚕️ Doctor Information
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Doctor Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="doctor_name"
+                            placeholder="Enter doctor name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div
+                        class="form-group"
+                        style="margin-bottom: 0;"
+                    >
+
+                        <label>
+                            Specialization
+                        </label>
+
+                        <input
+                            type="text"
+                            name="specialization"
+                            placeholder="Enter specialization"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATE & TIME -->
+
+                <div class="section-title">
+
+                    🕐 Appointment Schedule
+
+                </div>
+
+
+                <div class="date-time-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Appointment Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Appointment Time
+                        </label>
+
+                        <input
+                            type="time"
+                            name="time"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+
+                    📅 Book Appointment
+
+                </button>
+
+
+            </form>
+
+
+            <div class="info-box">
+
+                💡 Please check the doctor details, date and time
+                carefully before booking your appointment.
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

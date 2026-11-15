@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVerse | Hospital Registration</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: white;
+            color: #087f8c;
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #e9ffff;
+            transform: translateY(-1px);
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 90%;
+            max-width: 720px;
+            margin: 45px auto;
+        }
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #e5f8f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            color: #17373d;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6b7f84;
+            font-size: 15px;
+        }
+
+        /* ================= FORM CARD ================= */
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #e1edef;
+            box-shadow: 0 10px 30px rgba(20, 90, 100, 0.08);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #087f8c;
+            margin-bottom: 22px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e7f0f1;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #30484d;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d8e5e7;
+            border-radius: 9px;
+            font-size: 14px;
+            background: #fbfefe;
+            color: #20363b;
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #9aaeb2;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #0aa6a6;
+            box-shadow: 0 0 0 3px rgba(10, 166, 166, 0.10);
+            background: white;
+        }
+
+        /* ================= LOCATION ================= */
+
+        .location-box {
+            background: #f2fbfb;
+            border: 1px solid #d8eeee;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .location-box input {
+            background: white;
+        }
+
+        .location-btn {
+            width: 100%;
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .location-btn:hover {
+            background: #157347;
+            transform: translateY(-1px);
+        }
+
+        .location-status {
+            margin-top: 9px;
+            font-size: 13px;
+            color: #6b7f84;
+            text-align: center;
+        }
+
+        /* ================= EMERGENCY ================= */
+
+        .emergency-box {
+            background: #fff8f6;
+            border: 1px solid #f3dfd9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .emergency-box select {
+            background: white;
+        }
+
+        /* ================= SUBMIT ================= */
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 8px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(8, 127, 140, 0.18);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(8, 127, 140, 0.25);
+        }
+
+        /* ================= INFO ================= */
+
+        .info-box {
+            margin-top: 20px;
+            background: #edf9fa;
+            border: 1px solid #d9eeee;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #547077;
+            line-height: 1.5;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            margin-top: 50px;
+            background: #17373d;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        footer p {
+            color: #c7d7da;
+            font-size: 13px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .back-btn {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .form-card {
+                padding: 23px;
+                border-radius: 15px;
+            }
+
+            .page-icon {
+                width: 62px;
+                height: 62px;
+                font-size: 29px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 MediVerse
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+
+        <div class="page-header">
+
+            <div class="page-icon">
+                🏥
+            </div>
+
+            <h1>Hospital Registration</h1>
+
+            <p>
+                Register hospital details and emergency services
+            </p>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <div class="section-title">
+                🏥 Hospital Information
+            </div>
+
+
+            <form method="POST">
+
+
+                <!-- HOSPITAL NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Hospital Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter hospital name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Enter hospital phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CITY -->
+
+                <div class="form-group">
+
+                    <label>
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        name="city"
+                        placeholder="Example: Mumbai"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Hospital Address
+                    </label>
+
+                    <input
+                        type="text"
+                        name="address"
+                        placeholder="Enter complete hospital address"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="form-group">
+
+                    <label>
+                        📍 Exact Location
+                    </label>
+
+                    <div class="location-box">
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Latitude, Longitude"
+                            readonly
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="location-btn"
+                            onclick="getLocation()"
+                        >
+                            📍 Use My Current Location
+                        </button>
+
+                        <p
+                            id="locationStatus"
+                            class="location-status"
+                        >
+                            Click the button to detect your current location.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMERGENCY -->
+
+                <div class="form-group">
+
+                    <label>
+                        🚨 Emergency Availability
+                    </label>
+
+                    <div class="emergency-box">
+
+                        <select
+                            name="emergency"
+                            required
+                        >
+
+                            <option value="">
+                                Select Emergency Availability
+                            </option>
+
+                            <option value="Available">
+                                Available
+                            </option>
+
+                            <option value="Not Available">
+                                Not Available
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    ✅ Register Hospital
+                </button>
+
+            </form>
+
+
+            <div class="info-box">
+                💡 Make sure the hospital information and location
+                are accurate so users can easily find the hospital
+                during healthcare emergencies.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
+        </p>
+
+    </footer>
+
+
+    <!-- ================= LOCATION SCRIPT ================= -->
+
+    <script>
+
+        function getLocation() {
+
+            const locationInput =
+                document.getElementById("location");
+
+            const status =
+                document.getElementById("locationStatus");
+
+
+            if (!navigator.geolocation) {
+
+                status.innerHTML =
+                    "❌ Geolocation is not supported by your browser.";
+
+                return;
+            }
+
+
+            status.innerHTML =
+                "⏳ Detecting your current location...";
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+
+                    locationInput.value =
+                        latitude.toFixed(6) +
+                        ", " +
+                        longitude.toFixed(6);
+
+
+                    status.innerHTML =
+                        "✅ Location detected successfully!";
+
+                },
+
+
+                function(error) {
+
+                    status.innerHTML =
+                        "❌ Location access denied. Please allow location permission.";
+
+                }
+
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVerse - Smart Healthcare Assistance</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 16px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0, 100, 110, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-btn {
+            background: white;
+            color: #087f8c !important;
+            padding: 9px 18px;
+            border-radius: 8px;
+        }
+
+        .nav-btn:hover {
+            background: #eafafb;
+            opacity: 1 !important;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            width: 90%;
+            max-width: 1200px;
+            margin: 55px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #e5f8f9;
+            color: #087f8c;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            color: #17373d;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #087f8c;
+        }
+
+        .hero p {
+            color: #6b7f84;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(8, 127, 140, 0.2);
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: white;
+            color: #087f8c;
+            border: 1px solid #cfe3e5;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: #edf9fa;
+        }
+
+        /* ================= HERO CARD ================= */
+
+        .hero-card {
+            flex: 0 0 400px;
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 12px 35px rgba(0, 100, 110, 0.10);
+        }
+
+        .hero-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #e5f8f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero-card h3 {
+            color: #17373d;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .hero-card p {
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        .quick-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quick-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f2fbfb;
+            padding: 12px;
+            border-radius: 10px;
+            color: #31555b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ================= COMMON SECTION ================= */
+
+        .section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 80px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            color: #17373d;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #6b7f84;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        /* ================= SERVICES ================= */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(0, 100, 110, 0.07);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 100, 110, 0.12);
+        }
+
+        .service-icon {
+            width: 58px;
+            height: 58px;
+            background: #e5f8f9;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            color: #17373d;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #6b7f84;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .service-link {
+            color: #087f8c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .service-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= EMERGENCY ================= */
+
+        .emergency-section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 80px auto;
+        }
+
+        .emergency-box {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            border-radius: 22px;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            box-shadow: 0 12px 35px rgba(8, 127, 140, 0.18);
+        }
+
+        .emergency-content {
+            flex: 1;
+        }
+
+        .emergency-content h2 {
+            font-size: 31px;
+            margin-bottom: 15px;
+        }
+
+        .emergency-content p {
+            line-height: 1.7;
+            color: #e4f8f9;
+            max-width: 700px;
+        }
+
+        .emergency-icon {
+            font-size: 75px;
+        }
+
+        /* ================= HOW IT WORKS ================= */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 100, 110, 0.06);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #087f8c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            color: #17373d;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #6b7f84;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about-box {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0, 100, 110, 0.07);
+            text-align: center;
+        }
+
+        .about-box h2 {
+            color: #17373d;
+            margin-bottom: 15px;
+        }
+
+        .about-box p {
+            color: #6b7f84;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* ================= CTA ================= */
+
+        .cta {
+            width: 90%;
+            max-width: 1000px;
+            margin: 80px auto;
+            text-align: center;
+            background: #edf9fa;
+            border: 1px solid #d9eeee;
+            border-radius: 22px;
+            padding: 50px 30px;
+        }
+
+        .cta h2 {
+            color: #17373d;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #6b7f84;
+            margin-bottom: 25px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #17373d;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 70px;
+        }
+
+        footer h3 {
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #c7d7da;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-card {
+                width: 100%;
+                flex: auto;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .emergency-box {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .nav-links a:not(.nav-btn) {
+                display: none;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .hero {
+                margin-top: 35px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-card {
+                padding: 25px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                margin: 60px auto;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .emergency-box {
+                padding: 30px 22px;
+            }
+
+            .emergency-content h2 {
+                font-size: 26px;
+            }
+
+            .about-box {
+                padding: 28px 20px;
+            }
+
+            .cta {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 MediVerse
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#services">Services</a>
+
+            <a href="#about">About</a>
+
+            <a href="{{ url_for('login') }}" class="nav-btn">
+                Login
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🩺 Smart Healthcare Assistance
+            </div>
+
+            <h1>
+                Healthcare Assistance,
+                <span>All in One Place.</span>
+            </h1>
+
+            <p>
+                MediVerse is a smart healthcare and emergency assistance
+                platform that helps users find doctors, hospitals and blood
+                donors while also providing convenient appointment booking.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('register') }}" class="primary-btn">
+                    Create Account →
+                </a>
+
+                <a href="{{ url_for('login') }}" class="secondary-btn">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="hero-icon">
+                🏥
+            </div>
+
+            <h3>
+                Your Healthcare Companion
+            </h3>
+
+            <p>
+                Access important healthcare assistance through one simple
+                platform.
+            </p>
+
+            <div class="quick-list">
+
+                <div class="quick-item">
+                    🩺 Find Doctors
+                </div>
+
+                <div class="quick-item">
+                    🏥 Find Hospitals
+                </div>
+
+                <div class="quick-item">
+                    🩸 Find Blood Donors
+                </div>
+
+                <div class="quick-item">
+                    📅 Book Appointments
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <section class="section" id="services">
+
+        <div class="section-heading">
+
+            <h2>
+                Our Healthcare Services
+            </h2>
+
+            <p>
+                MediVerse brings together essential healthcare assistance
+                features in one convenient platform.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            <!-- Doctor -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🩺
+                </div>
+
+                <h3>
+                    Find a Doctor
+                </h3>
+
+                <p>
+                    Search for doctors based on specialization and city
+                    to find suitable healthcare professionals.
+                </p>
+
+                <a href="{{ url_for('search_doctor') }}" class="service-link">
+                    Search Doctor →
+                </a>
+
+            </div>
+
+
+            <!-- Hospital -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🏥
+                </div>
+
+                <h3>
+                    Find a Hospital
+                </h3>
+
+                <p>
+                    Search for hospitals based on city and access available
+                    hospital information.
+                </p>
+
+                <a href="{{ url_for('search_hospital') }}" class="service-link">
+                    Search Hospital →
+                </a>
+
+            </div>
+
+
+            <!-- Blood Donor -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    🩸
+                </div>
+
+                <h3>
+                    Find Blood Donor
+                </h3>
+
+                <p>
+                    Search for available blood donors using blood group and
+                    city information.
+                </p>
+
+                <a href="{{ url_for('search_donor') }}" class="service-link">
+                    Find Donor →
+                </a>
+
+            </div>
+
+
+            <!-- Appointment -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    📅
+                </div>
+
+                <h3>
+                    Book Appointment
+                </h3>
+
+                <p>
+                    Book an appointment with an available doctor by providing
+                    the required appointment details.
+                </p>
+
+                <a href="{{ url_for('appointment') }}" class="service-link">
+                    Book Now →
+                </a>
+
+            </div>
+
+
+            <!-- Donor -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    Become a Donor
+                </h3>
+
+                <p>
+                    Register your donor information and make yourself
+                    available to people who may need blood.
+                </p>
+
+                <a href="{{ url_for('donor') }}" class="service-link">
+                    Register as Donor →
+                </a>
+
+            </div>
+
+
+            <!-- Map -->
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    📍
+                </div>
+
+                <h3>
+                    Location Services
+                </h3>
+
+                <p>
+                    Use location-based services to explore healthcare
+                    resources through the MediVerse map.
+                </p>
+
+                <a href="{{ url_for('map') }}" class="service-link">
+                    Open Map →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= EMERGENCY ================= -->
+
+    <section class="emergency-section">
+
+        <div class="emergency-box">
+
+            <div class="emergency-content">
+
+                <h2>
+                    🚨 Healthcare Assistance When You Need
+                </h2>
+
+                <p>
+                    During healthcare emergencies, finding the right doctor,
+                    hospital or blood donor quickly can be difficult.
+                    MediVerse provides these services through a single
+                    platform to make healthcare assistance easier to access.
+                </p>
+
+            </div>
+
+            <div class="emergency-icon">
+                🚑
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <h2>
+                How MediVerse Works
+            </h2>
+
+            <p>
+                Getting started with MediVerse is simple.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <h3>
+                    Register
+                </h3>
+
+                <p>
+                    Create your MediVerse account and provide the required
+                    information.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <h3>
+                    Search
+                </h3>
+
+                <p>
+                    Find doctors, hospitals or blood donors according to
+                    your requirements.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <h3>
+                    Get Assistance
+                </h3>
+
+                <p>
+                    Book appointments, manage requests and access healthcare
+                    assistance through the platform.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="section" id="about">
+
+        <div class="section-heading">
+
+            <h2>
+                About MediVerse
+            </h2>
+
+        </div>
+
+        <div class="about-box">
+
+            <h2>
+                Smart Healthcare & Emergency Assistance
+            </h2>
+
+            <p>
+                MediVerse is designed to provide a centralized platform for
+                healthcare assistance. The system connects patients with
+                doctors, hospitals and blood donors. It also provides
+                appointment booking and location-based services, helping
+                users access important healthcare information through a
+                simple and user-friendly web application.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CTA ================= -->
+
+    <section class="cta">
+
+        <h2>
+            Ready to Get Started?
+        </h2>
+
+        <p>
+            Create your MediVerse account and explore the healthcare
+            assistance platform.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="primary-btn">
+            Create Account →
+        </a>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>
+            🏥 MediVerse
+        </h3>
+
+        <p>
+            Smart Healthcare and Emergency Assistance Platform
+        </p>
+
+        <p>
+            © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
+        </p>
+
+    </footer>
+
+</body>
+</html>

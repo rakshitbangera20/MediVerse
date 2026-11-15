@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVerse - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8f8ff, #f5fbff);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 560px;
+            display: flex;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Left Section */
+        .welcome-section {
+            width: 48%;
+            background: linear-gradient(145deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            top: -100px;
+            right: -100px;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            bottom: -90px;
+            left: -70px;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 17px;
+            line-height: 1.6;
+            opacity: 0.95;
+            max-width: 360px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .health-icon {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features {
+            margin-top: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin: 14px 0;
+            font-size: 15px;
+        }
+
+        .feature span {
+            margin-right: 10px;
+            font-size: 19px;
+        }
+
+        /* Right Section */
+        .login-section {
+            width: 52%;
+            padding: 55px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-title {
+            font-size: 32px;
+            color: #183b43;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: #718087;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        /* Login Error Message */
+        .error-message {
+            background: #fff1f1;
+            color: #c62828;
+            border: 1px solid #f3b5b5;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #304b52;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+            color: #7b949a;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 45px;
+            border: 1px solid #d8e4e7;
+            border-radius: 11px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.25s;
+            background: #fbfdfe;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #0a9da2;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(10, 157, 162, 0.10);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 17px;
+            color: #71878c;
+        }
+
+        .login-button {
+            width: 100%;
+            border: none;
+            padding: 15px;
+            margin-top: 5px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 6px 15px rgba(8, 127, 140, 0.22);
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 20px rgba(8, 127, 140, 0.28);
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #718087;
+        }
+
+        .register-text a {
+            color: #087f8c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        .secure-text {
+            text-align: center;
+            margin-top: 28px;
+            color: #8a999d;
+            font-size: 12px;
+        }
+
+        /* Mobile */
+        @media (max-width: 750px) {
+            .login-container {
+                max-width: 470px;
+                min-height: auto;
+            }
+
+            .welcome-section {
+                display: none;
+            }
+
+            .login-section {
+                width: 100%;
+                padding: 45px 30px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .login-section {
+                padding: 35px 22px;
+            }
+
+            .login-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+
+            <div class="health-icon">❤</div>
+
+            <div class="logo">MediVerse</div>
+
+            <p class="tagline">
+                A Smart Healthcare and Emergency Assistance Platform
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span>🩸</span>
+                    Find Blood Donors
+                </div>
+
+                <div class="feature">
+                    <span>👨‍⚕️</span>
+                    Discover Doctors
+                </div>
+
+                <div class="feature">
+                    <span>🏥</span>
+                    Find Nearby Hospitals
+                </div>
+
+                <div class="feature">
+                    <span>📅</span>
+                    Book Appointments
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Login Section -->
+        <div class="login-section">
+
+            <h2 class="login-title">
+                Welcome Back
+            </h2>
+
+            <p class="login-subtitle">
+                Login to continue to your MediVerse account.
+            </p>
+
+
+            <!-- Login Error Message -->
+            {% if error %}
+
+            <div class="error-message">
+                ⚠ {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- Login Form -->
+            <form method="POST">
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            id="toggleButton"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- Register -->
+            <p class="register-text">
+
+                Don't have an account?
+
+                <a href="/register">
+                    Register here
+                </a>
+
+            </p>
+
+
+            <!-- Security Message -->
+            <p class="secure-text">
+                🔐 Your account information is securely protected.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Password Toggle Script -->
+    <script>
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const toggleButton =
+                document.getElementById("toggleButton");
+
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                toggleButton.textContent = "🙈";
+
+            } else {
+
+                password.type = "password";
+
+                toggleButton.textContent = "👁";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>

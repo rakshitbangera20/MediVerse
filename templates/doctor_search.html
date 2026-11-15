@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVerse | Search Doctor</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #087f8c;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .back-nav {
+            text-decoration: none;
+            color: #087f8c;
+            background: #edf9fa;
+            border: 1px solid #d7eff1;
+            padding: 9px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .back-nav:hover {
+            background: #087f8c;
+            color: white;
+        }
+
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            width: 88%;
+            max-width: 1100px;
+            margin: 32px auto 0;
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            border-radius: 20px;
+            padding: 32px 38px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(8, 127, 140, 0.16);
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            right: -70px;
+            top: -120px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-label {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+
+        /* ================= SEARCH SECTION ================= */
+
+        .search-box {
+            width: 88%;
+            max-width: 900px;
+            margin: 28px auto;
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid #dfecee;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.055);
+        }
+
+        .search-title {
+            margin-bottom: 20px;
+        }
+
+        .search-title h2 {
+            color: #20363b;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .search-title p {
+            color: #74878b;
+            font-size: 13px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #304b52;
+            margin-bottom: 7px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #7b949a;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 45px;
+            padding: 0 13px 0 40px;
+            border: 1px solid #d8e4e7;
+            border-radius: 9px;
+            background: #fbfdfe;
+            color: #304b52;
+            font-size: 13px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #0a9da2;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(10, 157, 162, 0.10);
+        }
+
+        .search-btn {
+            height: 45px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 9px;
+            background: #087f8c;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .search-btn:hover {
+            background: #066b76;
+            transform: translateY(-1px);
+        }
+
+
+        /* ================= RESULTS ================= */
+
+        .doctor-container {
+            width: 88%;
+            max-width: 1100px;
+            margin: 38px auto;
+        }
+
+        .results-header {
+            margin-bottom: 20px;
+        }
+
+        .results-header h2 {
+            font-size: 23px;
+            color: #20363b;
+            margin-bottom: 5px;
+        }
+
+        .results-header p {
+            color: #74878b;
+            font-size: 13px;
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+
+        /* ================= DOCTOR CARD ================= */
+
+        .doctor-card {
+            background: white;
+            border: 1px solid #e0edef;
+            border-radius: 17px;
+            padding: 24px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.055);
+            transition: 0.25s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 11px 27px rgba(0, 0, 0, 0.09);
+            border-color: #c9e8ea;
+        }
+
+        .doctor-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .doctor-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: #edf9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .doctor-heading h2 {
+            color: #20363b;
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .specialization {
+            color: #087f8c;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+
+        /* ================= DOCTOR DETAILS ================= */
+
+        .doctor-details {
+            border-top: 1px solid #edf1f2;
+            padding-top: 15px;
+        }
+
+        .detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 11px 0;
+            font-size: 13px;
+        }
+
+        .detail-icon {
+            width: 24px;
+            color: #087f8c;
+            flex-shrink: 0;
+        }
+
+        .detail-label {
+            color: #7a8b8f;
+            min-width: 115px;
+        }
+
+        .detail-value {
+            color: #304b52;
+            font-weight: 500;
+        }
+
+        .available {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #e8f7ef;
+            color: #198754;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+
+        /* ================= BOOK BUTTON ================= */
+
+        .book-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            background: #087f8c;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .book-btn:hover {
+            background: #066b76;
+            transform: translateY(-1px);
+        }
+
+
+        /* ================= NO RESULTS ================= */
+
+        .no-results {
+            background: white;
+            border: 1px solid #e0edef;
+            border-radius: 17px;
+            padding: 45px 25px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .no-results-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #edf9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+        }
+
+        .no-results h2 {
+            color: #20363b;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .no-results p {
+            color: #74878b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            margin-top: 55px;
+            background: #17373d;
+            color: white;
+            text-align: center;
+            padding: 24px 20px;
+        }
+
+        footer .footer-logo {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        footer p {
+            color: #b9cbce;
+            font-size: 12px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 850px) {
+
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .doctor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                height: auto;
+                padding: 14px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            .page-header {
+                width: 92%;
+                padding: 28px 25px;
+                margin-top: 22px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .search-box {
+                width: 92%;
+                padding: 23px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .doctor-container {
+                width: 92%;
+            }
+
+            .doctor-card {
+                padding: 21px;
+            }
+
+            .detail {
+                flex-wrap: wrap;
+            }
+
+            .detail-label {
+                min-width: 100px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                ✚
+            </div>
+
+            MediVerse
+
+        </div>
+
+
+        <a href="/dashboard" class="back-nav">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <section class="page-header">
+
+        <div class="header-content">
+
+            <div class="header-label">
+                👨‍⚕️ Healthcare Services
+            </div>
+
+            <h1>
+                Find a Doctor
+            </h1>
+
+            <p>
+                Search for specialist doctors by specialization and city
+                and find healthcare professionals available near you.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SEARCH BOX ================= -->
+
+    <div class="search-box">
+
+        <div class="search-title">
+
+            <h2>
+                Search for a Specialist
+            </h2>
+
+            <p>
+                Select a specialization and enter the city to find doctors.
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            <div class="form-row">
+
+
+                <!-- SPECIALIZATION -->
+
+                <div class="form-group">
+
+                    <label for="specialization">
+                        Specialization
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🩺
+                        </span>
+
+                        <select
+                            name="specialization"
+                            id="specialization"
+                            required
+                        >
+
+                            <option value="">
+                                Select Specialization
+                            </option>
+
+                            <option value="Cardiologist">
+                                Cardiologist
+                            </option>
+
+                            <option value="Orthopedist">
+                                Orthopedist
+                            </option>
+
+                            <option value="Neurologist">
+                                Neurologist
+                            </option>
+
+                            <option value="Gynecologist">
+                                Gynecologist
+                            </option>
+
+                            <option value="Dermatologist">
+                                Dermatologist
+                            </option>
+
+                            <option value="General Physician">
+                                General Physician
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CITY -->
+
+                <div class="form-group">
+
+                    <label for="city">
+                        City
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            📍
+                        </span>
+
+                        <input
+                            type="text"
+                            name="city"
+                            id="city"
+                            placeholder="Enter city"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <button
+                    type="submit"
+                    class="search-btn"
+                >
+                    🔍 Search Doctor
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- ================= RESULTS ================= -->
+
+    <div class="doctor-container">
+
+
+        {% if doctors %}
+
+            <div class="results-header">
+
+                <h2>
+                    Available Doctors
+                </h2>
+
+                <p>
+                    Doctors matching your selected specialization and city.
+                </p>
+
+            </div>
+
+
+            <div class="doctor-grid">
+
+
+                {% for doctor in doctors %}
+
+                    <div class="doctor-card">
+
+
+                        <!-- DOCTOR HEADER -->
+
+                        <div class="doctor-heading">
+
+                            <div class="doctor-avatar">
+                                👨‍⚕️
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    Dr. {{ doctor.name }}
+                                </h2>
+
+                                <div class="specialization">
+                                    {{ doctor.specialization }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DETAILS -->
+
+                        <div class="doctor-details">
+
+
+                            <div class="detail">
+
+                                <div class="detail-icon">
+                                    📞
+                                </div>
+
+                                <div class="detail-label">
+                                    Phone
+                                </div>
+
+                                <div class="detail-value">
+                                    {{ doctor.phone }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="detail">
+
+                                <div class="detail-icon">
+                                    📍
+                                </div>
+
+                                <div class="detail-label">
+                                    City
+                                </div>
+
+                                <div class="detail-value">
+                                    {{ doctor.city }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="detail">
+
+                                <div class="detail-icon">
+                                    🏥
+                                </div>
+
+                                <div class="detail-label">
+                                    Hospital / Clinic
+                                </div>
+
+                                <div class="detail-value">
+                                    {{ doctor.hospital }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="detail">
+
+                                <div class="detail-icon">
+                                    🗺️
+                                </div>
+
+                                <div class="detail-label">
+                                    Location
+                                </div>
+
+                                <div class="detail-value">
+                                    {{ doctor.location }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="detail">
+
+                                <div class="detail-icon">
+                                    🟢
+                                </div>
+
+                                <div class="detail-label">
+                                    Availability
+                                </div>
+
+                                <div class="detail-value">
+
+                                    <span class="available">
+                                        {{ doctor.availability }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- BOOK APPOINTMENT -->
+
+                        <a
+                            href="{{ url_for('appointment') }}?doctor_name={{ doctor.name }}&specialization={{ doctor.specialization }}"
+                            class="book-btn"
+                        >
+                            📅 Book Appointment
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% elif request.method == "POST" %}
+
+
+            <!-- NO DOCTORS -->
+
+            <div class="no-results">
+
+                <div class="no-results-icon">
+                    🔍
+                </div>
+
+                <h2>
+                    No Doctors Found
+                </h2>
+
+                <p>
+                    No available doctor was found for the selected
+                    specialization and city.
+                    <br>
+                    Try another specialization or city.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🏥 MediVerse
+        </div>
+
+        <p>
+            © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
+        </p>
+
+    </footer>
+
+
+</body>
+</html>

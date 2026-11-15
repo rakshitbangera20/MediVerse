@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Hospitals | MediVerse Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #17373d;
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 25px;
+        }
+
+        .admin-badge {
+            background: #0aa6a6;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #bb2d3b;
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 40px auto;
+        }
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-header {
+            background: white;
+            padding: 25px 30px;
+            border: 1px solid #e1edef;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(32,54,59,0.06);
+        }
+
+        .page-header h1 {
+            font-size: 29px;
+            color: #20363b;
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #667b80;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: #087f8c;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #066b75;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border: 1px solid #e1edef;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(32,54,59,0.06);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 13px 15px;
+            border: 1px solid #d4e2e4;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            color: #20363b;
+            background: #fbfefe;
+        }
+
+        .search-input:focus {
+            border-color: #0aa6a6;
+            box-shadow: 0 0 0 3px rgba(10,166,166,0.10);
+        }
+
+        .search-btn {
+            background: #087f8c;
+            color: white;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-btn:hover {
+            background: #066b75;
+        }
+
+        .clear-btn {
+            background: #71868b;
+            color: white;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: #5d7075;
+        }
+
+        /* =========================
+           TABLE CARD
+        ========================= */
+
+        .table-card {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px rgba(32,54,59,0.07);
+        }
+
+        .table-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e6eff1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .table-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .table-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: #edf9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .table-header h2 {
+            font-size: 19px;
+            color: #20363b;
+        }
+
+        .count {
+            background: #edf9fa;
+            color: #087f8c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th {
+            background: #17373d;
+            color: white;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e8eff0;
+            font-size: 14px;
+            vertical-align: middle;
+            color: #43595e;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f7fcfc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .hospital-name {
+            font-weight: bold;
+            color: #20363b;
+        }
+
+        .phone {
+            color: #5d7479;
+        }
+
+        .address {
+            max-width: 250px;
+            color: #667b80;
+            line-height: 1.5;
+        }
+
+        .location {
+            color: #5d7479;
+            font-size: 13px;
+            max-width: 180px;
+            word-break: break-word;
+        }
+
+        /* =========================
+           BADGES
+        ========================= */
+
+        .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .available {
+            background: #e7f7ee;
+            color: #198754;
+        }
+
+        .not-available {
+            background: #fdebec;
+            color: #c0394b;
+        }
+
+        .unknown {
+            background: #edf0f1;
+            color: #63777c;
+        }
+
+        /* =========================
+           DELETE BUTTON
+        ========================= */
+
+        .delete-btn {
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #bb2d3b;
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 20px;
+            color: #71868b;
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #edf9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .empty-state h3 {
+            color: #30494e;
+            margin-bottom: 8px;
+            font-size: 21px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px;
+            color: #71868b;
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .admin-badge {
+                display: none;
+            }
+
+            .container {
+                width: 95%;
+                margin: 25px auto;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                padding: 22px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-btn,
+            .clear-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .table-header {
+                padding: 17px;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">🏥</span>
+        MediVerse
+        <span class="admin-badge">ADMIN</span>
+    </div>
+
+    <div class="nav-right">
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN CONTAINER
+========================= -->
+
+<div class="container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+            <h1>🏥 Manage Hospitals</h1>
+
+            <p>
+                View, search and manage registered hospitals in MediVerse.
+            </p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <form
+            method="GET"
+            action="{{ url_for('admin_hospitals') }}"
+            class="search-form"
+        >
+
+            <input
+                type="text"
+                name="search"
+                class="search-input"
+                placeholder="Search by hospital name, city or address..."
+                value="{{ search }}"
+            >
+
+            <button type="submit" class="search-btn">
+                🔍 Search
+            </button>
+
+            {% if search %}
+
+                <a
+                    href="{{ url_for('admin_hospitals') }}"
+                    class="clear-btn"
+                >
+                    Clear
+                </a>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+
+    <!-- HOSPITAL TABLE -->
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div class="table-title">
+
+                <div class="table-icon">
+                    🏥
+                </div>
+
+                <h2>
+                    Registered Hospitals
+                </h2>
+
+            </div>
+
+            <div class="count">
+                {{ hospitals|length }}
+                Hospital{% if hospitals|length != 1 %}s{% endif %}
+            </div>
+
+        </div>
+
+
+        {% if hospitals %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Hospital</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        <th>Address</th>
+                        <th>Location</th>
+                        <th>Emergency</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for hospital in hospitals %}
+
+                    <tr>
+
+                        <!-- NUMBER -->
+
+                        <td>
+                            {{ loop.index }}
+                        </td>
+
+
+                        <!-- HOSPITAL NAME -->
+
+                        <td>
+
+                            <div class="hospital-name">
+                                🏥 {{ hospital.name or "N/A" }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- PHONE -->
+
+                        <td>
+
+                            <div class="phone">
+                                📞 {{ hospital.phone or "N/A" }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- CITY -->
+
+                        <td>
+                            {{ hospital.city or "N/A" }}
+                        </td>
+
+
+                        <!-- ADDRESS -->
+
+                        <td>
+
+                            <div class="address">
+                                {{ hospital.address or "N/A" }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- LOCATION -->
+
+                        <td>
+
+                            <div class="location">
+                                📍 {{ hospital.location or "Not Available" }}
+                            </div>
+
+                        </td>
+
+
+                        <!-- EMERGENCY -->
+
+                        <td>
+
+                            {% if hospital.emergency == "Available" %}
+
+                                <span class="badge available">
+                                    ✓ Available
+                                </span>
+
+                            {% elif hospital.emergency == "Not Available" %}
+
+                                <span class="badge not-available">
+                                    ✕ Not Available
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge unknown">
+                                    Unknown
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- DELETE -->
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('delete_hospital', hospital_id=hospital._id) }}"
+                                class="delete-btn"
+                                onclick="return confirm('Are you sure you want to delete this hospital? This action cannot be undone.');"
+                            >
+                                🗑 Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                🏥
+            </div>
+
+            <h3>
+                No Hospitals Found
+            </h3>
+
+            <p>
+
+                {% if search %}
+
+                    No hospital matches your search:
+                    <strong>{{ search }}</strong>
+
+                {% else %}
+
+                    No hospitals have been registered yet.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<div class="footer">
+
+    © 2026 MediVerse — Smart Healthcare & Emergency Assistance Platform
+
+</div>
+
+</body>
+</html>

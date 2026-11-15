@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Appointments | MediVerse Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4fafb;
+            color: #20363b;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: #17373d;
+            color: white;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(23, 55, 61, 0.15);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-badge {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            color: white;
+            background: #dc3545;
+            padding: 9px 17px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #bb2d3b;
+        }
+
+        /* ================= MAIN ================= */
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 38px auto;
+        }
+
+        .header-section {
+            background: white;
+            padding: 28px 30px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            border: 1px solid #e1edef;
+            box-shadow: 0 5px 18px rgba(32, 54, 59, 0.06);
+        }
+
+        .header-section h1 {
+            color: #087f8c;
+            margin-bottom: 8px;
+            font-size: 29px;
+        }
+
+        .header-section p {
+            color: #64777b;
+            line-height: 1.6;
+        }
+
+        /* ================= FILTER ================= */
+
+        .filter-box {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            border: 1px solid #e1edef;
+            box-shadow: 0 5px 18px rgba(32, 54, 59, 0.06);
+        }
+
+        .filter-box h3 {
+            color: #20363b;
+            margin-bottom: 17px;
+            font-size: 18px;
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto auto;
+            gap: 12px;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d8e5e7;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+            color: #20363b;
+        }
+
+        .filter-form input:focus,
+        .filter-form select:focus {
+            border-color: #0aa6a6;
+            box-shadow: 0 0 0 3px rgba(10, 166, 166, 0.10);
+        }
+
+        .search-btn {
+            border: none;
+            background: #087f8c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #066b76;
+        }
+
+        .reset-btn {
+            text-decoration: none;
+            background: #edf2f3;
+            color: #42575c;
+            padding: 12px 20px;
+            border-radius: 9px;
+            text-align: center;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 1px solid #d8e5e7;
+        }
+
+        .reset-btn:hover {
+            background: #dfe9eb;
+        }
+
+        /* ================= COUNT ================= */
+
+        .count-box {
+            margin-bottom: 14px;
+            color: #64777b;
+            font-size: 14px;
+        }
+
+        .count-box strong {
+            color: #087f8c;
+            font-size: 15px;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            overflow-x: auto;
+            border: 1px solid #e1edef;
+            box-shadow: 0 5px 18px rgba(32, 54, 59, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+            padding: 15px 14px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #edf1f2;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover td {
+            background: #f7fcfc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .patient-name {
+            font-weight: bold;
+            color: #20363b;
+        }
+
+        .doctor-name {
+            font-weight: 600;
+            color: #087f8c;
+        }
+
+        .phone {
+            color: #5d7075;
+        }
+
+        .specialization {
+            color: #4f6469;
+        }
+
+        .date-value {
+            font-weight: 600;
+            color: #344e54;
+            white-space: nowrap;
+        }
+
+        .time-value {
+            color: #5d7075;
+            white-space: nowrap;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 88px;
+        }
+
+        .booked {
+            background: #e6f6f8;
+            color: #087f8c;
+        }
+
+        .accepted {
+            background: #e8f7ef;
+            color: #198754;
+        }
+
+        .rejected {
+            background: #fdebec;
+            color: #dc3545;
+        }
+
+        .cancelled {
+            background: #edf0f1;
+            color: #52656a;
+        }
+
+        /* ================= DELETE ================= */
+
+        .delete-btn {
+            border: none;
+            background: #dc3545;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .delete-btn:hover {
+            background: #bb2d3b;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-box {
+            text-align: center;
+            padding: 65px 20px;
+            color: #718286;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 14px;
+        }
+
+        .empty-box h3 {
+            color: #344e54;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .empty-box p {
+            line-height: 1.6;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .bottom-actions {
+            margin-top: 24px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #087f8c;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #066b76;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            color: #718286;
+            padding: 30px 10px;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .admin-badge {
+                display: none;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .header-section {
+                padding: 23px;
+            }
+
+            .header-section h1 {
+                font-size: 25px;
+            }
+
+            .filter-box {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .logout-btn {
+                padding: 8px 13px;
+            }
+
+            .header-section h1 {
+                font-size: 22px;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 MediVerse
+            <span class="admin-badge">ADMIN</span>
+        </div>
+
+        <div class="nav-right">
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                Logout
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header-section">
+
+            <h1>📅 Manage Appointments</h1>
+
+            <p>
+                View, search, filter and manage all patient appointments
+                registered in the MediVerse system.
+            </p>
+
+        </div>
+
+
+        <!-- FILTER -->
+        <div class="filter-box">
+
+            <h3>🔍 Search & Filter Appointments</h3>
+
+            <form
+                method="GET"
+                action="{{ url_for('admin_appointments') }}"
+                class="filter-form"
+            >
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by patient or doctor name..."
+                    value="{{ search }}"
+                >
+
+                <select name="status">
+
+                    <option value="">All Status</option>
+
+                    <option value="Booked"
+                        {% if status == "Booked" %}selected{% endif %}>
+                        Booked
+                    </option>
+
+                    <option value="Accepted"
+                        {% if status == "Accepted" %}selected{% endif %}>
+                        Accepted
+                    </option>
+
+                    <option value="Rejected"
+                        {% if status == "Rejected" %}selected{% endif %}>
+                        Rejected
+                    </option>
+
+                    <option value="Cancelled"
+                        {% if status == "Cancelled" %}selected{% endif %}>
+                        Cancelled
+                    </option>
+
+                </select>
+
+                <button type="submit" class="search-btn">
+                    🔍 Search
+                </button>
+
+                <a
+                    href="{{ url_for('admin_appointments') }}"
+                    class="reset-btn"
+                >
+                    Reset
+                </a>
+
+            </form>
+
+        </div>
+
+
+        <!-- COUNT -->
+        <div class="count-box">
+
+            Total Appointments:
+            <strong>{{ appointments|length }}</strong>
+
+        </div>
+
+
+        <!-- APPOINTMENT TABLE -->
+        <div class="table-container">
+
+            {% if appointments %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Phone</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in appointments %}
+
+                    <tr>
+
+                        <!-- PATIENT -->
+                        <td>
+                            <span class="patient-name">
+                                {{ appointment.patient_name }}
+                            </span>
+                        </td>
+
+
+                        <!-- PHONE -->
+                        <td>
+                            <span class="phone">
+                                {{ appointment.phone }}
+                            </span>
+                        </td>
+
+
+                        <!-- DOCTOR -->
+                        <td>
+                            <span class="doctor-name">
+                                Dr. {{ appointment.doctor_name }}
+                            </span>
+                        </td>
+
+
+                        <!-- SPECIALIZATION -->
+                        <td>
+                            <span class="specialization">
+                                {{ appointment.specialization }}
+                            </span>
+                        </td>
+
+
+                        <!-- DATE -->
+                        <td>
+                            <span class="date-value">
+                                {{ appointment.date }}
+                            </span>
+                        </td>
+
+
+                        <!-- TIME -->
+                        <td>
+                            <span class="time-value">
+                                {{ appointment.time }}
+                            </span>
+                        </td>
+
+
+                        <!-- STATUS -->
+                        <td>
+
+                            {% if appointment.status == "Booked" %}
+
+                                <span class="status booked">
+                                    🔵 Booked
+                                </span>
+
+                            {% elif appointment.status == "Accepted" %}
+
+                                <span class="status accepted">
+                                    🟢 Accepted
+                                </span>
+
+                            {% elif appointment.status == "Rejected" %}
+
+                                <span class="status rejected">
+                                    🔴 Rejected
+                                </span>
+
+                            {% elif appointment.status == "Cancelled" %}
+
+                                <span class="status cancelled">
+                                    ⚫ Cancelled
+                                </span>
+
+                            {% else %}
+
+                                <span class="status cancelled">
+                                    {{ appointment.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+                        <td>
+
+                            <button
+                                type="button"
+                                class="delete-btn"
+                                onclick="deleteAppointment('{{ appointment._id }}')"
+                            >
+                                🗑️ Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+                <div class="empty-box">
+
+                    <div class="empty-icon">
+                        📅
+                    </div>
+
+                    <h3>No Appointments Found</h3>
+
+                    <p>
+                        There are currently no appointments matching
+                        your search or filter.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- BACK -->
+        <div class="bottom-actions">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="back-btn"
+            >
+                ← Back to Admin Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 MediVerse — Smart Healthcare & Emergency Assistance Platform
+    </footer>
+
+
+    <!-- DELETE CONFIRMATION -->
+    <script>
+
+        function deleteAppointment(appointmentId) {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this appointment?\n\n" +
+                "This action cannot be undone."
+            );
+
+            if (confirmDelete) {
+
+                window.location.href =
+                    "/delete-appointment/" + appointmentId;
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>

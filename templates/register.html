@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVerse - Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8f8ff, #f5fbff);
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 620px;
+            display: flex;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        /* LEFT SECTION */
+
+        .welcome-section {
+            width: 45%;
+            background: linear-gradient(145deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 50px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            top: -100px;
+            right: -100px;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            bottom: -90px;
+            left: -70px;
+        }
+
+        .health-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.95;
+            max-width: 350px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features {
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin: 13px 0;
+            font-size: 14px;
+        }
+
+        .feature span {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        /* RIGHT SECTION */
+
+        .register-section {
+            width: 55%;
+            padding: 45px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-title {
+            font-size: 31px;
+            color: #183b43;
+            margin-bottom: 7px;
+        }
+
+        .register-subtitle {
+            color: #718087;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+            flex: 1;
+        }
+
+        .form-group.full {
+            width: 100%;
+        }
+
+        .form-group label {
+            display: block;
+            color: #304b52;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #7b949a;
+            z-index: 1;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            width: 100%;
+            padding: 13px 42px;
+            border: 1px solid #d8e4e7;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: #fbfdfe;
+            transition: 0.25s;
+        }
+
+        .input-wrapper select {
+            padding-left: 42px;
+            cursor: pointer;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+            border-color: #0a9da2;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(10, 157, 162, 0.10);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #71878c;
+        }
+
+        /* SPECIALIZATION */
+
+        #specialization-group {
+            display: none;
+        }
+
+        .register-button {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            margin-top: 3px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 6px 15px rgba(8, 127, 140, 0.22);
+        }
+
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 20px rgba(8, 127, 140, 0.28);
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #718087;
+        }
+
+        .login-text a {
+            color: #087f8c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+        .secure-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #8a999d;
+            font-size: 11px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+
+            .register-container {
+                max-width: 470px;
+                min-height: auto;
+            }
+
+            .welcome-section {
+                display: none;
+            }
+
+            .register-section {
+                width: 100%;
+                padding: 40px 30px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .register-section {
+                padding: 35px 22px;
+            }
+
+            .register-title {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="welcome-section">
+
+            <div class="health-icon">❤</div>
+
+            <div class="logo">MediVerse</div>
+
+            <p class="tagline">
+                Connect with healthcare services quickly and easily.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span>🩸</span>
+                    Find Blood Donors
+                </div>
+
+                <div class="feature">
+                    <span>👨‍⚕️</span>
+                    Discover Doctors
+                </div>
+
+                <div class="feature">
+                    <span>🏥</span>
+                    Explore Hospitals
+                </div>
+
+                <div class="feature">
+                    <span>📅</span>
+                    Manage Appointments
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="register-section">
+
+            <h2 class="register-title">Create Account</h2>
+
+            <p class="register-subtitle">
+                Join MediVerse and access healthcare services in one place.
+            </p>
+
+
+            <form method="POST">
+
+                <!-- NAME + PHONE -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="name">Full Name</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">👤</span>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">📱</span>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter phone number"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group full">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group full">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            id="toggleButton"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT TYPE -->
+
+                <div class="form-group full">
+
+                    <label for="role">Account Type</label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🧑‍⚕️</span>
+
+                        <select id="role" name="role" required>
+
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="donor">Blood Donor</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SPECIALIZATION -->
+
+                <div
+                    class="form-group full"
+                    id="specialization-group"
+                >
+
+                    <label for="specialization">
+                        Specialization
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🩺</span>
+
+                        <select
+                            id="specialization"
+                            name="specialization"
+                        >
+
+                            <option value="">
+                                Select Specialization
+                            </option>
+
+                            <option value="Cardiologist">
+                                Cardiologist
+                            </option>
+
+                            <option value="Orthopedist">
+                                Orthopedist
+                            </option>
+
+                            <option value="Neurologist">
+                                Neurologist
+                            </option>
+
+                            <option value="Gynecologist">
+                                Gynecologist
+                            </option>
+
+                            <option value="Dermatologist">
+                                Dermatologist
+                            </option>
+
+                            <option value="Pediatrician">
+                                Pediatrician
+                            </option>
+
+                            <option value="General Physician">
+                                General Physician
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    class="register-button"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <p class="login-text">
+
+                Already have an account?
+
+                <a href="/login">
+                    Login here
+                </a>
+
+            </p>
+
+
+            <p class="secure-text">
+                🔐 Your account information is securely protected.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* =========================
+           PASSWORD SHOW / HIDE
+        ========================= */
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const toggleButton =
+                document.getElementById("toggleButton");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                toggleButton.textContent = "🙈";
+
+            } else {
+
+                password.type = "password";
+                toggleButton.textContent = "👁";
+
+            }
+        }
+
+
+        /* =========================
+           DOCTOR SPECIALIZATION
+        ========================= */
+
+        const roleSelect =
+            document.getElementById("role");
+
+        const specializationGroup =
+            document.getElementById("specialization-group");
+
+        const specializationSelect =
+            document.getElementById("specialization");
+
+
+        roleSelect.addEventListener("change", function () {
+
+            if (this.value === "doctor") {
+
+                // Show specialization
+                specializationGroup.style.display = "block";
+
+                // Make specialization compulsory
+                specializationSelect.required = true;
+
+            } else {
+
+                // Hide specialization
+                specializationGroup.style.display = "none";
+
+                // Make specialization optional
+                specializationSelect.required = false;
+
+                // Clear selected specialization
+                specializationSelect.value = "";
+
+            }
+
+        });
+
+
+        /* =========================
+           CHECK INITIAL ROLE
+        ========================= */
+
+        if (roleSelect.value === "doctor") {
+
+            specializationGroup.style.display = "block";
+            specializationSelect.required = true;
+
+        }
+
+    </script>
+
+</body>
+</html>

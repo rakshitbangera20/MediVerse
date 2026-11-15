@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVerse | Location Services</title>
+
+
+    <!-- Leaflet CSS -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        body {
+            background: #f4f8fc;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+
+            background: #0d6efd;
+
+            color: white;
+
+            padding: 16px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: bold;
+        }
+
+
+        .back-btn {
+
+            background: white;
+
+            color: #0d6efd;
+
+            padding: 9px 18px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .header {
+
+            width: 86%;
+
+            margin: 30px auto 20px;
+
+            text-align: center;
+        }
+
+
+        .header h1 {
+
+            color: #1f2937;
+
+            margin-bottom: 10px;
+
+            font-size: 32px;
+        }
+
+
+        .header p {
+
+            color: #6b7280;
+
+            font-size: 16px;
+        }
+
+
+        /* ================= LOCATION BUTTON ================= */
+
+        .location-section {
+
+            width: 86%;
+
+            margin: 20px auto;
+
+            text-align: center;
+        }
+
+
+        .location-btn {
+
+            background: #0d6efd;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+        }
+
+
+        .location-btn:hover {
+
+            background: #0958c9;
+        }
+
+
+        #locationStatus {
+
+            margin-top: 12px;
+
+            color: #555;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= FILTERS ================= */
+
+        .filters {
+
+            width: 86%;
+
+            margin: 25px auto;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .filter-btn {
+
+            border: none;
+
+            padding: 11px 20px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            background: white;
+
+            color: #374151;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+
+            transition: 0.2s;
+        }
+
+
+        .filter-btn:hover {
+
+            transform: translateY(-2px);
+        }
+
+
+        .filter-btn.active {
+
+            background: #0d6efd;
+
+            color: white;
+        }
+
+
+        /* ================= MAP ================= */
+
+        .map-container {
+
+            width: 86%;
+
+            margin: 20px auto 40px;
+
+            background: white;
+
+            padding: 12px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+
+        #map {
+
+            height: 550px;
+
+            width: 100%;
+
+            border-radius: 12px;
+        }
+
+
+        /* ================= CUSTOM MARKERS ================= */
+
+        .custom-marker {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+
+            border: 3px solid white;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+        }
+
+
+        .doctor-marker {
+
+            background: #0d6efd;
+        }
+
+
+        .hospital-marker {
+
+            background: #dc3545;
+        }
+
+
+        .donor-marker {
+
+            background: #198754;
+        }
+
+
+        .current-marker {
+
+            background: #6f42c1;
+        }
+
+
+        /* ================= LEGEND ================= */
+
+        .legend {
+
+            width: 86%;
+
+            margin: 0 auto 40px;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .legend-card {
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+
+        .legend-icon {
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .legend-card h3 {
+
+            margin-bottom: 8px;
+
+            color: #1f2937;
+        }
+
+
+        .legend-card p {
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+
+            background: #172033;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+            margin-top: 30px;
+        }
+
+
+        footer p {
+
+            color: #d1d5db;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 14px 5%;
+            }
+
+
+            .logo {
+
+                font-size: 20px;
+            }
+
+
+            .header,
+            .location-section,
+            .filters,
+            .map-container,
+            .legend {
+
+                width: 92%;
+            }
+
+
+            .header h1 {
+
+                font-size: 25px;
+            }
+
+
+            #map {
+
+                height: 450px;
+            }
+
+
+            .legend {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🏥 MediVerse
+        </div>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back-btn"
+        >
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+
+        <h1>
+            📍 Healthcare Location Services
+        </h1>
+
+
+        <p>
+            Find nearby doctors, hospitals and blood donors.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CURRENT LOCATION ================= -->
+
+    <div class="location-section">
+
+        <button
+            onclick="findMyLocation()"
+            class="location-btn"
+        >
+            📍 Find My Current Location
+        </button>
+
+
+        <p id="locationStatus">
+            Map is ready. Click the button to detect your location.
+        </p>
+
+    </div>
+
+
+    <!-- ================= FILTER BUTTONS ================= -->
+
+    <div class="filters">
+
+        <button
+            class="filter-btn active"
+            id="allBtn"
+            onclick="showCategory('all')"
+        >
+            🌍 All
+        </button>
+
+
+        <button
+            class="filter-btn"
+            id="doctorBtn"
+            onclick="showCategory('doctor')"
+        >
+            👨‍⚕️ Doctors
+        </button>
+
+
+        <button
+            class="filter-btn"
+            id="hospitalBtn"
+            onclick="showCategory('hospital')"
+        >
+            🏥 Hospitals
+        </button>
+
+
+        <button
+            class="filter-btn"
+            id="donorBtn"
+            onclick="showCategory('donor')"
+        >
+            🩸 Blood Donors
+        </button>
+
+    </div>
+
+
+    <!-- ================= MAP ================= -->
+
+    <div class="map-container">
+
+        <div id="map"></div>
+
+    </div>
+
+
+    <!-- ================= LEGEND ================= -->
+
+    <div class="legend">
+
+
+        <div class="legend-card">
+
+            <div class="legend-icon">
+                👨‍⚕️
+            </div>
+
+            <h3>
+                Doctors
+            </h3>
+
+            <p>
+                Find registered doctors and their specializations.
+            </p>
+
+        </div>
+
+
+        <div class="legend-card">
+
+            <div class="legend-icon">
+                🏥
+            </div>
+
+            <h3>
+                Hospitals
+            </h3>
+
+            <p>
+                Find hospitals and emergency service availability.
+            </p>
+
+        </div>
+
+
+        <div class="legend-card">
+
+            <div class="legend-icon">
+                🩸
+            </div>
+
+            <h3>
+                Blood Donors
+            </h3>
+
+            <p>
+                Find available blood donors near you.
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
+        </p>
+
+    </footer>
+
+
+    <!-- ================= LEAFLET JS ================= -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+    <script>
+
+
+        // ================= MAP =================
+
+        var map = L.map("map").setView(
+            [19.0760, 72.8777],
+            12
+        );
+
+
+        // ================= OPEN STREET MAP =================
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution:
+                    '&copy; OpenStreetMap contributors'
+            }
+        ).addTo(map);
+
+
+        // ================= DATABASE DATA =================
+
+        var doctors = {{ doctors | tojson }};
+
+        var hospitals = {{ hospitals | tojson }};
+
+        var donors = {{ donors | tojson }};
+
+
+        // ================= MARKER GROUPS =================
+
+        var doctorMarkers = [];
+
+        var hospitalMarkers = [];
+
+        var donorMarkers = [];
+
+
+        // ================= CITY COORDINATES =================
+
+        var cityCoordinates = {
+
+            "Mumbai": [19.0760, 72.8777],
+
+            "Pune": [18.5204, 73.8567],
+
+            "Nashik": [20.0059, 73.7797],
+
+            "Nagpur": [21.1458, 79.0882],
+
+            "Thane": [19.2183, 72.9781],
+
+            "Delhi": [28.6139, 77.2090],
+
+            "Bangalore": [12.9716, 77.5946],
+
+            "Bengaluru": [12.9716, 77.5946],
+
+            "Hyderabad": [17.3850, 78.4867],
+
+            "Chennai": [13.0827, 80.2707],
+
+            "Kolkata": [22.5726, 88.3639],
+
+            "Ahmedabad": [23.0225, 72.5714],
+
+            "Jaipur": [26.9124, 75.7873],
+
+            "Surat": [21.1702, 72.8311]
+
+        };
+
+
+        // ================= GET COORDINATES =================
+
+        function getCoordinates(item) {
+
+            if (item.location) {
+
+                var locationText =
+                    item.location.toString().trim();
+
+                var parts =
+                    locationText.split(",");
+
+
+                if (parts.length === 2) {
+
+                    var lat =
+                        parseFloat(parts[0].trim());
+
+                    var lng =
+                        parseFloat(parts[1].trim());
+
+
+                    if (
+                        !isNaN(lat) &&
+                        !isNaN(lng)
+                    ) {
+
+                        return [lat, lng];
+
+                    }
+
+                }
+
+            }
+
+
+            if (item.city) {
+
+                var city =
+                    item.city.trim();
+
+
+                if (cityCoordinates[city]) {
+
+                    return cityCoordinates[city];
+
+                }
+
+            }
+
+
+            return null;
+
+        }
+
+
+        // ================= DOCTOR ICON =================
+
+        var doctorIcon = L.divIcon({
+
+            className: "",
+
+            html:
+                '<div class="custom-marker doctor-marker">👨‍⚕️</div>',
+
+            iconSize: [38, 38],
+
+            iconAnchor: [19, 19],
+
+            popupAnchor: [0, -20]
+
+        });
+
+
+        // ================= HOSPITAL ICON =================
+
+        var hospitalIcon = L.divIcon({
+
+            className: "",
+
+            html:
+                '<div class="custom-marker hospital-marker">🏥</div>',
+
+            iconSize: [38, 38],
+
+            iconAnchor: [19, 19],
+
+            popupAnchor: [0, -20]
+
+        });
+
+
+        // ================= DONOR ICON =================
+
+        var donorIcon = L.divIcon({
+
+            className: "",
+
+            html:
+                '<div class="custom-marker donor-marker">🩸</div>',
+
+            iconSize: [38, 38],
+
+            iconAnchor: [19, 19],
+
+            popupAnchor: [0, -20]
+
+        });
+
+
+        // ================= DOCTORS =================
+
+        doctors.forEach(function(doctor) {
+
+            var coords =
+                getCoordinates(doctor);
+
+
+            if (coords) {
+
+                var marker =
+                    L.marker(
+                        coords,
+                        {
+                            icon: doctorIcon
+                        }
+                    )
+                    .bindPopup(
+
+                        "<b>👨‍⚕️ Doctor</b><br><br>" +
+
+                        "<b>Name:</b> " +
+                        (doctor.name || "N/A") +
+
+                        "<br><b>Specialization:</b> " +
+                        (doctor.specialization || "N/A") +
+
+                        "<br><b>Hospital/Clinic:</b> " +
+                        (doctor.hospital || "N/A") +
+
+                        "<br><b>City:</b> " +
+                        (doctor.city || "N/A") +
+
+                        "<br><b>Phone:</b> " +
+                        (doctor.phone || "N/A") +
+
+                        "<br><b>Availability:</b> " +
+                        (doctor.availability || "N/A")
+
+                    );
+
+
+                doctorMarkers.push(marker);
+
+                marker.addTo(map);
+
+            }
+
+        });
+
+
+        // ================= HOSPITALS =================
+
+        hospitals.forEach(function(hospital) {
+
+            var coords =
+                getCoordinates(hospital);
+
+
+            if (coords) {
+
+                var marker =
+                    L.marker(
+                        coords,
+                        {
+                            icon: hospitalIcon
+                        }
+                    )
+                    .bindPopup(
+
+                        "<b>🏥 Hospital</b><br><br>" +
+
+                        "<b>Name:</b> " +
+                        (hospital.name || "N/A") +
+
+                        "<br><b>Address:</b> " +
+                        (hospital.address || "N/A") +
+
+                        "<br><b>City:</b> " +
+                        (hospital.city || "N/A") +
+
+                        "<br><b>Phone:</b> " +
+                        (hospital.phone || "N/A") +
+
+                        "<br><b>Emergency:</b> " +
+                        (hospital.emergency || "N/A")
+
+                    );
+
+
+                hospitalMarkers.push(marker);
+
+                marker.addTo(map);
+
+            }
+
+        });
+
+
+        // ================= BLOOD DONORS =================
+
+        donors.forEach(function(donor) {
+
+            var coords =
+                getCoordinates(donor);
+
+
+            if (coords) {
+
+                var marker =
+                    L.marker(
+                        coords,
+                        {
+                            icon: donorIcon
+                        }
+                    )
+                    .bindPopup(
+
+                        "<b>🩸 Blood Donor</b><br><br>" +
+
+                        "<b>Name:</b> " +
+                        (donor.name || "N/A") +
+
+                        "<br><b>Blood Group:</b> " +
+                        (donor.blood_group || "N/A") +
+
+                        "<br><b>City:</b> " +
+                        (donor.city || "N/A") +
+
+                        "<br><b>Phone:</b> " +
+                        (donor.phone || "N/A") +
+
+                        "<br><b>Availability:</b> " +
+                        (donor.availability || "N/A")
+
+                    );
+
+
+                donorMarkers.push(marker);
+
+                marker.addTo(map);
+
+            }
+
+        });
+
+
+        // ================= FILTER FUNCTION =================
+
+        function showCategory(category) {
+
+
+            // Remove all markers
+
+            doctorMarkers.forEach(function(marker) {
+
+                map.removeLayer(marker);
+
+            });
+
+
+            hospitalMarkers.forEach(function(marker) {
+
+                map.removeLayer(marker);
+
+            });
+
+
+            donorMarkers.forEach(function(marker) {
+
+                map.removeLayer(marker);
+
+            });
+
+
+            // Show selected category
+
+            if (
+                category === "all" ||
+                category === "doctor"
+            ) {
+
+                doctorMarkers.forEach(function(marker) {
+
+                    marker.addTo(map);
+
+                });
+
+            }
+
+
+            if (
+                category === "all" ||
+                category === "hospital"
+            ) {
+
+                hospitalMarkers.forEach(function(marker) {
+
+                    marker.addTo(map);
+
+                });
+
+            }
+
+
+            if (
+                category === "all" ||
+                category === "donor"
+            ) {
+
+                donorMarkers.forEach(function(marker) {
+
+                    marker.addTo(map);
+
+                });
+
+            }
+
+
+            // Update active button
+
+            document
+                .querySelectorAll(".filter-btn")
+                .forEach(function(button) {
+
+                    button.classList.remove("active");
+
+                });
+
+
+            if (category === "all") {
+
+                document
+                    .getElementById("allBtn")
+                    .classList.add("active");
+
+            }
+
+
+            if (category === "doctor") {
+
+                document
+                    .getElementById("doctorBtn")
+                    .classList.add("active");
+
+            }
+
+
+            if (category === "hospital") {
+
+                document
+                    .getElementById("hospitalBtn")
+                    .classList.add("active");
+
+            }
+
+
+            if (category === "donor") {
+
+                document
+                    .getElementById("donorBtn")
+                    .classList.add("active");
+
+            }
+
+        }
+
+
+        // ================= CURRENT LOCATION =================
+
+        function findMyLocation() {
+
+            var status =
+                document.getElementById(
+                    "locationStatus"
+                );
+
+
+            if (!navigator.geolocation) {
+
+                status.innerHTML =
+                    "❌ Geolocation is not supported by your browser.";
+
+                return;
+
+            }
+
+
+            status.innerHTML =
+                "⏳ Detecting your current location...";
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    var latitude =
+                        position.coords.latitude;
+
+                    var longitude =
+                        position.coords.longitude;
+
+
+                    map.setView(
+                        [latitude, longitude],
+                        15
+                    );
+
+
+                    L.marker(
+                        [latitude, longitude]
+                    )
+                    .addTo(map)
+                    .bindPopup(
+
+                        "<b>📍 Your Current Location</b><br>" +
+
+                        "Latitude: " +
+                        latitude.toFixed(5) +
+
+                        "<br>Longitude: " +
+                        longitude.toFixed(5)
+
+                    )
+                    .openPopup();
+
+
+                    status.innerHTML =
+                        "✅ Your current location has been detected.";
+
+                },
+
+
+                function(error) {
+
+                    status.innerHTML =
+                        "❌ Unable to detect your location. Please allow location permission.";
+
+                }
+
+            );
+
+        }
+
+
+    </script>
+
+</body>
+
+</html>

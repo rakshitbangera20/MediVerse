@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Appointments - MediVerse</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4fafb;
+            color: #20363b;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+
+        .topbar {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .dashboard-btn {
+            color: white;
+            text-decoration: none;
+            padding: 9px 16px;
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .dashboard-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* ================= MAIN ================= */
+
+        .page {
+            max-width: 950px;
+            margin: auto;
+            padding: 45px 20px 60px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 18px;
+            background: #e5f7f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 31px;
+        }
+
+        .page-header h1 {
+            color: #17373d;
+            font-size: 31px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #718286;
+            font-size: 15px;
+        }
+
+        /* ================= APPOINTMENT CARD ================= */
+
+        .appointment-card {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(15, 70, 75, 0.07);
+            transition: 0.2s;
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(15, 70, 75, 0.10);
+        }
+
+        /* ================= PATIENT HEADER ================= */
+
+        .patient-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf2f3;
+        }
+
+        .patient-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: #e7f8f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .patient-header h2 {
+            color: #087f8c;
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .patient-header span {
+            color: #7a898d;
+            font-size: 13px;
+        }
+
+        /* ================= DETAILS ================= */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .detail-box {
+            background: #f8fcfc;
+            border: 1px solid #edf3f4;
+            border-radius: 11px;
+            padding: 14px 15px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #7a898d;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #263f44;
+            font-size: 14px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status-box {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #f5f9fa;
+            border: 1px solid #e5edef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .status-label {
+            font-weight: bold;
+            color: #53676b;
+        }
+
+        .booked {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .accepted {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .rejected,
+        .cancelled {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* ================= ACTION BUTTONS ================= */
+
+        .button-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .accept-btn,
+        .reject-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .accept-btn {
+            background: #198754;
+        }
+
+        .accept-btn:hover {
+            background: #146c43;
+            transform: translateY(-1px);
+        }
+
+        .reject-btn {
+            background: #dc3545;
+        }
+
+        .reject-btn:hover {
+            background: #b02a37;
+            transform: translateY(-1px);
+        }
+
+        /* ================= NO APPOINTMENTS ================= */
+
+        .no-appointment {
+            background: white;
+            border: 1px solid #e1edef;
+            padding: 50px 25px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(15, 70, 75, 0.07);
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .no-appointment h2 {
+            color: #344b50;
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .no-appointment p {
+            color: #78898d;
+            font-size: 14px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #17373d;
+            color: #c9d9dc;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 650px) {
+
+            .topbar {
+                padding: 16px 5%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .dashboard-btn {
+                font-size: 12px;
+                padding: 8px 11px;
+            }
+
+            .page {
+                padding: 35px 14px 50px;
+            }
+
+            .page-header h1 {
+                font-size: 27px;
+            }
+
+            .appointment-card {
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .accept-btn,
+            .reject-btn {
+                text-align: center;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            🏥 MediVerse
+        </div>
+
+        <a href="/dashboard" class="dashboard-btn">
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="page">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div class="page-icon">
+                📋
+            </div>
+
+            <h1>
+                Doctor Appointment Management
+            </h1>
+
+            <p>
+                Review and manage your patient appointments
+            </p>
+
+        </div>
+
+
+        <div class="appointment-container">
+
+            {% if appointments %}
+
+                {% for appointment in appointments %}
+
+                    <div class="appointment-card">
+
+                        <!-- PATIENT HEADER -->
+
+                        <div class="patient-header">
+
+                            <div class="patient-icon">
+                                👤
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    Patient: {{ appointment.patient_name }}
+                                </h2>
+
+                                <span>
+                                    Appointment Request
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- APPOINTMENT DETAILS -->
+
+                        <div class="details-grid">
+
+                            <div class="detail-box">
+
+                                <span class="detail-label">
+                                    Phone
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ appointment.phone }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="detail-box">
+
+                                <span class="detail-label">
+                                    Doctor
+                                </span>
+
+                                <span class="detail-value">
+                                    Dr. {{ appointment.doctor_name }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="detail-box">
+
+                                <span class="detail-label">
+                                    Specialization
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ appointment.specialization }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="detail-box">
+
+                                <span class="detail-label">
+                                    Appointment Date
+                                </span>
+
+                                <span class="detail-value">
+                                    📅 {{ appointment.date }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="detail-box">
+
+                                <span class="detail-label">
+                                    Appointment Time
+                                </span>
+
+                                <span class="detail-value">
+                                    🕐 {{ appointment.time }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div class="status-box">
+
+                            <span class="status-label">
+                                Appointment Status
+                            </span>
+
+                            <span class="status">
+
+                                {% if appointment.status == "Booked" %}
+
+                                    <span class="booked">
+                                        {{ appointment.status }}
+                                    </span>
+
+                                {% elif appointment.status == "Accepted" %}
+
+                                    <span class="accepted">
+                                        {{ appointment.status }}
+                                    </span>
+
+                                {% elif appointment.status == "Rejected" %}
+
+                                    <span class="rejected">
+                                        {{ appointment.status }}
+                                    </span>
+
+                                {% elif appointment.status == "Cancelled" %}
+
+                                    <span class="cancelled">
+                                        {{ appointment.status }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span>
+                                        {{ appointment.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ACCEPT / REJECT -->
+
+                        {% if appointment.status == "Booked" %}
+
+                            <div class="button-container">
+
+                                <a
+                                    href="{{ url_for('update_appointment', appointment_id=appointment._id, status='Accepted') }}"
+                                    class="accept-btn"
+                                    onclick="return confirm('Accept this appointment?');"
+                                >
+                                    ✓ Accept Appointment
+                                </a>
+
+
+                                <a
+                                    href="{{ url_for('update_appointment', appointment_id=appointment._id, status='Rejected') }}"
+                                    class="reject-btn"
+                                    onclick="return confirm('Reject this appointment?');"
+                                >
+                                    ✕ Reject Appointment
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="no-appointment">
+
+                    <div class="empty-icon">
+                        📭
+                    </div>
+
+                    <h2>
+                        No Appointments Found
+                    </h2>
+
+                    <p>
+                        There are currently no appointments for you.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- BACK TO DASHBOARD -->
+
+        <a href="/dashboard" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
+    </footer>
+
+
+</body>
+</html>

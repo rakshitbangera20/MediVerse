@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Hospital - MediVerse</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4fafb;
+            color: #20363b;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+
+        .topbar {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .dashboard-btn {
+            color: white;
+            text-decoration: none;
+            padding: 9px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .dashboard-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ================= MAIN ================= */
+
+        .page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 45px 20px 60px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 18px;
+            background: #e5f7f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 31px;
+        }
+
+        .page-header h1 {
+            color: #17373d;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #718286;
+            font-size: 15px;
+        }
+
+        /* ================= SEARCH BOX ================= */
+
+        .search-card {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(15, 70, 75, 0.07);
+            margin-bottom: 35px;
+        }
+
+        .search-card h2 {
+            color: #087f8c;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #52666a;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d8e5e7;
+            border-radius: 9px;
+            background: #fbfefe;
+            color: #263f44;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #0aa6a6;
+            box-shadow: 0 0 0 3px rgba(10, 166, 166, 0.10);
+        }
+
+        .search-btn {
+            border: none;
+            padding: 12px 20px;
+            background: #087f8c;
+            color: white;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: #066d77;
+            transform: translateY(-1px);
+        }
+
+        /* ================= RESULTS ================= */
+
+        .results-title {
+            color: #17373d;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .hospital-card {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 7px 22px rgba(15, 70, 75, 0.06);
+            transition: 0.2s;
+        }
+
+        .hospital-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 11px 28px rgba(15, 70, 75, 0.10);
+        }
+
+        .hospital-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf2f3;
+        }
+
+        .hospital-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: #e7f8f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .hospital-header h3 {
+            color: #087f8c;
+            font-size: 20px;
+        }
+
+        .hospital-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .detail {
+            background: #f8fcfc;
+            border: 1px solid #edf3f4;
+            border-radius: 10px;
+            padding: 13px 15px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #7a898d;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.4px;
+        }
+
+        .detail-value {
+            color: #263f44;
+            font-size: 14px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        /* ================= EMERGENCY ================= */
+
+        .emergency-available {
+            color: #198754;
+        }
+
+        .emergency-unavailable {
+            color: #dc3545;
+        }
+
+        /* ================= NO RESULTS ================= */
+
+        .no-results {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 16px;
+            padding: 45px 20px;
+            text-align: center;
+            box-shadow: 0 7px 22px rgba(15, 70, 75, 0.06);
+        }
+
+        .no-results-icon {
+            font-size: 42px;
+            margin-bottom: 14px;
+        }
+
+        .no-results h3 {
+            color: #344b50;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .no-results p {
+            color: #78898d;
+            font-size: 14px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #17373d;
+            color: #c9d9dc;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 750px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .hospital-details {
+                grid-template-columns: 1fr;
+            }
+
+            .page {
+                padding: 35px 14px 50px;
+            }
+
+            .page-header h1 {
+                font-size: 27px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .topbar {
+                padding: 16px 5%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .dashboard-btn {
+                font-size: 12px;
+                padding: 8px 11px;
+            }
+
+            .search-card {
+                padding: 20px;
+            }
+
+            .hospital-card {
+                padding: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            🏥 MediVerse
+        </div>
+
+        <a href="/dashboard" class="dashboard-btn">
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="page">
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div class="icon">
+                🏥
+            </div>
+
+            <h1>Search Hospital</h1>
+
+            <p>
+                Find hospitals based on city and emergency availability
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH FORM -->
+
+        <div class="search-card">
+
+            <h2>
+                🔎 Find a Hospital
+            </h2>
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            City
+                        </label>
+
+                        <input
+                            type="text"
+                            name="city"
+                            placeholder="Enter city"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Emergency Availability
+                        </label>
+
+                        <select name="emergency" required>
+
+                            <option value="">
+                                Select Availability
+                            </option>
+
+                            <option value="Available">
+                                Available
+                            </option>
+
+                            <option value="Not Available">
+                                Not Available
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit" class="search-btn">
+                        Search Hospital
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        {% if hospitals %}
+
+            <h2 class="results-title">
+                Hospitals Found
+            </h2>
+
+
+            {% for hospital in hospitals %}
+
+                <div class="hospital-card">
+
+                    <div class="hospital-header">
+
+                        <div class="hospital-icon">
+                            🏥
+                        </div>
+
+                        <h3>
+                            {{ hospital.name }}
+                        </h3>
+
+                    </div>
+
+
+                    <div class="hospital-details">
+
+                        <div class="detail">
+
+                            <span class="detail-label">
+                                Phone
+                            </span>
+
+                            <span class="detail-value">
+                                {{ hospital.phone }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span class="detail-label">
+                                City
+                            </span>
+
+                            <span class="detail-value">
+                                {{ hospital.city }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span class="detail-label">
+                                Address
+                            </span>
+
+                            <span class="detail-value">
+                                {{ hospital.address }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span class="detail-label">
+                                Location
+                            </span>
+
+                            <span class="detail-value">
+                                📍 {{ hospital.location }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span class="detail-label">
+                                Emergency Availability
+                            </span>
+
+                            <span class="detail-value
+                                {% if hospital.emergency == 'Available' %}
+                                    emergency-available
+                                {% else %}
+                                    emergency-unavailable
+                                {% endif %}
+                            ">
+
+                                {% if hospital.emergency == "Available" %}
+                                    ✓ Available
+                                {% else %}
+                                    ✕ Not Available
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% elif request.method == "POST" %}
+
+            <div class="no-results">
+
+                <div class="no-results-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    No Hospitals Found
+                </h3>
+
+                <p>
+                    No hospital matches the selected city and emergency availability.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
+    </footer>
+
+
+</body>
+</html>

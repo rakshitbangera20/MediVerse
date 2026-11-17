@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,9 +18,12 @@
         body {
             background: #f4fafb;
             color: #20363b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* ================= NAVBAR ================= */
+        /* NAVBAR */
 
         .navbar {
             background: #17373d;
@@ -28,6 +32,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 4px 15px rgba(23, 55, 61, 0.15);
         }
 
@@ -37,6 +42,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            white-space: nowrap;
         }
 
         .admin-badge {
@@ -62,18 +68,20 @@
             font-size: 14px;
             font-weight: bold;
             transition: 0.3s;
+            white-space: nowrap;
         }
 
         .logout-btn:hover {
             background: #bb2d3b;
         }
 
-        /* ================= MAIN ================= */
+        /* MAIN */
 
         .container {
             width: 90%;
             max-width: 1400px;
             margin: 38px auto;
+            flex: 1;
         }
 
         .header-section {
@@ -96,7 +104,7 @@
             line-height: 1.6;
         }
 
-        /* ================= FILTER ================= */
+        /* FILTER */
 
         .filter-box {
             background: white;
@@ -115,13 +123,15 @@
 
         .filter-form {
             display: grid;
-            grid-template-columns: 2fr 1fr auto auto;
+            grid-template-columns: minmax(0, 2fr) minmax(150px, 1fr) auto auto;
             gap: 12px;
+            align-items: center;
         }
 
         .filter-form input,
         .filter-form select {
             width: 100%;
+            min-width: 0;
             padding: 12px 14px;
             border: 1px solid #d8e5e7;
             border-radius: 9px;
@@ -146,6 +156,7 @@
             cursor: pointer;
             font-weight: bold;
             transition: 0.3s;
+            white-space: nowrap;
         }
 
         .search-btn:hover {
@@ -162,13 +173,14 @@
             font-weight: bold;
             transition: 0.3s;
             border: 1px solid #d8e5e7;
+            white-space: nowrap;
         }
 
         .reset-btn:hover {
             background: #dfe9eb;
         }
 
-        /* ================= COUNT ================= */
+        /* COUNT */
 
         .count-box {
             margin-bottom: 14px;
@@ -181,7 +193,7 @@
             font-size: 15px;
         }
 
-        /* ================= TABLE ================= */
+        /* DESKTOP TABLE */
 
         .table-container {
             background: white;
@@ -250,7 +262,7 @@
             white-space: nowrap;
         }
 
-        /* ================= STATUS ================= */
+        /* STATUS */
 
         .status {
             display: inline-block;
@@ -282,7 +294,7 @@
             color: #52656a;
         }
 
-        /* ================= DELETE ================= */
+        /* DELETE */
 
         .delete-btn {
             border: none;
@@ -301,7 +313,85 @@
             background: #bb2d3b;
         }
 
-        /* ================= EMPTY ================= */
+        /* MOBILE APPOINTMENT CARDS */
+
+        .mobile-appointments {
+            display: none;
+        }
+
+        .appointment-card {
+            background: white;
+            border: 1px solid #e1edef;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 5px 16px rgba(32, 54, 59, 0.05);
+            min-width: 0;
+        }
+
+        .appointment-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #edf1f2;
+        }
+
+        .appointment-card-header h3 {
+            color: #087f8c;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+            line-height: 1.4;
+        }
+
+        .appointment-card-header p {
+            color: #718286;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .mobile-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .mobile-detail {
+            min-width: 0;
+            background: #f8fcfc;
+            border: 1px solid #edf3f4;
+            border-radius: 9px;
+            padding: 11px;
+        }
+
+        .mobile-detail span {
+            display: block;
+            color: #7a898d;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 5px;
+        }
+
+        .mobile-detail strong {
+            display: block;
+            color: #263f44;
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .mobile-delete {
+            width: 100%;
+            margin-top: 15px;
+            padding: 11px;
+            font-size: 13px;
+        }
+
+        /* EMPTY */
 
         .empty-box {
             text-align: center;
@@ -324,7 +414,7 @@
             line-height: 1.6;
         }
 
-        /* ================= BACK BUTTON ================= */
+        /* BACK BUTTON */
 
         .bottom-actions {
             margin-top: 24px;
@@ -345,23 +435,30 @@
             background: #066b76;
         }
 
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
             text-align: center;
             color: #718286;
             padding: 30px 10px;
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        /* ================= RESPONSIVE ================= */
+        /* TABLET */
 
-        @media (max-width: 900px) {
-
+        @media (max-width: 1000px) {
             .filter-form {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr 1fr;
             }
 
+            .search-btn,
+            .reset-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 900px) {
             .navbar {
                 padding: 15px 5%;
             }
@@ -388,23 +485,138 @@
             }
         }
 
-        @media (max-width: 500px) {
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 14px 5%;
+            }
 
             .logo {
-                font-size: 21px;
+                font-size: 19px;
             }
 
             .logout-btn {
-                padding: 8px 13px;
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 22px auto;
+            }
+
+            .header-section {
+                padding: 20px 17px;
+                border-radius: 13px;
             }
 
             .header-section h1 {
                 font-size: 22px;
+                line-height: 1.4;
+            }
+
+            .header-section p {
+                font-size: 13px;
+            }
+
+            .filter-box {
+                padding: 18px 15px;
+                border-radius: 13px;
+            }
+
+            .filter-box h3 {
+                font-size: 16px;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .filter-form input,
+            .filter-form select,
+            .search-btn,
+            .reset-btn {
+                width: 100%;
+                min-height: 44px;
+            }
+
+            .count-box {
+                font-size: 13px;
+            }
+
+            /* Hide desktop table and show cards */
+
+            .table-container {
+                display: none;
+            }
+
+            .mobile-appointments {
+                display: block;
+            }
+
+            .appointment-card {
+                padding: 15px;
+            }
+
+            .appointment-card-header h3 {
+                font-size: 16px;
+            }
+
+            .mobile-details {
+                gap: 9px;
+            }
+
+            .mobile-detail {
+                padding: 10px;
+            }
+
+            .mobile-detail strong {
+                font-size: 12px;
+            }
+
+            .bottom-actions {
+                margin-top: 20px;
             }
 
             .back-btn {
                 width: 100%;
                 text-align: center;
+                padding: 13px;
+                font-size: 13px;
+            }
+
+            .empty-box {
+                padding: 40px 15px;
+            }
+
+            .empty-box h3 {
+                font-size: 18px;
+            }
+
+            footer {
+                padding: 20px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .logo {
+                font-size: 17px;
+            }
+
+            .logout-btn {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .mobile-details {
+                grid-template-columns: 1fr;
+            }
+
+            .header-section h1 {
+                font-size: 20px;
             }
         }
     </style>
@@ -413,6 +625,7 @@
 <body>
 
     <!-- NAVBAR -->
+
     <nav class="navbar">
 
         <div class="logo">
@@ -428,11 +641,12 @@
 
     </nav>
 
-
     <!-- MAIN CONTENT -->
+
     <div class="container">
 
         <!-- HEADER -->
+
         <div class="header-section">
 
             <h1>📅 Manage Appointments</h1>
@@ -444,8 +658,8 @@
 
         </div>
 
-
         <!-- FILTER -->
+
         <div class="filter-box">
 
             <h3>🔍 Search & Filter Appointments</h3>
@@ -504,8 +718,8 @@
 
         </div>
 
-
         <!-- COUNT -->
+
         <div class="count-box">
 
             Total Appointments:
@@ -513,8 +727,8 @@
 
         </div>
 
+        <!-- DESKTOP TABLE -->
 
-        <!-- APPOINTMENT TABLE -->
         <div class="table-container">
 
             {% if appointments %}
@@ -540,55 +754,42 @@
 
                     <tr>
 
-                        <!-- PATIENT -->
                         <td>
                             <span class="patient-name">
                                 {{ appointment.patient_name }}
                             </span>
                         </td>
 
-
-                        <!-- PHONE -->
                         <td>
                             <span class="phone">
                                 {{ appointment.phone }}
                             </span>
                         </td>
 
-
-                        <!-- DOCTOR -->
                         <td>
                             <span class="doctor-name">
                                 Dr. {{ appointment.doctor_name }}
                             </span>
                         </td>
 
-
-                        <!-- SPECIALIZATION -->
                         <td>
                             <span class="specialization">
                                 {{ appointment.specialization }}
                             </span>
                         </td>
 
-
-                        <!-- DATE -->
                         <td>
                             <span class="date-value">
                                 {{ appointment.date }}
                             </span>
                         </td>
 
-
-                        <!-- TIME -->
                         <td>
                             <span class="time-value">
                                 {{ appointment.time }}
                             </span>
                         </td>
 
-
-                        <!-- STATUS -->
                         <td>
 
                             {% if appointment.status == "Booked" %}
@@ -625,8 +826,6 @@
 
                         </td>
 
-
-                        <!-- ACTION -->
                         <td>
 
                             <button
@@ -649,7 +848,6 @@
 
             {% else %}
 
-                <!-- EMPTY STATE -->
                 <div class="empty-box">
 
                     <div class="empty-icon">
@@ -669,8 +867,130 @@
 
         </div>
 
+        <!-- MOBILE APPOINTMENT CARDS -->
+
+        <div class="mobile-appointments">
+
+            {% if appointments %}
+
+                {% for appointment in appointments %}
+
+                    <div class="appointment-card">
+
+                        <div class="appointment-card-header">
+
+                            <div>
+                                <h3>
+                                    {{ appointment.patient_name }}
+                                </h3>
+
+                                <p>
+                                    Patient Appointment
+                                </p>
+                            </div>
+
+                            <div>
+
+                                {% if appointment.status == "Booked" %}
+
+                                    <span class="status booked">
+                                        Booked
+                                    </span>
+
+                                {% elif appointment.status == "Accepted" %}
+
+                                    <span class="status accepted">
+                                        Accepted
+                                    </span>
+
+                                {% elif appointment.status == "Rejected" %}
+
+                                    <span class="status rejected">
+                                        Rejected
+                                    </span>
+
+                                {% elif appointment.status == "Cancelled" %}
+
+                                    <span class="status cancelled">
+                                        Cancelled
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status cancelled">
+                                        {{ appointment.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <div class="mobile-details">
+
+                            <div class="mobile-detail">
+                                <span>Phone</span>
+                                <strong>{{ appointment.phone }}</strong>
+                            </div>
+
+                            <div class="mobile-detail">
+                                <span>Doctor</span>
+                                <strong>Dr. {{ appointment.doctor_name }}</strong>
+                            </div>
+
+                            <div class="mobile-detail">
+                                <span>Specialization</span>
+                                <strong>{{ appointment.specialization }}</strong>
+                            </div>
+
+                            <div class="mobile-detail">
+                                <span>Date</span>
+                                <strong>{{ appointment.date }}</strong>
+                            </div>
+
+                            <div class="mobile-detail">
+                                <span>Time</span>
+                                <strong>{{ appointment.time }}</strong>
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="delete-btn mobile-delete"
+                            onclick="deleteAppointment('{{ appointment._id }}')"
+                        >
+                            🗑️ Delete Appointment
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-box">
+
+                    <div class="empty-icon">
+                        📅
+                    </div>
+
+                    <h3>No Appointments Found</h3>
+
+                    <p>
+                        There are currently no appointments matching
+                        your search or filter.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
 
         <!-- BACK -->
+
         <div class="bottom-actions">
 
             <a
@@ -684,14 +1004,14 @@
 
     </div>
 
-
     <!-- FOOTER -->
+
     <footer>
         © 2026 MediVerse — Smart Healthcare & Emergency Assistance Platform
     </footer>
 
-
     <!-- DELETE CONFIRMATION -->
+
     <script>
 
         function deleteAppointment(appointmentId) {

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,9 +21,7 @@
             min-height: 100vh;
         }
 
-        /* =========================
-           NAVBAR
-        ========================= */
+        /* NAVBAR */
 
         .navbar {
             background: #17373d;
@@ -31,6 +30,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 3px 12px rgba(0,0,0,0.12);
         }
 
@@ -40,6 +40,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
         }
 
         .logo-icon {
@@ -63,6 +64,7 @@
             border-radius: 8px;
             font-size: 14px;
             font-weight: bold;
+            display: inline-block;
             transition: 0.2s;
         }
 
@@ -70,9 +72,7 @@
             background: #bb2d3b;
         }
 
-        /* =========================
-           MAIN CONTAINER
-        ========================= */
+        /* MAIN CONTAINER */
 
         .container {
             width: 90%;
@@ -97,6 +97,7 @@
             color: #667b80;
             margin-top: 7px;
             font-size: 15px;
+            line-height: 1.5;
         }
 
         .dashboard-btn {
@@ -109,15 +110,14 @@
             font-weight: bold;
             transition: 0.2s;
             white-space: nowrap;
+            text-align: center;
         }
 
         .dashboard-btn:hover {
             background: #066b75;
         }
 
-        /* =========================
-           USER COUNT
-        ========================= */
+        /* USER COUNT */
 
         .user-count {
             background: white;
@@ -140,9 +140,7 @@
             color: #087f8c;
         }
 
-        /* =========================
-           TABLE CARD
-        ========================= */
+        /* TABLE CARD */
 
         .table-card {
             background: white;
@@ -163,6 +161,7 @@
         .table-header-icon {
             width: 38px;
             height: 38px;
+            flex-shrink: 0;
             border-radius: 10px;
             background: #edf9fa;
             display: flex;
@@ -177,7 +176,9 @@
         }
 
         .table-wrapper {
+            width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         table {
@@ -196,6 +197,7 @@
             text-align: left;
             font-size: 13px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         td {
@@ -222,17 +224,13 @@
             font-weight: bold;
         }
 
-        .email {
-            color: #5d7479;
-        }
-
+        .email,
         .phone {
             color: #5d7479;
+            overflow-wrap: anywhere;
         }
 
-        /* =========================
-           ROLE BADGES
-        ========================= */
+        /* ROLE BADGES */
 
         .role {
             display: inline-block;
@@ -262,9 +260,7 @@
             color: #c0394b;
         }
 
-        /* =========================
-           DELETE BUTTON
-        ========================= */
+        /* DELETE BUTTON */
 
         .delete-btn {
             border: none;
@@ -276,6 +272,7 @@
             font-size: 13px;
             font-weight: bold;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .delete-btn:hover {
@@ -291,11 +288,78 @@
             font-size: 12px;
             font-weight: bold;
             display: inline-block;
+            white-space: nowrap;
         }
 
-        /* =========================
-           EMPTY STATE
-        ========================= */
+        /* MOBILE USER CARDS */
+
+        .mobile-users {
+            display: none;
+            padding: 14px;
+        }
+
+        .user-card {
+            background: #ffffff;
+            border: 1px solid #e3edef;
+            border-radius: 13px;
+            padding: 16px;
+            margin-bottom: 13px;
+            box-shadow: 0 3px 10px rgba(32,54,59,0.04);
+        }
+
+        .user-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .user-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .user-card-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #20363b;
+            overflow-wrap: anywhere;
+        }
+
+        .user-number {
+            background: #edf9fa;
+            color: #087f8c;
+            padding: 5px 9px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .user-detail {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #667b80;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .user-detail strong {
+            color: #30494e;
+        }
+
+        .user-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            padding-top: 13px;
+            border-top: 1px solid #e8eff0;
+        }
+
+        /* EMPTY STATE */
 
         .empty {
             text-align: center;
@@ -323,62 +387,111 @@
 
         .empty p {
             font-size: 14px;
+            line-height: 1.5;
         }
 
-        /* =========================
-           FOOTER
-        ========================= */
+        /* FOOTER */
 
         footer {
             text-align: center;
             color: #71868b;
             font-size: 13px;
             padding: 30px 15px;
+            line-height: 1.6;
         }
 
-        /* =========================
-           RESPONSIVE
-        ========================= */
+        /* RESPONSIVE */
 
         @media (max-width: 700px) {
 
             .navbar {
-                padding: 15px 4%;
+                padding: 14px 4%;
             }
 
             .logo {
                 font-size: 20px;
+                gap: 7px;
+            }
+
+            .logo-icon {
+                font-size: 21px;
             }
 
             .admin-badge {
                 display: none;
             }
 
+            .logout-btn {
+                padding: 9px 13px;
+                font-size: 13px;
+            }
+
             .container {
                 width: 94%;
-                margin-top: 25px;
+                margin: 25px auto;
             }
 
             .page-header {
                 flex-direction: column;
                 align-items: flex-start;
+                gap: 15px;
             }
 
             .page-header h1 {
                 font-size: 25px;
             }
 
+            .page-header p {
+                font-size: 14px;
+            }
+
             .dashboard-btn {
                 width: 100%;
-                text-align: center;
+            }
+
+            .user-count {
+                padding: 16px 18px;
             }
 
             .table-header {
                 padding: 16px;
             }
 
-            .user-count {
-                padding: 16px 18px;
+            .desktop-users {
+                display: none;
+            }
+
+            .mobile-users {
+                display: block;
+            }
+
+            .empty {
+                padding: 45px 18px;
+            }
+
+            footer {
+                padding: 24px 15px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .logout-btn {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .page-header h1 {
+                font-size: 22px;
+            }
+
+            .user-card {
+                padding: 13px;
             }
         }
     </style>
@@ -386,9 +499,7 @@
 
 <body>
 
-<!-- =========================
-     NAVBAR
-========================= -->
+<!-- NAVBAR -->
 
 <nav class="navbar">
 
@@ -407,9 +518,7 @@
 </nav>
 
 
-<!-- =========================
-     MAIN CONTENT
-========================= -->
+<!-- MAIN CONTENT -->
 
 <div class="container">
 
@@ -461,12 +570,13 @@
 
         </div>
 
-        <div class="table-wrapper">
+        <!-- DESKTOP TABLE -->
+
+        <div class="table-wrapper desktop-users">
 
             <table>
 
                 <thead>
-
                     <tr>
                         <th>#</th>
                         <th>Name</th>
@@ -475,7 +585,6 @@
                         <th>Role</th>
                         <th>Action</th>
                     </tr>
-
                 </thead>
 
                 <tbody>
@@ -484,9 +593,7 @@
 
                     <tr>
 
-                        <td>
-                            {{ loop.index }}
-                        </td>
+                        <td>{{ loop.index }}</td>
 
                         <td>
                             <span class="user-name">
@@ -573,6 +680,104 @@
 
         </div>
 
+
+        <!-- MOBILE USER CARDS -->
+
+        <div class="mobile-users">
+
+            {% for user in users %}
+
+            <div class="user-card">
+
+                <div class="user-card-top">
+
+                    <div class="user-card-name">
+                        {{ user.name }}
+                    </div>
+
+                    <span class="user-number">
+                        #{{ loop.index }}
+                    </span>
+
+                </div>
+
+                <div class="user-detail">
+                    <strong>Email:</strong>
+                    {{ user.email }}
+                </div>
+
+                <div class="user-detail">
+                    <strong>Phone:</strong>
+                    {{ user.phone }}
+                </div>
+
+                <div class="user-card-bottom">
+
+                    <div>
+
+                        {% if user.role == "patient" %}
+
+                            <span class="role role-patient">
+                                Patient
+                            </span>
+
+                        {% elif user.role == "doctor" %}
+
+                            <span class="role role-doctor">
+                                Doctor
+                            </span>
+
+                        {% elif user.role == "admin" %}
+
+                            <span class="role role-admin">
+                                Admin
+                            </span>
+
+                        {% elif user.role == "hospital" %}
+
+                            <span class="role role-hospital">
+                                Hospital
+                            </span>
+
+                        {% else %}
+
+                            <span class="role role-patient">
+                                {{ user.role }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div>
+
+                        {% if user._id|string != session["user_id"] %}
+
+                            <button
+                                class="delete-btn"
+                                onclick="confirmDelete('{{ user._id }}', '{{ user.name }}')"
+                            >
+                                🗑 Delete
+                            </button>
+
+                        {% else %}
+
+                            <span class="protected-btn">
+                                🔒 Current Admin
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
         {% else %}
 
         <div class="empty">
@@ -596,20 +801,14 @@
 </div>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER -->
 
 <footer>
-
     © 2026 MediVerse — Smart Healthcare & Emergency Assistance Platform
-
 </footer>
 
 
-<!-- =========================
-     DELETE CONFIRMATION
-========================= -->
+<!-- DELETE CONFIRMATION -->
 
 <script>
 

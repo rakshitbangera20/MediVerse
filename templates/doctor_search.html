@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,22 +18,27 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: #f4fafb;
             color: #20363b;
+            overflow-x: hidden;
         }
 
-
-        /* ================= NAVBAR ================= */
+        /* NAVBAR */
 
         .navbar {
-            height: 72px;
+            min-height: 72px;
             background: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 6%;
+            padding: 12px 6%;
             box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
+            gap: 12px;
         }
 
         .logo {
@@ -42,6 +48,7 @@
             color: #087f8c;
             font-size: 24px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .logo-icon {
@@ -54,6 +61,7 @@
             align-items: center;
             justify-content: center;
             font-size: 21px;
+            flex-shrink: 0;
         }
 
         .back-nav {
@@ -66,6 +74,7 @@
             font-size: 13px;
             font-weight: 600;
             transition: 0.25s;
+            white-space: nowrap;
         }
 
         .back-nav:hover {
@@ -73,8 +82,7 @@
             color: white;
         }
 
-
-        /* ================= PAGE HEADER ================= */
+        /* PAGE HEADER */
 
         .page-header {
             width: 88%;
@@ -116,17 +124,17 @@
 
         .page-header h1 {
             font-size: 29px;
+            line-height: 1.3;
             margin-bottom: 8px;
         }
 
         .page-header p {
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
             color: rgba(255, 255, 255, 0.92);
         }
 
-
-        /* ================= SEARCH SECTION ================= */
+        /* SEARCH SECTION */
 
         .search-box {
             width: 88%;
@@ -152,6 +160,7 @@
         .search-title p {
             color: #74878b;
             font-size: 13px;
+            line-height: 1.5;
         }
 
         .form-row {
@@ -159,6 +168,10 @@
             grid-template-columns: 1fr 1fr auto;
             gap: 15px;
             align-items: end;
+        }
+
+        .form-group {
+            min-width: 0;
         }
 
         .form-group label {
@@ -180,12 +193,13 @@
             transform: translateY(-50%);
             font-size: 16px;
             color: #7b949a;
+            pointer-events: none;
         }
 
         input,
         select {
             width: 100%;
-            height: 45px;
+            height: 46px;
             padding: 0 13px 0 40px;
             border: 1px solid #d8e4e7;
             border-radius: 9px;
@@ -204,7 +218,7 @@
         }
 
         .search-btn {
-            height: 45px;
+            min-height: 46px;
             padding: 0 22px;
             border: none;
             border-radius: 9px;
@@ -214,6 +228,7 @@
             font-weight: 600;
             cursor: pointer;
             transition: 0.25s;
+            white-space: nowrap;
         }
 
         .search-btn:hover {
@@ -221,8 +236,7 @@
             transform: translateY(-1px);
         }
 
-
-        /* ================= RESULTS ================= */
+        /* RESULTS */
 
         .doctor-container {
             width: 88%;
@@ -243,16 +257,16 @@
         .results-header p {
             color: #74878b;
             font-size: 13px;
+            line-height: 1.5;
         }
 
         .doctor-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
 
-
-        /* ================= DOCTOR CARD ================= */
+        /* DOCTOR CARD */
 
         .doctor-card {
             background: white;
@@ -261,6 +275,7 @@
             padding: 24px;
             box-shadow: 0 5px 18px rgba(0, 0, 0, 0.055);
             transition: 0.25s;
+            min-width: 0;
         }
 
         .doctor-card:hover {
@@ -274,6 +289,7 @@
             align-items: center;
             gap: 14px;
             margin-bottom: 20px;
+            min-width: 0;
         }
 
         .doctor-avatar {
@@ -291,17 +307,19 @@
         .doctor-heading h2 {
             color: #20363b;
             font-size: 19px;
+            line-height: 1.4;
             margin-bottom: 5px;
+            overflow-wrap: anywhere;
         }
 
         .specialization {
             color: #087f8c;
             font-size: 13px;
             font-weight: 600;
+            overflow-wrap: anywhere;
         }
 
-
-        /* ================= DOCTOR DETAILS ================= */
+        /* DOCTOR DETAILS */
 
         .doctor-details {
             border-top: 1px solid #edf1f2;
@@ -309,11 +327,13 @@
         }
 
         .detail {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin: 11px 0;
+            display: grid;
+            grid-template-columns: 24px 115px minmax(0, 1fr);
+            align-items: start;
+            gap: 8px;
+            margin: 13px 0;
             font-size: 13px;
+            min-width: 0;
         }
 
         .detail-icon {
@@ -324,12 +344,13 @@
 
         .detail-label {
             color: #7a8b8f;
-            min-width: 115px;
         }
 
         .detail-value {
             color: #304b52;
             font-weight: 500;
+            overflow-wrap: anywhere;
+            min-width: 0;
         }
 
         .available {
@@ -342,15 +363,14 @@
             font-weight: 600;
         }
 
-
-        /* ================= BOOK BUTTON ================= */
+        /* BOOK BUTTON */
 
         .book-btn {
             display: block;
             width: 100%;
             text-align: center;
             margin-top: 20px;
-            padding: 12px;
+            padding: 13px;
             background: #087f8c;
             color: white;
             text-decoration: none;
@@ -365,8 +385,7 @@
             transform: translateY(-1px);
         }
 
-
-        /* ================= NO RESULTS ================= */
+        /* NO RESULTS */
 
         .no-results {
             background: white;
@@ -398,11 +417,10 @@
         .no-results p {
             color: #74878b;
             font-size: 13px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
             margin-top: 55px;
@@ -421,10 +439,10 @@
         footer p {
             color: #b9cbce;
             font-size: 12px;
+            line-height: 1.6;
         }
 
-
-        /* ================= RESPONSIVE ================= */
+        /* TABLET */
 
         @media (max-width: 850px) {
 
@@ -439,70 +457,183 @@
             .doctor-grid {
                 grid-template-columns: 1fr;
             }
+
         }
 
+        /* MOBILE */
 
         @media (max-width: 600px) {
 
             .navbar {
-                height: auto;
-                padding: 14px 5%;
+                min-height: 64px;
+                padding: 12px 4%;
             }
 
             .logo {
-                font-size: 21px;
+                font-size: 20px;
+                gap: 7px;
             }
 
             .logo-icon {
                 width: 35px;
                 height: 35px;
+                font-size: 18px;
+            }
+
+            .back-nav {
+                padding: 9px 12px;
+                font-size: 12px;
             }
 
             .page-header {
                 width: 92%;
-                padding: 28px 25px;
+                padding: 27px 23px;
                 margin-top: 22px;
+                border-radius: 17px;
+            }
+
+            .header-label {
+                font-size: 11px;
             }
 
             .page-header h1 {
-                font-size: 24px;
+                font-size: 25px;
+            }
+
+            .page-header p {
+                font-size: 13px;
             }
 
             .search-box {
                 width: 92%;
-                padding: 23px;
+                padding: 22px;
+                margin: 22px auto;
+                border-radius: 15px;
+            }
+
+            .search-title h2 {
+                font-size: 19px;
             }
 
             .form-row {
                 grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .search-btn {
+                width: 100%;
+                min-height: 47px;
             }
 
             .doctor-container {
                 width: 92%;
+                margin: 30px auto;
+            }
+
+            .results-header h2 {
+                font-size: 21px;
+            }
+
+            .doctor-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
             }
 
             .doctor-card {
                 padding: 21px;
+                border-radius: 15px;
+            }
+
+            .doctor-heading {
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .doctor-avatar {
+                width: 52px;
+                height: 52px;
+                font-size: 25px;
+            }
+
+            .doctor-heading h2 {
+                font-size: 17px;
             }
 
             .detail {
-                flex-wrap: wrap;
+                grid-template-columns: 22px 95px minmax(0, 1fr);
+                gap: 7px;
+                font-size: 12px;
+                margin: 14px 0;
             }
 
-            .detail-label {
-                min-width: 100px;
+            .detail-icon {
+                width: 22px;
             }
+
+            .available {
+                font-size: 11px;
+            }
+
+            .book-btn {
+                padding: 13px;
+                font-size: 13px;
+            }
+
+            .no-results {
+                padding: 35px 18px;
+            }
+
+            footer {
+                margin-top: 40px;
+                padding: 22px 15px;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-nav {
+                padding: 8px 9px;
+                font-size: 11px;
+            }
+
+            .page-header {
+                padding: 23px 18px;
+            }
+
+            .page-header h1 {
+                font-size: 22px;
+            }
+
+            .search-box {
+                padding: 18px;
+            }
+
+            .doctor-card {
+                padding: 17px;
+            }
+
+            .detail {
+                grid-template-columns: 20px 82px minmax(0, 1fr);
+                gap: 5px;
+                font-size: 11px;
+            }
+
         }
 
     </style>
 
 </head>
 
-
 <body>
 
-
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
@@ -516,15 +647,13 @@
 
         </div>
 
-
         <a href="/dashboard" class="back-nav">
             ← Dashboard
         </a>
 
     </nav>
 
-
-    <!-- ================= HEADER ================= -->
+    <!-- HEADER -->
 
     <section class="page-header">
 
@@ -547,8 +676,7 @@
 
     </section>
 
-
-    <!-- ================= SEARCH BOX ================= -->
+    <!-- SEARCH BOX -->
 
     <div class="search-box">
 
@@ -564,11 +692,9 @@
 
         </div>
 
-
         <form method="POST">
 
             <div class="form-row">
-
 
                 <!-- SPECIALIZATION -->
 
@@ -624,7 +750,6 @@
 
                 </div>
 
-
                 <!-- CITY -->
 
                 <div class="form-group">
@@ -651,7 +776,6 @@
 
                 </div>
 
-
                 <!-- SEARCH -->
 
                 <button
@@ -667,11 +791,9 @@
 
     </div>
 
-
-    <!-- ================= RESULTS ================= -->
+    <!-- RESULTS -->
 
     <div class="doctor-container">
-
 
         {% if doctors %}
 
@@ -687,14 +809,11 @@
 
             </div>
 
-
             <div class="doctor-grid">
-
 
                 {% for doctor in doctors %}
 
                     <div class="doctor-card">
-
 
                         <!-- DOCTOR HEADER -->
 
@@ -718,11 +837,9 @@
 
                         </div>
 
-
                         <!-- DETAILS -->
 
                         <div class="doctor-details">
-
 
                             <div class="detail">
 
@@ -740,7 +857,6 @@
 
                             </div>
 
-
                             <div class="detail">
 
                                 <div class="detail-icon">
@@ -756,7 +872,6 @@
                                 </div>
 
                             </div>
-
 
                             <div class="detail">
 
@@ -774,7 +889,6 @@
 
                             </div>
 
-
                             <div class="detail">
 
                                 <div class="detail-icon">
@@ -790,7 +904,6 @@
                                 </div>
 
                             </div>
-
 
                             <div class="detail">
 
@@ -812,9 +925,7 @@
 
                             </div>
 
-
                         </div>
-
 
                         <!-- BOOK APPOINTMENT -->
 
@@ -829,12 +940,9 @@
 
                 {% endfor %}
 
-
             </div>
 
-
         {% elif request.method == "POST" %}
-
 
             <!-- NO DOCTORS -->
 
@@ -857,14 +965,11 @@
 
             </div>
 
-
         {% endif %}
-
 
     </div>
 
-
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer>
 
@@ -877,7 +982,6 @@
         </p>
 
     </footer>
-
 
 </body>
 </html>

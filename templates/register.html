@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,6 +139,7 @@
         .register-subtitle {
             color: #718087;
             font-size: 14px;
+            line-height: 1.5;
             margin-bottom: 25px;
         }
 
@@ -149,6 +151,7 @@
         .form-group {
             margin-bottom: 17px;
             flex: 1;
+            min-width: 0;
         }
 
         .form-group.full {
@@ -175,11 +178,13 @@
             font-size: 16px;
             color: #7b949a;
             z-index: 1;
+            pointer-events: none;
         }
 
         .input-wrapper input,
         .input-wrapper select {
             width: 100%;
+            min-width: 0;
             padding: 13px 42px;
             border: 1px solid #d8e4e7;
             border-radius: 10px;
@@ -211,6 +216,7 @@
             cursor: pointer;
             font-size: 16px;
             color: #71878c;
+            padding: 5px;
         }
 
         /* SPECIALIZATION */
@@ -244,6 +250,7 @@
             margin-top: 20px;
             font-size: 13px;
             color: #718087;
+            line-height: 1.5;
         }
 
         .login-text a {
@@ -261,40 +268,142 @@
             margin-top: 20px;
             color: #8a999d;
             font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .register-section {
+                padding: 40px 30px;
+            }
+
+            .welcome-section {
+                padding: 40px 30px;
+            }
         }
 
         /* MOBILE */
 
         @media (max-width: 750px) {
+            body {
+                padding: 16px;
+                align-items: flex-start;
+            }
 
             .register-container {
-                max-width: 470px;
+                max-width: 500px;
                 min-height: auto;
+                flex-direction: column;
+                border-radius: 18px;
+                margin: auto;
             }
 
             .welcome-section {
-                display: none;
+                width: 100%;
+                padding: 22px 25px;
+                min-height: auto;
+            }
+
+            .health-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 25px;
+                margin-bottom: 10px;
+            }
+
+            .logo {
+                font-size: 27px;
+                margin-bottom: 5px;
+            }
+
+            .tagline {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .features {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 5px 10px;
+                margin-top: 15px;
+            }
+
+            .feature {
+                font-size: 12px;
+                margin: 4px 0;
+            }
+
+            .feature span {
+                font-size: 15px;
+                margin-right: 6px;
             }
 
             .register-section {
                 width: 100%;
-                padding: 40px 30px;
+                padding: 30px 25px;
+            }
+
+            .register-title {
+                font-size: 27px;
+            }
+
+            .register-subtitle {
+                font-size: 13px;
+                margin-bottom: 22px;
             }
 
             .form-row {
                 flex-direction: column;
                 gap: 0;
             }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .input-wrapper input,
+            .input-wrapper select {
+                padding-top: 14px;
+                padding-bottom: 14px;
+                font-size: 14px;
+            }
+
+            .register-button {
+                padding: 15px;
+                margin-top: 5px;
+            }
+
+            .login-text {
+                margin-top: 18px;
+            }
         }
 
+        /* SMALL MOBILE */
+
         @media (max-width: 400px) {
+            body {
+                padding: 10px;
+            }
 
             .register-section {
-                padding: 35px 22px;
+                padding: 25px 18px;
+            }
+
+            .welcome-section {
+                padding: 20px 18px;
             }
 
             .register-title {
-                font-size: 27px;
+                font-size: 25px;
+            }
+
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .feature {
+                font-size: 11px;
             }
         }
     </style>
@@ -342,7 +451,6 @@
 
         </div>
 
-
         <!-- RIGHT SIDE -->
 
         <div class="register-section">
@@ -352,7 +460,6 @@
             <p class="register-subtitle">
                 Join MediVerse and access healthcare services in one place.
             </p>
-
 
             <form method="POST">
 
@@ -373,13 +480,13 @@
                                 id="name"
                                 name="name"
                                 placeholder="Enter your name"
+                                autocomplete="name"
                                 required
                             >
 
                         </div>
 
                     </div>
-
 
                     <div class="form-group">
 
@@ -390,10 +497,12 @@
                             <span class="input-icon">📱</span>
 
                             <input
-                                type="text"
+                                type="tel"
                                 id="phone"
                                 name="phone"
                                 placeholder="Enter phone number"
+                                autocomplete="tel"
+                                inputmode="tel"
                                 required
                             >
 
@@ -402,7 +511,6 @@
                     </div>
 
                 </div>
-
 
                 <!-- EMAIL -->
 
@@ -419,13 +527,13 @@
                             id="email"
                             name="email"
                             placeholder="Enter your email"
+                            autocomplete="email"
                             required
                         >
 
                     </div>
 
                 </div>
-
 
                 <!-- PASSWORD -->
 
@@ -442,6 +550,7 @@
                             id="password"
                             name="password"
                             placeholder="Create a password"
+                            autocomplete="new-password"
                             required
                         >
 
@@ -450,6 +559,7 @@
                             class="password-toggle"
                             onclick="togglePassword()"
                             id="toggleButton"
+                            aria-label="Show password"
                         >
                             👁
                         </button>
@@ -457,7 +567,6 @@
                     </div>
 
                 </div>
-
 
                 <!-- ACCOUNT TYPE -->
 
@@ -480,7 +589,6 @@
                     </div>
 
                 </div>
-
 
                 <!-- SPECIALIZATION -->
 
@@ -540,7 +648,6 @@
 
                 </div>
 
-
                 <!-- CREATE ACCOUNT -->
 
                 <button
@@ -552,17 +659,10 @@
 
             </form>
 
-
             <p class="login-text">
-
                 Already have an account?
-
-                <a href="/login">
-                    Login here
-                </a>
-
+                <a href="/login">Login here</a>
             </p>
-
 
             <p class="secure-text">
                 🔐 Your account information is securely protected.
@@ -572,12 +672,9 @@
 
     </div>
 
-
     <script>
 
-        /* =========================
-           PASSWORD SHOW / HIDE
-        ========================= */
+        /* PASSWORD SHOW / HIDE */
 
         function togglePassword() {
 
@@ -591,19 +688,18 @@
 
                 password.type = "text";
                 toggleButton.textContent = "🙈";
+                toggleButton.setAttribute("aria-label", "Hide password");
 
             } else {
 
                 password.type = "password";
                 toggleButton.textContent = "👁";
+                toggleButton.setAttribute("aria-label", "Show password");
 
             }
         }
 
-
-        /* =========================
-           DOCTOR SPECIALIZATION
-        ========================= */
+        /* DOCTOR SPECIALIZATION */
 
         const roleSelect =
             document.getElementById("role");
@@ -614,43 +710,27 @@
         const specializationSelect =
             document.getElementById("specialization");
 
+        function updateSpecialization() {
 
-        roleSelect.addEventListener("change", function () {
+            if (roleSelect.value === "doctor") {
 
-            if (this.value === "doctor") {
-
-                // Show specialization
                 specializationGroup.style.display = "block";
-
-                // Make specialization compulsory
                 specializationSelect.required = true;
 
             } else {
 
-                // Hide specialization
                 specializationGroup.style.display = "none";
-
-                // Make specialization optional
                 specializationSelect.required = false;
-
-                // Clear selected specialization
                 specializationSelect.value = "";
 
             }
-
-        });
-
-
-        /* =========================
-           CHECK INITIAL ROLE
-        ========================= */
-
-        if (roleSelect.value === "doctor") {
-
-            specializationGroup.style.display = "block";
-            specializationSelect.required = true;
-
         }
+
+        roleSelect.addEventListener("change", updateSpecialization);
+
+        /* CHECK INITIAL ROLE */
+
+        updateSpecialization();
 
     </script>
 

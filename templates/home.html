@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,12 +15,18 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
         body {
             background: #f4fafb;
             color: #20363b;
+            overflow-x: hidden;
         }
 
-        /* ================= NAVBAR ================= */
+        /* NAVBAR */
 
         .navbar {
             background: linear-gradient(135deg, #087f8c, #0aa6a6);
@@ -37,6 +44,7 @@
         .logo {
             font-size: 25px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .nav-links {
@@ -60,7 +68,7 @@
         .nav-btn {
             background: white;
             color: #087f8c !important;
-            padding: 9px 18px;
+            padding: 10px 20px;
             border-radius: 8px;
         }
 
@@ -69,7 +77,20 @@
             opacity: 1 !important;
         }
 
-        /* ================= HERO ================= */
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            border-radius: 7px;
+            font-size: 25px;
+            width: 42px;
+            height: 38px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* HERO */
 
         .hero {
             width: 90%;
@@ -83,6 +104,7 @@
 
         .hero-content {
             flex: 1;
+            min-width: 0;
         }
 
         .hero-badge {
@@ -97,7 +119,7 @@
         }
 
         .hero h1 {
-            font-size: 48px;
+            font-size: clamp(34px, 4vw, 48px);
             line-height: 1.15;
             color: #17373d;
             margin-bottom: 20px;
@@ -121,16 +143,21 @@
             flex-wrap: wrap;
         }
 
-        .primary-btn {
+        .primary-btn,
+        .secondary-btn {
             display: inline-block;
             text-decoration: none;
-            background: linear-gradient(135deg, #087f8c, #0aa6a6);
-            color: white;
             padding: 13px 24px;
             border-radius: 9px;
             font-weight: bold;
-            box-shadow: 0 5px 15px rgba(8, 127, 140, 0.2);
+            text-align: center;
             transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #087f8c, #0aa6a6);
+            color: white;
+            box-shadow: 0 5px 15px rgba(8, 127, 140, 0.2);
         }
 
         .primary-btn:hover {
@@ -138,25 +165,20 @@
         }
 
         .secondary-btn {
-            display: inline-block;
-            text-decoration: none;
             background: white;
             color: #087f8c;
             border: 1px solid #cfe3e5;
-            padding: 13px 24px;
-            border-radius: 9px;
-            font-weight: bold;
-            transition: 0.3s;
         }
 
         .secondary-btn:hover {
             background: #edf9fa;
         }
 
-        /* ================= HERO CARD ================= */
+        /* HERO CARD */
 
         .hero-card {
             flex: 0 0 400px;
+            max-width: 100%;
             background: white;
             border: 1px solid #e1edef;
             border-radius: 22px;
@@ -205,7 +227,7 @@
             font-weight: 600;
         }
 
-        /* ================= COMMON SECTION ================= */
+        /* COMMON SECTION */
 
         .section {
             width: 90%;
@@ -231,11 +253,11 @@
             line-height: 1.6;
         }
 
-        /* ================= SERVICES ================= */
+        /* SERVICES */
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
         }
 
@@ -289,7 +311,7 @@
             text-decoration: underline;
         }
 
-        /* ================= EMERGENCY ================= */
+        /* EMERGENCY */
 
         .emergency-section {
             width: 90%;
@@ -328,11 +350,11 @@
             font-size: 75px;
         }
 
-        /* ================= HOW IT WORKS ================= */
+        /* HOW IT WORKS */
 
         .steps {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 25px;
         }
 
@@ -370,7 +392,7 @@
             line-height: 1.6;
         }
 
-        /* ================= ABOUT ================= */
+        /* ABOUT */
 
         .about-box {
             background: white;
@@ -393,7 +415,7 @@
             margin: auto;
         }
 
-        /* ================= CTA ================= */
+        /* CTA */
 
         .cta {
             width: 90%;
@@ -415,9 +437,10 @@
         .cta p {
             color: #6b7f84;
             margin-bottom: 25px;
+            line-height: 1.6;
         }
 
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
             background: #17373d;
@@ -435,15 +458,21 @@
             color: #c7d7da;
             font-size: 14px;
             margin-top: 8px;
+            line-height: 1.6;
         }
 
-        /* ================= MOBILE ================= */
+        /* TABLET */
 
         @media (max-width: 900px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
 
             .hero {
                 flex-direction: column;
                 text-align: center;
+                gap: 35px;
             }
 
             .hero p {
@@ -457,11 +486,13 @@
 
             .hero-card {
                 width: 100%;
+                max-width: 550px;
                 flex: auto;
+                text-align: left;
             }
 
             .services-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .steps {
@@ -472,7 +503,13 @@
                 flex-direction: column;
                 text-align: center;
             }
+
+            .emergency-content p {
+                margin: auto;
+            }
         }
+
+        /* MOBILE NAVIGATION */
 
         @media (max-width: 600px) {
 
@@ -480,60 +517,233 @@
                 padding: 14px 5%;
             }
 
-            .nav-links a:not(.nav-btn) {
-                display: none;
-            }
-
             .logo {
                 font-size: 21px;
             }
 
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #087f8c;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 5% 18px;
+                box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px 10px;
+                text-align: center;
+                border-bottom: 1px solid rgba(255,255,255,0.15);
+            }
+
+            .nav-links .nav-btn {
+                margin-top: 10px;
+                border-radius: 8px;
+                border-bottom: none;
+            }
+
+            /* HERO */
+
             .hero {
-                margin-top: 35px;
+                width: 90%;
+                margin: 35px auto 55px;
+                gap: 30px;
+            }
+
+            .hero-badge {
+                font-size: 12px;
             }
 
             .hero h1 {
-                font-size: 36px;
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .hero-buttons a {
+                width: 100%;
             }
 
             .hero-card {
-                padding: 25px;
+                padding: 24px;
+                border-radius: 17px;
             }
 
-            .services-grid {
-                grid-template-columns: 1fr;
+            .hero-card h3 {
+                font-size: 21px;
             }
+
+            /* SECTIONS */
 
             .section {
+                width: 90%;
                 margin: 60px auto;
             }
 
+            .section-heading {
+                margin-bottom: 28px;
+            }
+
             .section-heading h2 {
-                font-size: 27px;
+                font-size: 26px;
+            }
+
+            .section-heading p {
+                font-size: 14px;
+            }
+
+            /* SERVICES */
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .service-card {
+                padding: 24px;
+            }
+
+            /* EMERGENCY */
+
+            .emergency-section {
+                width: 90%;
+                margin: 60px auto;
             }
 
             .emergency-box {
                 padding: 30px 22px;
+                gap: 20px;
+                border-radius: 17px;
             }
 
             .emergency-content h2 {
-                font-size: 26px;
+                font-size: 24px;
             }
+
+            .emergency-content p {
+                font-size: 14px;
+            }
+
+            .emergency-icon {
+                font-size: 55px;
+            }
+
+            /* STEPS */
+
+            .step {
+                padding: 25px 20px;
+            }
+
+            /* ABOUT */
 
             .about-box {
                 padding: 28px 20px;
             }
 
+            .about-box h2 {
+                font-size: 21px;
+            }
+
+            .about-box p {
+                font-size: 14px;
+            }
+
+            /* CTA */
+
             .cta {
+                width: 90%;
+                margin: 60px auto;
                 padding: 35px 20px;
             }
+
+            .cta h2 {
+                font-size: 25px;
+            }
+
+            .cta p {
+                font-size: 14px;
+            }
+
+            /* FOOTER */
+
+            footer {
+                padding: 28px 18px;
+                margin-top: 50px;
+            }
+
+            footer p {
+                font-size: 12px;
+            }
         }
+
+        /* VERY SMALL PHONES */
+
+        @media (max-width: 360px) {
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .hero-card {
+                padding: 20px;
+            }
+
+            .section-heading h2 {
+                font-size: 23px;
+            }
+
+            .service-card {
+                padding: 20px;
+            }
+        }
+
+        /* REDUCE ANIMATION FOR ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
@@ -541,7 +751,18 @@
             🏥 MediVerse
         </div>
 
-        <div class="nav-links">
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+        >
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
 
             <a href="#services">Services</a>
 
@@ -556,7 +777,7 @@
     </nav>
 
 
-    <!-- ================= HERO ================= -->
+    <!-- HERO -->
 
     <section class="hero">
 
@@ -632,7 +853,7 @@
     </section>
 
 
-    <!-- ================= SERVICES ================= -->
+    <!-- SERVICES -->
 
     <section class="section" id="services">
 
@@ -652,18 +873,11 @@
 
         <div class="services-grid">
 
-
-            <!-- Doctor -->
-
             <div class="service-card">
 
-                <div class="service-icon">
-                    🩺
-                </div>
+                <div class="service-icon">🩺</div>
 
-                <h3>
-                    Find a Doctor
-                </h3>
+                <h3>Find a Doctor</h3>
 
                 <p>
                     Search for doctors based on specialization and city
@@ -677,17 +891,11 @@
             </div>
 
 
-            <!-- Hospital -->
-
             <div class="service-card">
 
-                <div class="service-icon">
-                    🏥
-                </div>
+                <div class="service-icon">🏥</div>
 
-                <h3>
-                    Find a Hospital
-                </h3>
+                <h3>Find a Hospital</h3>
 
                 <p>
                     Search for hospitals based on city and access available
@@ -701,17 +909,11 @@
             </div>
 
 
-            <!-- Blood Donor -->
-
             <div class="service-card">
 
-                <div class="service-icon">
-                    🩸
-                </div>
+                <div class="service-icon">🩸</div>
 
-                <h3>
-                    Find Blood Donor
-                </h3>
+                <h3>Find Blood Donor</h3>
 
                 <p>
                     Search for available blood donors using blood group and
@@ -725,17 +927,11 @@
             </div>
 
 
-            <!-- Appointment -->
-
             <div class="service-card">
 
-                <div class="service-icon">
-                    📅
-                </div>
+                <div class="service-icon">📅</div>
 
-                <h3>
-                    Book Appointment
-                </h3>
+                <h3>Book Appointment</h3>
 
                 <p>
                     Book an appointment with an available doctor by providing
@@ -749,17 +945,11 @@
             </div>
 
 
-            <!-- Donor -->
-
             <div class="service-card">
 
-                <div class="service-icon">
-                    ❤️
-                </div>
+                <div class="service-icon">❤️</div>
 
-                <h3>
-                    Become a Donor
-                </h3>
+                <h3>Become a Donor</h3>
 
                 <p>
                     Register your donor information and make yourself
@@ -773,17 +963,11 @@
             </div>
 
 
-            <!-- Map -->
-
             <div class="service-card">
 
-                <div class="service-icon">
-                    📍
-                </div>
+                <div class="service-icon">📍</div>
 
-                <h3>
-                    Location Services
-                </h3>
+                <h3>Location Services</h3>
 
                 <p>
                     Use location-based services to explore healthcare
@@ -801,7 +985,7 @@
     </section>
 
 
-    <!-- ================= EMERGENCY ================= -->
+    <!-- EMERGENCY -->
 
     <section class="emergency-section">
 
@@ -831,7 +1015,7 @@
     </section>
 
 
-    <!-- ================= HOW IT WORKS ================= -->
+    <!-- HOW IT WORKS -->
 
     <section class="section">
 
@@ -850,16 +1034,11 @@
 
         <div class="steps">
 
-
             <div class="step">
 
-                <div class="step-number">
-                    1
-                </div>
+                <div class="step-number">1</div>
 
-                <h3>
-                    Register
-                </h3>
+                <h3>Register</h3>
 
                 <p>
                     Create your MediVerse account and provide the required
@@ -871,13 +1050,9 @@
 
             <div class="step">
 
-                <div class="step-number">
-                    2
-                </div>
+                <div class="step-number">2</div>
 
-                <h3>
-                    Search
-                </h3>
+                <h3>Search</h3>
 
                 <p>
                     Find doctors, hospitals or blood donors according to
@@ -889,13 +1064,9 @@
 
             <div class="step">
 
-                <div class="step-number">
-                    3
-                </div>
+                <div class="step-number">3</div>
 
-                <h3>
-                    Get Assistance
-                </h3>
+                <h3>Get Assistance</h3>
 
                 <p>
                     Book appointments, manage requests and access healthcare
@@ -909,7 +1080,7 @@
     </section>
 
 
-    <!-- ================= ABOUT ================= -->
+    <!-- ABOUT -->
 
     <section class="section" id="about">
 
@@ -941,7 +1112,7 @@
     </section>
 
 
-    <!-- ================= CTA ================= -->
+    <!-- CTA -->
 
     <section class="cta">
 
@@ -961,7 +1132,7 @@
     </section>
 
 
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer>
 
@@ -978,6 +1149,70 @@
         </p>
 
     </footer>
+
+
+    <!-- MOBILE MENU SCRIPT -->
+
+    <script>
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+
+        // Close menu after clicking a navigation link
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+        // Reset mobile menu when switching to desktop width
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 600) {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>

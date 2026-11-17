@@ -1,22 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d6efd">
 
     <title>MediVerse | Location Services</title>
 
-
     <!-- Leaflet CSS -->
-
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     >
-
 
     <style>
 
@@ -27,383 +25,389 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
-
         body {
             background: #f4f8fc;
+            color: #1f2937;
+            overflow-x: hidden;
         }
 
-
-        /* ================= NAVBAR ================= */
+        /* NAVBAR */
 
         .navbar {
-
             background: #0d6efd;
-
             color: white;
-
             padding: 16px 7%;
-
             display: flex;
-
             justify-content: space-between;
-
             align-items: center;
+            gap: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
         }
-
 
         .logo {
-
             font-size: 24px;
-
             font-weight: bold;
+            white-space: nowrap;
         }
-
 
         .back-btn {
-
             background: white;
-
             color: #0d6efd;
-
-            padding: 9px 18px;
-
+            padding: 10px 18px;
             border-radius: 7px;
-
             text-decoration: none;
-
             font-weight: bold;
-        }
-
-
-        /* ================= HEADER ================= */
-
-        .header {
-
-            width: 86%;
-
-            margin: 30px auto 20px;
-
-            text-align: center;
-        }
-
-
-        .header h1 {
-
-            color: #1f2937;
-
-            margin-bottom: 10px;
-
-            font-size: 32px;
-        }
-
-
-        .header p {
-
-            color: #6b7280;
-
-            font-size: 16px;
-        }
-
-
-        /* ================= LOCATION BUTTON ================= */
-
-        .location-section {
-
-            width: 86%;
-
-            margin: 20px auto;
-
-            text-align: center;
-        }
-
-
-        .location-btn {
-
-            background: #0d6efd;
-
-            color: white;
-
-            border: none;
-
-            padding: 12px 22px;
-
-            border-radius: 8px;
-
-            cursor: pointer;
-
-            font-size: 15px;
-
-            font-weight: bold;
-        }
-
-
-        .location-btn:hover {
-
-            background: #0958c9;
-        }
-
-
-        #locationStatus {
-
-            margin-top: 12px;
-
-            color: #555;
-
-            font-size: 14px;
-        }
-
-
-        /* ================= FILTERS ================= */
-
-        .filters {
-
-            width: 86%;
-
-            margin: 25px auto;
-
-            display: flex;
-
-            justify-content: center;
-
-            gap: 12px;
-
-            flex-wrap: wrap;
-        }
-
-
-        .filter-btn {
-
-            border: none;
-
-            padding: 11px 20px;
-
-            border-radius: 8px;
-
-            cursor: pointer;
-
-            font-size: 14px;
-
-            font-weight: bold;
-
-            background: white;
-
-            color: #374151;
-
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-
+            white-space: nowrap;
             transition: 0.2s;
         }
 
+        .back-btn:hover {
+            background: #eaf2ff;
+        }
+
+        /* HEADER */
+
+        .header {
+            width: 86%;
+            margin: 35px auto 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 32px;
+            line-height: 1.3;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* LOCATION BUTTON */
+
+        .location-section {
+            width: 86%;
+            margin: 22px auto;
+            text-align: center;
+        }
+
+        .location-btn {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            min-height: 46px;
+            transition: 0.2s;
+        }
+
+        .location-btn:hover {
+            background: #0958c9;
+            transform: translateY(-1px);
+        }
+
+        #locationStatus {
+            margin-top: 12px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            width: 86%;
+            margin: 25px auto;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            background: white;
+            color: #374151;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: 0.2s;
+            min-height: 42px;
+        }
 
         .filter-btn:hover {
-
             transform: translateY(-2px);
         }
 
-
         .filter-btn.active {
-
             background: #0d6efd;
-
             color: white;
         }
 
-
-        /* ================= MAP ================= */
+        /* MAP */
 
         .map-container {
-
             width: 86%;
-
             margin: 20px auto 40px;
-
             background: white;
-
             padding: 12px;
-
             border-radius: 15px;
-
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
         }
-
 
         #map {
-
             height: 550px;
-
             width: 100%;
-
             border-radius: 12px;
+            z-index: 1;
         }
 
-
-        /* ================= CUSTOM MARKERS ================= */
+        /* CUSTOM MARKERS */
 
         .custom-marker {
-
             width: 38px;
-
             height: 38px;
-
             border-radius: 50%;
-
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
             font-size: 20px;
-
             border: 3px solid white;
-
-            box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
         }
 
-
         .doctor-marker {
-
             background: #0d6efd;
         }
 
-
         .hospital-marker {
-
             background: #dc3545;
         }
 
-
         .donor-marker {
-
             background: #198754;
         }
 
-
         .current-marker {
-
             background: #6f42c1;
         }
 
-
-        /* ================= LEGEND ================= */
+        /* LEGEND */
 
         .legend {
-
             width: 86%;
-
             margin: 0 auto 40px;
-
             display: grid;
-
             grid-template-columns: repeat(3, 1fr);
-
             gap: 20px;
         }
 
-
         .legend-card {
-
             background: white;
-
-            padding: 20px;
-
+            padding: 22px 18px;
             border-radius: 12px;
-
             text-align: center;
-
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            transition: 0.2s;
         }
 
+        .legend-card:hover {
+            transform: translateY(-3px);
+        }
 
         .legend-icon {
-
             font-size: 30px;
-
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
-
 
         .legend-card h3 {
-
             margin-bottom: 8px;
-
             color: #1f2937;
+            font-size: 18px;
         }
-
 
         .legend-card p {
-
             color: #6b7280;
-
             font-size: 14px;
+            line-height: 1.5;
         }
 
-
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
-
             background: #172033;
-
             color: white;
-
             text-align: center;
-
-            padding: 20px;
-
+            padding: 22px 15px;
             margin-top: 30px;
         }
 
-
         footer p {
-
             color: #d1d5db;
-
             font-size: 14px;
+            line-height: 1.6;
         }
 
+        /* TABLET */
 
-        /* ================= RESPONSIVE ================= */
-
-        @media (max-width: 700px) {
-
-            .navbar {
-
-                padding: 14px 5%;
-            }
-
-
-            .logo {
-
-                font-size: 20px;
-            }
-
+        @media (max-width: 900px) {
 
             .header,
             .location-section,
             .filters,
             .map-container,
             .legend {
-
                 width: 92%;
             }
 
+            .legend {
+                gap: 12px;
+            }
+
+            .legend-card {
+                padding: 18px 12px;
+            }
+
+            #map {
+                height: 480px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 14px 4%;
+                gap: 8px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .back-btn {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .header {
+                margin: 28px auto 18px;
+            }
 
             .header h1 {
-
                 font-size: 25px;
             }
 
-
-            #map {
-
-                height: 450px;
+            .header p {
+                font-size: 14px;
             }
 
+            .location-section {
+                margin: 20px auto;
+            }
+
+            .location-btn {
+                width: 100%;
+                max-width: 320px;
+                font-size: 14px;
+            }
+
+            #locationStatus {
+                font-size: 13px;
+                padding: 0 5px;
+            }
+
+            .filters {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                margin: 22px auto;
+            }
+
+            .filter-btn {
+                width: 100%;
+                padding: 11px 7px;
+                font-size: 13px;
+            }
+
+            .map-container {
+                padding: 7px;
+                border-radius: 12px;
+                margin: 18px auto 30px;
+            }
+
+            #map {
+                height: 430px;
+                border-radius: 9px;
+            }
 
             .legend {
-
                 grid-template-columns: 1fr;
+                gap: 13px;
+                margin-bottom: 30px;
+            }
+
+            .legend-card {
+                padding: 19px 15px;
+            }
+
+            .legend-icon {
+                font-size: 28px;
+            }
+
+            .legend-card h3 {
+                font-size: 17px;
+            }
+
+            .legend-card p {
+                font-size: 13px;
+            }
+
+            footer {
+                padding: 19px 13px;
+            }
+
+            footer p {
+                font-size: 12px;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-btn {
+                font-size: 11px;
+                padding: 8px 9px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            #map {
+                height: 360px;
+            }
+
+            .filter-btn {
+                font-size: 12px;
             }
 
         }
@@ -412,18 +416,15 @@
 
 </head>
 
-
 <body>
 
-
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
         <div class="logo">
             🏥 MediVerse
         </div>
-
 
         <a
             href="{{ url_for('dashboard') }}"
@@ -434,8 +435,7 @@
 
     </nav>
 
-
-    <!-- ================= HEADER ================= -->
+    <!-- HEADER -->
 
     <div class="header">
 
@@ -443,34 +443,31 @@
             📍 Healthcare Location Services
         </h1>
 
-
         <p>
             Find nearby doctors, hospitals and blood donors.
         </p>
 
     </div>
 
-
-    <!-- ================= CURRENT LOCATION ================= -->
+    <!-- CURRENT LOCATION -->
 
     <div class="location-section">
 
         <button
             onclick="findMyLocation()"
             class="location-btn"
+            type="button"
         >
             📍 Find My Current Location
         </button>
 
-
-        <p id="locationStatus">
+        <p id="locationStatus" aria-live="polite">
             Map is ready. Click the button to detect your location.
         </p>
 
     </div>
 
-
-    <!-- ================= FILTER BUTTONS ================= -->
+    <!-- FILTER BUTTONS -->
 
     <div class="filters">
 
@@ -478,41 +475,41 @@
             class="filter-btn active"
             id="allBtn"
             onclick="showCategory('all')"
+            type="button"
         >
             🌍 All
         </button>
-
 
         <button
             class="filter-btn"
             id="doctorBtn"
             onclick="showCategory('doctor')"
+            type="button"
         >
             👨‍⚕️ Doctors
         </button>
-
 
         <button
             class="filter-btn"
             id="hospitalBtn"
             onclick="showCategory('hospital')"
+            type="button"
         >
             🏥 Hospitals
         </button>
-
 
         <button
             class="filter-btn"
             id="donorBtn"
             onclick="showCategory('donor')"
+            type="button"
         >
             🩸 Blood Donors
         </button>
 
     </div>
 
-
-    <!-- ================= MAP ================= -->
+    <!-- MAP -->
 
     <div class="map-container">
 
@@ -520,11 +517,9 @@
 
     </div>
 
-
-    <!-- ================= LEGEND ================= -->
+    <!-- LEGEND -->
 
     <div class="legend">
-
 
         <div class="legend-card">
 
@@ -532,9 +527,7 @@
                 👨‍⚕️
             </div>
 
-            <h3>
-                Doctors
-            </h3>
+            <h3>Doctors</h3>
 
             <p>
                 Find registered doctors and their specializations.
@@ -542,16 +535,13 @@
 
         </div>
 
-
         <div class="legend-card">
 
             <div class="legend-icon">
                 🏥
             </div>
 
-            <h3>
-                Hospitals
-            </h3>
+            <h3>Hospitals</h3>
 
             <p>
                 Find hospitals and emergency service availability.
@@ -559,16 +549,13 @@
 
         </div>
 
-
         <div class="legend-card">
 
             <div class="legend-icon">
                 🩸
             </div>
 
-            <h3>
-                Blood Donors
-            </h3>
+            <h3>Blood Donors</h3>
 
             <p>
                 Find available blood donors near you.
@@ -576,11 +563,9 @@
 
         </div>
 
-
     </div>
 
-
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer>
 
@@ -590,16 +575,11 @@
 
     </footer>
 
+    <!-- LEAFLET JS -->
 
-    <!-- ================= LEAFLET JS ================= -->
-
-    <script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-    </script>
-
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script>
-
 
         // ================= MAP =================
 
@@ -608,70 +588,47 @@
             12
         );
 
-
         // ================= OPEN STREET MAP =================
 
         L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
             {
-                attribution:
-                    '&copy; OpenStreetMap contributors'
+                attribution: '&copy; OpenStreetMap contributors'
             }
         ).addTo(map);
-
 
         // ================= DATABASE DATA =================
 
         var doctors = {{ doctors | tojson }};
-
         var hospitals = {{ hospitals | tojson }};
-
         var donors = {{ donors | tojson }};
-
 
         // ================= MARKER GROUPS =================
 
         var doctorMarkers = [];
-
         var hospitalMarkers = [];
-
         var donorMarkers = [];
-
 
         // ================= CITY COORDINATES =================
 
         var cityCoordinates = {
 
             "Mumbai": [19.0760, 72.8777],
-
             "Pune": [18.5204, 73.8567],
-
             "Nashik": [20.0059, 73.7797],
-
             "Nagpur": [21.1458, 79.0882],
-
             "Thane": [19.2183, 72.9781],
-
             "Delhi": [28.6139, 77.2090],
-
             "Bangalore": [12.9716, 77.5946],
-
             "Bengaluru": [12.9716, 77.5946],
-
             "Hyderabad": [17.3850, 78.4867],
-
             "Chennai": [13.0827, 80.2707],
-
             "Kolkata": [22.5726, 88.3639],
-
             "Ahmedabad": [23.0225, 72.5714],
-
             "Jaipur": [26.9124, 75.7873],
-
             "Surat": [21.1702, 72.8311]
 
         };
-
 
         // ================= GET COORDINATES =================
 
@@ -685,7 +642,6 @@
                 var parts =
                     locationText.split(",");
 
-
                 if (parts.length === 2) {
 
                     var lat =
@@ -694,10 +650,13 @@
                     var lng =
                         parseFloat(parts[1].trim());
 
-
                     if (
                         !isNaN(lat) &&
-                        !isNaN(lng)
+                        !isNaN(lng) &&
+                        lat >= -90 &&
+                        lat <= 90 &&
+                        lng >= -180 &&
+                        lng <= 180
                     ) {
 
                         return [lat, lng];
@@ -708,12 +667,10 @@
 
             }
 
-
             if (item.city) {
 
                 var city =
                     item.city.trim();
-
 
                 if (cityCoordinates[city]) {
 
@@ -723,11 +680,9 @@
 
             }
 
-
             return null;
 
         }
-
 
         // ================= DOCTOR ICON =================
 
@@ -746,7 +701,6 @@
 
         });
 
-
         // ================= HOSPITAL ICON =================
 
         var hospitalIcon = L.divIcon({
@@ -763,7 +717,6 @@
             popupAnchor: [0, -20]
 
         });
-
 
         // ================= DONOR ICON =================
 
@@ -782,14 +735,12 @@
 
         });
 
-
         // ================= DOCTORS =================
 
         doctors.forEach(function(doctor) {
 
             var coords =
                 getCoordinates(doctor);
-
 
             if (coords) {
 
@@ -824,7 +775,6 @@
 
                     );
 
-
                 doctorMarkers.push(marker);
 
                 marker.addTo(map);
@@ -833,14 +783,12 @@
 
         });
 
-
         // ================= HOSPITALS =================
 
         hospitals.forEach(function(hospital) {
 
             var coords =
                 getCoordinates(hospital);
-
 
             if (coords) {
 
@@ -872,7 +820,6 @@
 
                     );
 
-
                 hospitalMarkers.push(marker);
 
                 marker.addTo(map);
@@ -881,14 +828,12 @@
 
         });
 
-
         // ================= BLOOD DONORS =================
 
         donors.forEach(function(donor) {
 
             var coords =
                 getCoordinates(donor);
-
 
             if (coords) {
 
@@ -920,7 +865,6 @@
 
                     );
 
-
                 donorMarkers.push(marker);
 
                 marker.addTo(map);
@@ -929,34 +873,23 @@
 
         });
 
-
         // ================= FILTER FUNCTION =================
 
         function showCategory(category) {
 
-
             // Remove all markers
 
             doctorMarkers.forEach(function(marker) {
-
                 map.removeLayer(marker);
-
             });
-
 
             hospitalMarkers.forEach(function(marker) {
-
                 map.removeLayer(marker);
-
             });
-
 
             donorMarkers.forEach(function(marker) {
-
                 map.removeLayer(marker);
-
             });
-
 
             // Show selected category
 
@@ -966,13 +899,10 @@
             ) {
 
                 doctorMarkers.forEach(function(marker) {
-
                     marker.addTo(map);
-
                 });
 
             }
-
 
             if (
                 category === "all" ||
@@ -980,13 +910,10 @@
             ) {
 
                 hospitalMarkers.forEach(function(marker) {
-
                     marker.addTo(map);
-
                 });
 
             }
-
 
             if (
                 category === "all" ||
@@ -994,86 +921,57 @@
             ) {
 
                 donorMarkers.forEach(function(marker) {
-
                     marker.addTo(map);
-
                 });
 
             }
-
 
             // Update active button
 
             document
                 .querySelectorAll(".filter-btn")
                 .forEach(function(button) {
-
                     button.classList.remove("active");
-
                 });
 
-
             if (category === "all") {
-
-                document
-                    .getElementById("allBtn")
-                    .classList.add("active");
-
+                document.getElementById("allBtn").classList.add("active");
             }
-
 
             if (category === "doctor") {
-
-                document
-                    .getElementById("doctorBtn")
-                    .classList.add("active");
-
+                document.getElementById("doctorBtn").classList.add("active");
             }
-
 
             if (category === "hospital") {
-
-                document
-                    .getElementById("hospitalBtn")
-                    .classList.add("active");
-
+                document.getElementById("hospitalBtn").classList.add("active");
             }
 
-
             if (category === "donor") {
-
-                document
-                    .getElementById("donorBtn")
-                    .classList.add("active");
-
+                document.getElementById("donorBtn").classList.add("active");
             }
 
         }
 
-
         // ================= CURRENT LOCATION =================
+
+        var currentLocationMarker = null;
 
         function findMyLocation() {
 
             var status =
-                document.getElementById(
-                    "locationStatus"
-                );
-
+                document.getElementById("locationStatus");
 
             if (!navigator.geolocation) {
 
-                status.innerHTML =
+                status.textContent =
                     "❌ Geolocation is not supported by your browser.";
 
                 return;
 
             }
 
-
-            status.innerHTML =
+            status.textContent =
                 "⏳ Detecting your current location...";
-
 
             navigator.geolocation.getCurrentPosition(
 
@@ -1085,48 +983,73 @@
                     var longitude =
                         position.coords.longitude;
 
-
                     map.setView(
                         [latitude, longitude],
                         15
                     );
 
+                    // Avoid creating duplicate current-location markers
 
-                    L.marker(
-                        [latitude, longitude]
-                    )
-                    .addTo(map)
-                    .bindPopup(
+                    if (currentLocationMarker) {
+                        map.removeLayer(currentLocationMarker);
+                    }
 
-                        "<b>📍 Your Current Location</b><br>" +
+                    currentLocationMarker =
+                        L.marker(
+                            [latitude, longitude]
+                        )
+                        .addTo(map)
+                        .bindPopup(
 
-                        "Latitude: " +
-                        latitude.toFixed(5) +
+                            "<b>📍 Your Current Location</b><br>" +
 
-                        "<br>Longitude: " +
-                        longitude.toFixed(5)
+                            "Latitude: " +
+                            latitude.toFixed(5) +
 
-                    )
-                    .openPopup();
+                            "<br>Longitude: " +
+                            longitude.toFixed(5)
 
+                        );
 
-                    status.innerHTML =
+                    currentLocationMarker.openPopup();
+
+                    status.textContent =
                         "✅ Your current location has been detected.";
 
                 },
 
-
                 function(error) {
 
-                    status.innerHTML =
+                    status.textContent =
                         "❌ Unable to detect your location. Please allow location permission.";
 
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
                 }
 
             );
 
         }
 
+        // ================= RESPONSIVE MAP FIX =================
+
+        window.addEventListener("load", function() {
+
+            setTimeout(function() {
+                map.invalidateSize();
+            }, 300);
+
+        });
+
+        window.addEventListener("resize", function() {
+
+            map.invalidateSize();
+
+        });
 
     </script>
 

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -20,9 +21,11 @@
         body {
             background: #f4fafb;
             color: #20363b;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* ================= NAVBAR ================= */
+        /* NAVBAR */
 
         .navbar {
             background: linear-gradient(135deg, #087f8c, #0aa6a6);
@@ -31,12 +34,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
         .logo {
             font-size: 25px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .back-btn {
@@ -47,6 +52,7 @@
             text-decoration: none;
             font-weight: bold;
             transition: 0.3s;
+            white-space: nowrap;
         }
 
         .back-btn:hover {
@@ -54,7 +60,7 @@
             transform: translateY(-1px);
         }
 
-        /* ================= CONTAINER ================= */
+        /* CONTAINER */
 
         .container {
             width: 90%;
@@ -62,7 +68,7 @@
             margin: 45px auto;
         }
 
-        /* ================= PAGE HEADER ================= */
+        /* PAGE HEADER */
 
         .page-header {
             text-align: center;
@@ -85,14 +91,16 @@
             font-size: 30px;
             color: #17373d;
             margin-bottom: 8px;
+            line-height: 1.3;
         }
 
         .page-header p {
             color: #6b7f84;
             font-size: 15px;
+            line-height: 1.5;
         }
 
-        /* ================= FORM CARD ================= */
+        /* FORM CARD */
 
         .form-card {
             background: white;
@@ -109,9 +117,10 @@
             margin-bottom: 22px;
             padding-bottom: 10px;
             border-bottom: 1px solid #e7f0f1;
+            line-height: 1.4;
         }
 
-        /* ================= SUCCESS / ERROR MESSAGE ================= */
+        /* SUCCESS / ERROR MESSAGE */
 
         .message-box {
             padding: 14px 16px;
@@ -120,6 +129,7 @@
             font-size: 14px;
             line-height: 1.5;
             text-align: center;
+            overflow-wrap: anywhere;
         }
 
         .success-message {
@@ -134,10 +144,11 @@
             border: 1px solid #f3b5b5;
         }
 
-        /* ================= FORM ================= */
+        /* FORM */
 
         .form-group {
             margin-bottom: 20px;
+            min-width: 0;
         }
 
         label {
@@ -150,6 +161,8 @@
 
         input {
             width: 100%;
+            min-width: 0;
+            display: block;
             padding: 13px 14px;
             border: 1px solid #d8e5e7;
             border-radius: 9px;
@@ -170,7 +183,7 @@
             background: white;
         }
 
-        /* ================= DOCTOR SECTION ================= */
+        /* DOCTOR SECTION */
 
         .doctor-box {
             background: #edf9fa;
@@ -187,7 +200,7 @@
             font-size: 15px;
         }
 
-        /* ================= DATE & TIME ================= */
+        /* DATE & TIME */
 
         .date-time-grid {
             display: grid;
@@ -195,7 +208,7 @@
             gap: 16px;
         }
 
-        /* ================= SUBMIT ================= */
+        /* SUBMIT */
 
         .submit-btn {
             width: 100%;
@@ -217,7 +230,11 @@
             box-shadow: 0 8px 20px rgba(8, 127, 140, 0.25);
         }
 
-        /* ================= INFO ================= */
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        /* INFO */
 
         .info-box {
             margin-top: 20px;
@@ -227,10 +244,10 @@
             border-radius: 10px;
             font-size: 13px;
             color: #547077;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
             margin-top: 50px;
@@ -243,9 +260,29 @@
         footer p {
             color: #c7d7da;
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        /* ================= MOBILE ================= */
+        /* TABLET */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .container {
+                width: 92%;
+                margin: 35px auto;
+            }
+
+            .form-card {
+                padding: 28px;
+            }
+
+        }
+
+        /* MOBILE */
 
         @media (max-width: 600px) {
 
@@ -254,7 +291,7 @@
             }
 
             .logo {
-                font-size: 21px;
+                font-size: 20px;
             }
 
             .back-btn {
@@ -267,12 +304,21 @@
                 margin: 30px auto;
             }
 
+            .page-header {
+                margin-bottom: 22px;
+            }
+
             .page-header h1 {
                 font-size: 25px;
             }
 
+            .page-header p {
+                font-size: 14px;
+                padding: 0 5px;
+            }
+
             .form-card {
-                padding: 23px;
+                padding: 22px 18px;
                 border-radius: 15px;
             }
 
@@ -282,9 +328,69 @@
                 font-size: 29px;
             }
 
+            .section-title {
+                font-size: 16px;
+                margin-bottom: 18px;
+            }
+
+            .doctor-box {
+                padding: 14px;
+            }
+
             .date-time-grid {
                 grid-template-columns: 1fr;
                 gap: 0;
+            }
+
+            input {
+                padding: 13px 12px;
+                font-size: 16px;
+            }
+
+            .submit-btn {
+                padding: 14px 10px;
+                font-size: 15px;
+            }
+
+            .info-box {
+                font-size: 12px;
+                padding: 12px;
+            }
+
+            footer {
+                margin-top: 35px;
+                padding: 19px 12px;
+            }
+
+            footer p {
+                font-size: 12px;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-btn {
+                padding: 8px 9px;
+                font-size: 12px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .form-card {
+                padding: 19px 14px;
+            }
+
+            .page-header h1 {
+                font-size: 22px;
             }
 
         }
@@ -293,11 +399,9 @@
 
 </head>
 
-
 <body>
 
-
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
@@ -315,7 +419,7 @@
     </nav>
 
 
-    <!-- ================= MAIN ================= -->
+    <!-- MAIN -->
 
     <div class="container">
 
@@ -337,7 +441,7 @@
         <div class="form-card">
 
 
-            <!-- ================= SUCCESS MESSAGE ================= -->
+            <!-- SUCCESS MESSAGE -->
 
             {% if success %}
 
@@ -350,7 +454,7 @@
             {% endif %}
 
 
-            <!-- ================= ERROR MESSAGE ================= -->
+            <!-- ERROR MESSAGE -->
 
             {% if error %}
 
@@ -364,9 +468,7 @@
 
 
             <div class="section-title">
-
                 📋 Appointment Details
-
             </div>
 
 
@@ -412,9 +514,7 @@
                 <div class="doctor-box">
 
                     <div class="doctor-box-title">
-
                         👨‍⚕️ Doctor Information
-
                     </div>
 
 
@@ -458,14 +558,11 @@
                 <!-- DATE & TIME -->
 
                 <div class="section-title">
-
                     🕐 Appointment Schedule
-
                 </div>
 
 
                 <div class="date-time-grid">
-
 
                     <div class="form-group">
 
@@ -496,7 +593,6 @@
 
                     </div>
 
-
                 </div>
 
 
@@ -506,9 +602,7 @@
                     type="submit"
                     class="submit-btn"
                 >
-
                     📅 Book Appointment
-
                 </button>
 
 
@@ -528,18 +622,15 @@
     </div>
 
 
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer>
 
         <p>
-
             © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
-
         </p>
 
     </footer>
-
 
 </body>
 

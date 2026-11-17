@@ -1,8 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f8c">
 
     <title>My Appointments - MediVerse</title>
 
@@ -19,9 +23,10 @@
             background: #f4fafb;
             color: #20363b;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* ================= HEADER ================= */
+        /* HEADER */
 
         .topbar {
             background: linear-gradient(135deg, #087f8c, #0aa6a6);
@@ -30,6 +35,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
@@ -37,6 +43,7 @@
             font-size: 23px;
             font-weight: bold;
             letter-spacing: 0.3px;
+            white-space: nowrap;
         }
 
         .back-top {
@@ -47,15 +54,17 @@
             border-radius: 8px;
             font-size: 14px;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .back-top:hover {
             background: rgba(255,255,255,0.15);
         }
 
-        /* ================= MAIN ================= */
+        /* MAIN */
 
         .page {
+            width: 100%;
             max-width: 950px;
             margin: 0 auto;
             padding: 45px 20px 60px;
@@ -82,14 +91,16 @@
             font-size: 32px;
             color: #17373d;
             margin-bottom: 8px;
+            line-height: 1.3;
         }
 
         .page-header p {
             color: #6b7c80;
             font-size: 15px;
+            line-height: 1.5;
         }
 
-        /* ================= APPOINTMENT CARD ================= */
+        /* APPOINTMENT CARD */
 
         .appointment-card {
             background: white;
@@ -99,12 +110,15 @@
             margin-bottom: 22px;
             box-shadow: 0 8px 25px rgba(15, 70, 75, 0.07);
             transition: 0.2s;
+            min-width: 0;
         }
 
         .appointment-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 12px 30px rgba(15, 70, 75, 0.10);
         }
+
+        /* DOCTOR HEADING */
 
         .doctor-heading {
             display: flex;
@@ -113,11 +127,13 @@
             margin-bottom: 22px;
             padding-bottom: 18px;
             border-bottom: 1px solid #edf2f3;
+            min-width: 0;
         }
 
         .doctor-icon {
             width: 48px;
             height: 48px;
+            min-width: 48px;
             border-radius: 14px;
             background: #e7f8f9;
             display: flex;
@@ -129,19 +145,21 @@
         .doctor-heading h2 {
             font-size: 21px;
             color: #087f8c;
-            margin-bottom: 3px;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
         }
 
         .doctor-heading span {
             color: #7a898d;
             font-size: 13px;
+            overflow-wrap: anywhere;
         }
 
-        /* ================= DETAILS ================= */
+        /* DETAILS */
 
         .details-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 15px;
         }
 
@@ -150,13 +168,14 @@
             border: 1px solid #edf3f4;
             border-radius: 12px;
             padding: 14px 16px;
+            min-width: 0;
         }
 
         .detail-label {
             display: block;
             color: #7a898d;
             font-size: 12px;
-            margin-bottom: 5px;
+            margin-bottom: 7px;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 0.4px;
@@ -166,9 +185,12 @@
             color: #263f44;
             font-size: 15px;
             font-weight: 600;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            line-height: 1.5;
         }
 
-        /* ================= STATUS ================= */
+        /* STATUS */
 
         .status-box {
             margin-top: 20px;
@@ -185,10 +207,13 @@
         .status-label {
             font-weight: bold;
             color: #53676b;
+            font-size: 14px;
         }
 
         .status {
             font-weight: bold;
+            text-align: right;
+            font-size: 14px;
         }
 
         .booked {
@@ -204,12 +229,12 @@
             color: #dc3545;
         }
 
-        /* ================= BUTTON ================= */
+        /* CANCEL BUTTON */
 
         .cancel-btn {
             display: inline-block;
             margin-top: 18px;
-            padding: 11px 18px;
+            padding: 12px 18px;
             background: #dc3545;
             color: white;
             text-decoration: none;
@@ -217,6 +242,7 @@
             font-weight: bold;
             font-size: 14px;
             transition: 0.2s;
+            text-align: center;
         }
 
         .cancel-btn:hover {
@@ -224,16 +250,18 @@
             transform: translateY(-1px);
         }
 
-        /* ================= MESSAGES ================= */
+        /* MESSAGES */
 
         .accepted-message,
         .rejected-message,
         .cancelled-message {
             margin-top: 18px;
-            padding: 13px 15px;
+            padding: 14px 15px;
             border-radius: 10px;
             font-weight: bold;
             font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
         .accepted-message {
@@ -249,7 +277,7 @@
             border: 1px solid #f4cccc;
         }
 
-        /* ================= NO APPOINTMENTS ================= */
+        /* NO APPOINTMENTS */
 
         .no-appointment {
             background: white;
@@ -274,9 +302,10 @@
         .no-appointment p {
             color: #78898d;
             font-size: 14px;
+            line-height: 1.5;
         }
 
-        /* ================= BACK BUTTON ================= */
+        /* BACK BUTTON */
 
         .back-btn {
             display: block;
@@ -297,22 +326,38 @@
             transform: translateY(-1px);
         }
 
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
             background: #17373d;
             color: #c9d9dc;
             text-align: center;
-            padding: 20px;
+            padding: 20px 15px;
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        /* ================= RESPONSIVE ================= */
+        /* TABLET */
+
+        @media (max-width: 768px) {
+
+            .topbar {
+                padding: 16px 5%;
+            }
+
+            .page {
+                padding: 38px 17px 50px;
+            }
+
+        }
+
+        /* MOBILE */
 
         @media (max-width: 650px) {
 
             .topbar {
-                padding: 16px 5%;
+                padding: 14px 4%;
+                gap: 8px;
             }
 
             .brand {
@@ -320,37 +365,155 @@
             }
 
             .back-top {
-                padding: 8px 11px;
+                padding: 9px 10px;
                 font-size: 12px;
             }
 
             .page {
-                padding: 35px 14px 50px;
+                padding: 30px 13px 40px;
+            }
+
+            .page-header {
+                margin-bottom: 27px;
             }
 
             .page-header h1 {
+                font-size: 26px;
+            }
+
+            .page-header p {
+                font-size: 13px;
+            }
+
+            .page-header .icon {
+                width: 57px;
+                height: 57px;
                 font-size: 27px;
+            }
+
+            .appointment-card {
+                padding: 19px 16px;
+                border-radius: 15px;
+                margin-bottom: 17px;
+            }
+
+            .doctor-heading {
+                gap: 11px;
+                margin-bottom: 18px;
+                padding-bottom: 15px;
+            }
+
+            .doctor-icon {
+                width: 43px;
+                height: 43px;
+                min-width: 43px;
+                font-size: 21px;
+            }
+
+            .doctor-heading h2 {
+                font-size: 18px;
+            }
+
+            .doctor-heading span {
+                font-size: 12px;
             }
 
             .details-grid {
                 grid-template-columns: 1fr;
+                gap: 11px;
             }
 
-            .appointment-card {
-                padding: 20px;
+            .detail-box {
+                padding: 12px 13px;
+            }
+
+            .detail-label {
+                font-size: 11px;
+            }
+
+            .detail-value {
+                font-size: 14px;
             }
 
             .status-box {
                 align-items: flex-start;
                 flex-direction: column;
+                gap: 8px;
+                padding: 13px;
+            }
+
+            .status {
+                text-align: left;
+            }
+
+            .cancel-btn {
+                display: block;
+                width: 100%;
+                padding: 13px;
+                margin-top: 15px;
+            }
+
+            .accepted-message,
+            .rejected-message,
+            .cancelled-message {
+                font-size: 13px;
+                padding: 12px;
+            }
+
+            .no-appointment {
+                padding: 38px 18px;
+            }
+
+            .no-appointment h2 {
+                font-size: 20px;
             }
 
             .back-btn {
                 width: 100%;
+                margin-top: 25px;
             }
+
+            footer {
+                padding: 18px 12px;
+                font-size: 12px;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .brand {
+                font-size: 17px;
+            }
+
+            .back-top {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .page {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .appointment-card {
+                padding: 15px 12px;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+            .doctor-heading h2 {
+                font-size: 16px;
+            }
+
         }
 
     </style>
+
 </head>
 
 <body>
@@ -369,7 +532,6 @@
 
     </header>
 
-
     <!-- MAIN -->
 
     <main class="page">
@@ -387,7 +549,6 @@
             </p>
 
         </div>
-
 
         <div class="appointment-container">
 
@@ -419,7 +580,6 @@
 
                         </div>
 
-
                         <!-- DETAILS -->
 
                         <div class="details-grid">
@@ -436,7 +596,6 @@
 
                             </div>
 
-
                             <div class="detail-box">
 
                                 <span class="detail-label">
@@ -448,7 +607,6 @@
                                 </span>
 
                             </div>
-
 
                             <div class="detail-box">
 
@@ -462,7 +620,6 @@
 
                             </div>
 
-
                             <div class="detail-box">
 
                                 <span class="detail-label">
@@ -474,7 +631,6 @@
                                 </span>
 
                             </div>
-
 
                             <div class="detail-box">
 
@@ -489,7 +645,6 @@
                             </div>
 
                         </div>
-
 
                         <!-- STATUS -->
 
@@ -537,7 +692,6 @@
 
                         </div>
 
-
                         <!-- BOOKED -->
 
                         {% if appointment.status == "Booked" %}
@@ -552,7 +706,6 @@
 
                         {% endif %}
 
-
                         <!-- ACCEPTED -->
 
                         {% if appointment.status == "Accepted" %}
@@ -563,7 +716,6 @@
 
                         {% endif %}
 
-
                         <!-- REJECTED -->
 
                         {% if appointment.status == "Rejected" %}
@@ -573,7 +725,6 @@
                             </div>
 
                         {% endif %}
-
 
                         <!-- CANCELLED -->
 
@@ -611,7 +762,6 @@
 
         </div>
 
-
         <!-- BACK TO DASHBOARD -->
 
         <a href="/dashboard" class="back-btn">
@@ -620,7 +770,6 @@
 
     </main>
 
-
     <!-- FOOTER -->
 
     <footer>
@@ -628,4 +777,5 @@
     </footer>
 
 </body>
+
 </html>

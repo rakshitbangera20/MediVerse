@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +21,7 @@
             align-items: center;
             justify-content: center;
             background: linear-gradient(135deg, #e8f8ff, #f5fbff);
-            padding: 20px;
+            padding: 25px;
         }
 
         .login-container {
@@ -34,7 +35,8 @@
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
         }
 
-        /* Left Section */
+        /* WELCOME SECTION */
+
         .welcome-section {
             width: 48%;
             background: linear-gradient(145deg, #087f8c, #0aa6a6);
@@ -118,7 +120,8 @@
             font-size: 19px;
         }
 
-        /* Right Section */
+        /* LOGIN SECTION */
+
         .login-section {
             width: 52%;
             padding: 55px 60px;
@@ -136,10 +139,12 @@
         .login-subtitle {
             color: #718087;
             font-size: 15px;
+            line-height: 1.5;
             margin-bottom: 32px;
         }
 
-        /* Login Error Message */
+        /* ERROR MESSAGE */
+
         .error-message {
             background: #fff1f1;
             color: #c62828;
@@ -151,6 +156,8 @@
             text-align: center;
             line-height: 1.4;
         }
+
+        /* FORM */
 
         .form-group {
             margin-bottom: 22px;
@@ -175,14 +182,15 @@
             transform: translateY(-50%);
             font-size: 17px;
             color: #7b949a;
+            pointer-events: none;
         }
 
         .input-wrapper input {
             width: 100%;
-            padding: 14px 45px;
+            padding: 15px 45px;
             border: 1px solid #d8e4e7;
             border-radius: 11px;
-            font-size: 15px;
+            font-size: 16px;
             outline: none;
             transition: 0.25s;
             background: #fbfdfe;
@@ -204,7 +212,10 @@
             cursor: pointer;
             font-size: 17px;
             color: #71878c;
+            padding: 5px;
         }
+
+        /* LOGIN BUTTON */
 
         .login-button {
             width: 100%;
@@ -231,6 +242,7 @@
             margin-top: 25px;
             font-size: 14px;
             color: #718087;
+            line-height: 1.6;
         }
 
         .register-text a {
@@ -248,34 +260,176 @@
             margin-top: 28px;
             color: #8a999d;
             font-size: 12px;
+            line-height: 1.5;
         }
 
-        /* Mobile */
-        @media (max-width: 750px) {
+        /* TABLET */
+
+        @media (max-width: 850px) {
+
+            body {
+                padding: 20px;
+            }
+
             .login-container {
-                max-width: 470px;
+                max-width: 700px;
                 min-height: auto;
             }
 
             .welcome-section {
+                width: 40%;
+                padding: 35px 25px;
+            }
+
+            .login-section {
+                width: 60%;
+                padding: 45px 35px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            .tagline {
+                font-size: 15px;
+            }
+
+            .features {
+                margin-top: 25px;
+            }
+
+            .feature {
+                font-size: 13px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 18px;
+                align-items: flex-start;
+            }
+
+            .login-container {
+                max-width: 440px;
+                min-height: auto;
+                margin: auto;
+                flex-direction: column;
+                border-radius: 19px;
+            }
+
+            .welcome-section {
+                width: 100%;
+                padding: 25px 25px;
+                min-height: auto;
+                text-align: center;
+                align-items: center;
+            }
+
+            .welcome-section::before {
+                width: 160px;
+                height: 160px;
+                top: -65px;
+                right: -60px;
+            }
+
+            .welcome-section::after {
+                width: 130px;
+                height: 130px;
+                bottom: -60px;
+                left: -50px;
+            }
+
+            .health-icon {
+                width: 58px;
+                height: 58px;
+                font-size: 29px;
+                margin-bottom: 12px;
+            }
+
+            .logo {
+                font-size: 27px;
+                margin-bottom: 7px;
+            }
+
+            .tagline {
+                font-size: 13px;
+                max-width: 300px;
+            }
+
+            .features {
                 display: none;
             }
 
             .login-section {
                 width: 100%;
-                padding: 45px 30px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .login-section {
-                padding: 35px 22px;
+                padding: 32px 25px;
             }
 
             .login-title {
                 font-size: 28px;
             }
+
+            .login-subtitle {
+                font-size: 14px;
+                margin-bottom: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 19px;
+            }
+
+            .input-wrapper input {
+                padding: 15px 43px;
+                font-size: 16px;
+            }
+
+            .login-button {
+                padding: 15px;
+                min-height: 48px;
+            }
+
+            .register-text {
+                margin-top: 22px;
+            }
+
+            .secure-text {
+                margin-top: 22px;
+            }
         }
+
+        /* SMALL PHONES */
+
+        @media (max-width: 360px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .welcome-section {
+                padding: 22px 18px;
+            }
+
+            .login-section {
+                padding: 28px 18px;
+            }
+
+            .login-title {
+                font-size: 25px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .tagline {
+                font-size: 12px;
+            }
+
+        }
+
     </style>
 </head>
 
@@ -283,7 +437,8 @@
 
     <div class="login-container">
 
-        <!-- Welcome Section -->
+        <!-- WELCOME SECTION -->
+
         <div class="welcome-section">
 
             <div class="health-icon">❤</div>
@@ -321,7 +476,8 @@
         </div>
 
 
-        <!-- Login Section -->
+        <!-- LOGIN SECTION -->
+
         <div class="login-section">
 
             <h2 class="login-title">
@@ -333,7 +489,8 @@
             </p>
 
 
-            <!-- Login Error Message -->
+            <!-- LOGIN ERROR MESSAGE -->
+
             {% if error %}
 
             <div class="error-message">
@@ -343,10 +500,10 @@
             {% endif %}
 
 
-            <!-- Login Form -->
+            <!-- LOGIN FORM -->
+
             <form method="POST">
 
-                <!-- Email -->
                 <div class="form-group">
 
                     <label for="email">
@@ -355,15 +512,14 @@
 
                     <div class="input-wrapper">
 
-                        <span class="input-icon">
-                            ✉
-                        </span>
+                        <span class="input-icon">✉</span>
 
                         <input
                             type="email"
                             id="email"
                             name="email"
                             placeholder="Enter your email"
+                            autocomplete="email"
                             required
                         >
 
@@ -372,7 +528,6 @@
                 </div>
 
 
-                <!-- Password -->
                 <div class="form-group">
 
                     <label for="password">
@@ -381,15 +536,14 @@
 
                     <div class="input-wrapper">
 
-                        <span class="input-icon">
-                            🔒
-                        </span>
+                        <span class="input-icon">🔒</span>
 
                         <input
                             type="password"
                             id="password"
                             name="password"
                             placeholder="Enter your password"
+                            autocomplete="current-password"
                             required
                         >
 
@@ -398,6 +552,7 @@
                             class="password-toggle"
                             onclick="togglePassword()"
                             id="toggleButton"
+                            aria-label="Show password"
                         >
                             👁
                         </button>
@@ -407,7 +562,6 @@
                 </div>
 
 
-                <!-- Login Button -->
                 <button
                     type="submit"
                     class="login-button"
@@ -418,7 +572,8 @@
             </form>
 
 
-            <!-- Register -->
+            <!-- REGISTER -->
+
             <p class="register-text">
 
                 Don't have an account?
@@ -430,7 +585,8 @@
             </p>
 
 
-            <!-- Security Message -->
+            <!-- SECURITY MESSAGE -->
+
             <p class="secure-text">
                 🔐 Your account information is securely protected.
             </p>
@@ -440,7 +596,8 @@
     </div>
 
 
-    <!-- Password Toggle Script -->
+    <!-- PASSWORD TOGGLE SCRIPT -->
+
     <script>
 
         function togglePassword() {
@@ -458,13 +615,24 @@
 
                 toggleButton.textContent = "🙈";
 
+                toggleButton.setAttribute(
+                    "aria-label",
+                    "Hide password"
+                );
+
             } else {
 
                 password.type = "password";
 
                 toggleButton.textContent = "👁";
 
+                toggleButton.setAttribute(
+                    "aria-label",
+                    "Show password"
+                );
+
             }
+
         }
 
     </script>

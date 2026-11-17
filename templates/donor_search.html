@@ -1,15 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Search Blood Donor - MediVerse</title>
 
     <style>
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -21,9 +20,8 @@
             background: #f4fafb;
             color: #20363b;
             min-height: 100vh;
+            overflow-x: hidden;
         }
-
-        /* ================= HEADER ================= */
 
         .topbar {
             background: linear-gradient(135deg, #087f8c, #0aa6a6);
@@ -32,6 +30,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
@@ -48,15 +47,15 @@
             border-radius: 8px;
             font-size: 14px;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .dashboard-btn:hover {
             background: rgba(255, 255, 255, 0.15);
         }
 
-        /* ================= MAIN ================= */
-
         .page {
+            width: 100%;
             max-width: 1000px;
             margin: auto;
             padding: 45px 20px 60px;
@@ -88,9 +87,8 @@
         .page-header p {
             color: #718286;
             font-size: 15px;
+            line-height: 1.5;
         }
-
-        /* ================= SEARCH CARD ================= */
 
         .search-card {
             background: white;
@@ -114,6 +112,10 @@
             align-items: end;
         }
 
+        .form-group {
+            min-width: 0;
+        }
+
         .form-group label {
             display: block;
             font-size: 13px;
@@ -125,6 +127,7 @@
         .form-group input,
         .form-group select {
             width: 100%;
+            min-width: 0;
             padding: 12px 13px;
             border: 1px solid #d8e5e7;
             border-radius: 9px;
@@ -159,8 +162,6 @@
             transform: translateY(-1px);
         }
 
-        /* ================= RESULTS ================= */
-
         .results-title {
             color: #17373d;
             font-size: 23px;
@@ -175,6 +176,7 @@
             margin-bottom: 18px;
             box-shadow: 0 7px 22px rgba(15, 70, 75, 0.06);
             transition: 0.2s;
+            min-width: 0;
         }
 
         .donor-card:hover {
@@ -189,11 +191,13 @@
             margin-bottom: 20px;
             padding-bottom: 16px;
             border-bottom: 1px solid #edf2f3;
+            min-width: 0;
         }
 
         .donor-icon {
             width: 50px;
             height: 50px;
+            flex-shrink: 0;
             border-radius: 14px;
             background: #e7f8f9;
             display: flex;
@@ -205,6 +209,7 @@
         .donor-header h3 {
             color: #087f8c;
             font-size: 20px;
+            overflow-wrap: anywhere;
         }
 
         .donor-header span {
@@ -214,15 +219,14 @@
             font-size: 13px;
         }
 
-        /* ================= DETAILS ================= */
-
         .donor-details {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 13px;
         }
 
         .detail {
+            min-width: 0;
             background: #f8fcfc;
             border: 1px solid #edf3f4;
             border-radius: 10px;
@@ -243,10 +247,10 @@
             color: #263f44;
             font-size: 14px;
             font-weight: 600;
+            overflow-wrap: anywhere;
             word-break: break-word;
+            line-height: 1.5;
         }
-
-        /* ================= BLOOD GROUP ================= */
 
         .blood-group {
             display: inline-flex;
@@ -260,13 +264,9 @@
             font-weight: bold;
         }
 
-        /* ================= AVAILABILITY ================= */
-
         .availability {
             color: #198754;
         }
-
-        /* ================= NO RESULTS ================= */
 
         .no-results {
             background: white;
@@ -291,9 +291,8 @@
         .no-results p {
             color: #78898d;
             font-size: 14px;
+            line-height: 1.5;
         }
-
-        /* ================= FOOTER ================= */
 
         footer {
             background: #17373d;
@@ -301,22 +300,23 @@
             text-align: center;
             padding: 20px;
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        /* ================= RESPONSIVE ================= */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #f4b942;
+            outline-offset: 3px;
+        }
 
         @media (max-width: 750px) {
-
             .form-grid {
                 grid-template-columns: 1fr;
             }
 
             .search-btn {
                 width: 100%;
-            }
-
-            .donor-details {
-                grid-template-columns: 1fr;
+                padding: 14px;
             }
 
             .page {
@@ -326,13 +326,11 @@
             .page-header h1 {
                 font-size: 27px;
             }
-
         }
 
         @media (max-width: 500px) {
-
             .topbar {
-                padding: 16px 5%;
+                padding: 15px 5%;
             }
 
             .brand {
@@ -344,24 +342,108 @@
                 padding: 8px 11px;
             }
 
+            .page {
+                padding: 28px 13px 40px;
+            }
+
+            .page-header {
+                margin-bottom: 25px;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .page-header p {
+                font-size: 13px;
+                padding: 0 5px;
+            }
+
+            .icon {
+                width: 58px;
+                height: 58px;
+                font-size: 28px;
+            }
+
             .search-card {
-                padding: 20px;
+                padding: 19px 16px;
+                border-radius: 15px;
+                margin-bottom: 28px;
+            }
+
+            .search-card h2 {
+                font-size: 18px;
+            }
+
+            .results-title {
+                font-size: 20px;
             }
 
             .donor-card {
-                padding: 19px;
+                padding: 17px 14px;
+                border-radius: 14px;
             }
 
+            .donor-header {
+                gap: 11px;
+                margin-bottom: 15px;
+            }
+
+            .donor-header h3 {
+                font-size: 18px;
+            }
+
+            .donor-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+
+            .donor-details {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .detail {
+                padding: 12px;
+            }
+
+            .no-results {
+                padding: 35px 16px;
+            }
+
+            .no-results h3 {
+                font-size: 18px;
+            }
+
+            footer {
+                padding: 18px 12px;
+                font-size: 12px;
+            }
         }
 
-    </style>
+        @media (max-width: 360px) {
+            .brand {
+                font-size: 17px;
+            }
 
+            .dashboard-btn {
+                font-size: 11px;
+                padding: 8px 9px;
+            }
+
+            .search-card {
+                padding: 16px 12px;
+            }
+
+            .donor-card {
+                padding: 15px 11px;
+            }
+        }
+    </style>
 </head>
 
-
 <body>
-
-    <!-- HEADER -->
 
     <header class="topbar">
 
@@ -375,12 +457,7 @@
 
     </header>
 
-
-    <!-- MAIN -->
-
     <main class="page">
-
-        <!-- PAGE HEADER -->
 
         <div class="page-header">
 
@@ -395,9 +472,6 @@
             </p>
 
         </div>
-
-
-        <!-- SEARCH FORM -->
 
         <div class="search-card">
 
@@ -437,7 +511,6 @@
 
                     </div>
 
-
                     <div class="form-group">
 
                         <label>
@@ -453,7 +526,6 @@
 
                     </div>
 
-
                     <button type="submit" class="search-btn">
                         Search Donor
                     </button>
@@ -464,21 +536,15 @@
 
         </div>
 
-
-        <!-- RESULTS -->
-
         <h2 class="results-title">
             Available Donors
         </h2>
-
 
         {% if donors %}
 
             {% for donor in donors %}
 
                 <div class="donor-card">
-
-                    <!-- DONOR HEADER -->
 
                     <div class="donor-header">
 
@@ -500,9 +566,6 @@
 
                     </div>
 
-
-                    <!-- DONOR DETAILS -->
-
                     <div class="donor-details">
 
                         <div class="detail">
@@ -517,7 +580,6 @@
 
                         </div>
 
-
                         <div class="detail">
 
                             <span class="detail-label">
@@ -529,7 +591,6 @@
                             </span>
 
                         </div>
-
 
                         <div class="detail">
 
@@ -543,7 +604,6 @@
 
                         </div>
 
-
                         <div class="detail">
 
                             <span class="detail-label">
@@ -555,7 +615,6 @@
                             </span>
 
                         </div>
-
 
                         <div class="detail">
 
@@ -574,7 +633,6 @@
                 </div>
 
             {% endfor %}
-
 
         {% else %}
 
@@ -598,14 +656,9 @@
 
     </main>
 
-
-    <!-- FOOTER -->
-
     <footer>
         © 2026 MediVerse | Smart Healthcare and Emergency Assistance Platform
     </footer>
 
-
 </body>
-
 </html>

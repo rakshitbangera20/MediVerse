@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,9 +22,11 @@
             background: #f4fafb;
             color: #20363b;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* ================= NAVBAR ================= */
+        /* NAVBAR */
 
         .navbar {
             background: linear-gradient(135deg, #063f46, #087f8c);
@@ -32,12 +35,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
         }
 
         .logo {
             font-size: 24px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .admin-badge {
@@ -56,22 +61,25 @@
             padding: 9px 17px;
             border-radius: 8px;
             font-size: 14px;
+            font-weight: bold;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .logout-btn:hover {
             background: #b02a37;
         }
 
-        /* ================= CONTAINER ================= */
+        /* CONTAINER */
 
         .container {
             width: 90%;
             max-width: 1400px;
             margin: 35px auto;
+            flex: 1;
         }
 
-        /* ================= WELCOME ================= */
+        /* WELCOME */
 
         .welcome {
             background: linear-gradient(135deg, #087f8c, #0aa6a6);
@@ -85,6 +93,7 @@
         .welcome h1 {
             font-size: 30px;
             margin-bottom: 10px;
+            overflow-wrap: anywhere;
         }
 
         .welcome p {
@@ -93,11 +102,11 @@
             line-height: 1.6;
         }
 
-        /* ================= STAT CARDS ================= */
+        /* STAT CARDS */
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 18px;
             margin-bottom: 35px;
         }
@@ -110,6 +119,7 @@
             box-shadow: 0 6px 20px rgba(15, 70, 75, 0.06);
             transition: 0.2s;
             border-top: 4px solid #087f8c;
+            min-width: 0;
         }
 
         .stat-card:hover {
@@ -126,14 +136,16 @@
             font-size: 28px;
             color: #087f8c;
             margin-bottom: 5px;
+            overflow-wrap: anywhere;
         }
 
         .stat-card p {
             color: #64777b;
             font-size: 14px;
+            line-height: 1.5;
         }
 
-        /* ================= SECTION ================= */
+        /* SECTION */
 
         .section {
             background: white;
@@ -142,6 +154,7 @@
             margin-bottom: 30px;
             border: 1px solid #e1edef;
             box-shadow: 0 6px 20px rgba(15, 70, 75, 0.06);
+            min-width: 0;
         }
 
         .section-title {
@@ -165,16 +178,19 @@
             border-radius: 8px;
             font-size: 13px;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .view-all:hover {
             background: #066d77;
         }
 
-        /* ================= TABLE ================= */
+        /* TABLE */
 
         .table-container {
             overflow-x: auto;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
         }
 
         table {
@@ -189,12 +205,14 @@
             padding: 14px;
             text-align: left;
             font-size: 13px;
+            white-space: nowrap;
         }
 
         td {
             padding: 14px;
             border-bottom: 1px solid #e8eff0;
             font-size: 13px;
+            white-space: nowrap;
         }
 
         tr:hover td {
@@ -211,7 +229,7 @@
             font-weight: 600;
         }
 
-        /* ================= STATUS ================= */
+        /* STATUS */
 
         .status {
             display: inline-block;
@@ -219,6 +237,7 @@
             border-radius: 20px;
             font-size: 11px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .booked {
@@ -241,11 +260,11 @@
             color: #536267;
         }
 
-        /* ================= ADMIN ACTIONS ================= */
+        /* ADMIN ACTIONS */
 
         .actions-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
 
@@ -257,6 +276,7 @@
             border-radius: 14px;
             transition: 0.2s;
             color: #20363b;
+            min-width: 0;
         }
 
         .action-card:hover {
@@ -279,89 +299,193 @@
         .action-card p {
             color: #687b7f;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
             background: #17373d;
             color: #c9d9dc;
             text-align: center;
-            padding: 22px 10px;
+            padding: 22px 14px;
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        /* ================= RESPONSIVE ================= */
+        /* TABLET */
 
         @media (max-width: 1100px) {
 
             .stats-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
 
             .actions-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
         }
 
+        /* MOBILE */
+
         @media (max-width: 700px) {
 
             .navbar {
-                padding: 16px 5%;
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 20px;
             }
 
             .admin-badge {
                 display: none;
             }
 
+            .logout-btn {
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+
             .container {
-                width: 94%;
-                margin: 25px auto;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .actions-grid {
-                grid-template-columns: 1fr;
+                width: 92%;
+                margin: 22px auto;
             }
 
             .welcome {
-                padding: 25px;
+                padding: 25px 20px;
+                border-radius: 15px;
+                margin-bottom: 23px;
             }
 
             .welcome h1 {
                 font-size: 24px;
+                line-height: 1.4;
             }
 
-        }
-
-        @media (max-width: 450px) {
+            .welcome p {
+                font-size: 13px;
+            }
 
             .stats-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                margin-bottom: 25px;
+            }
+
+            .stat-card {
+                padding: 19px 15px;
+                border-radius: 12px;
+            }
+
+            .stat-icon {
+                font-size: 24px;
+            }
+
+            .stat-card h3 {
+                font-size: 25px;
+            }
+
+            .stat-card p {
+                font-size: 12px;
             }
 
             .section {
-                padding: 18px;
+                padding: 19px 15px;
+                border-radius: 14px;
+                margin-bottom: 23px;
             }
 
             .section-title {
                 align-items: flex-start;
                 flex-direction: column;
+                gap: 12px;
+            }
+
+            .section-title h2 {
+                font-size: 19px;
             }
 
             .view-all {
                 width: 100%;
                 text-align: center;
+                padding: 11px;
+            }
+
+            .table-container {
+                border-radius: 8px;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .action-card {
+                padding: 20px;
+                border-radius: 12px;
+            }
+
+            .action-icon {
+                font-size: 28px;
+                margin-bottom: 9px;
+            }
+
+            .action-card h3 {
+                font-size: 17px;
+            }
+
+            .action-card p {
+                font-size: 12px;
+            }
+
+            footer {
+                font-size: 12px;
+                padding: 19px 12px;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+            .logo {
+                font-size: 18px;
             }
 
             .logout-btn {
-                padding: 8px 12px;
-                font-size: 12px;
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .container {
+                width: 93%;
+            }
+
+            .welcome {
+                padding: 21px 16px;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+
+            .stats-grid {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 16px 12px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .section {
+                padding: 16px 12px;
             }
 
         }
@@ -370,10 +494,9 @@
 
 </head>
 
-
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
@@ -387,7 +510,6 @@
 
         </div>
 
-
         <a
             href="{{ url_for('logout') }}"
             class="logout-btn"
@@ -397,13 +519,11 @@
 
     </nav>
 
-
-    <!-- ================= MAIN ================= -->
+    <!-- MAIN -->
 
     <div class="container">
 
-
-        <!-- ================= WELCOME ================= -->
+        <!-- WELCOME -->
 
         <div class="welcome">
 
@@ -418,11 +538,9 @@
 
         </div>
 
-
-        <!-- ================= STATISTICS ================= -->
+        <!-- STATISTICS -->
 
         <div class="stats-grid">
-
 
             <!-- USERS -->
 
@@ -442,7 +560,6 @@
 
             </div>
 
-
             <!-- DOCTORS -->
 
             <div class="stat-card">
@@ -460,7 +577,6 @@
                 </p>
 
             </div>
-
 
             <!-- HOSPITALS -->
 
@@ -480,7 +596,6 @@
 
             </div>
 
-
             <!-- DONORS -->
 
             <div class="stat-card">
@@ -498,7 +613,6 @@
                 </p>
 
             </div>
-
 
             <!-- APPOINTMENTS -->
 
@@ -520,8 +634,7 @@
 
         </div>
 
-
-        <!-- ================= RECENT APPOINTMENTS ================= -->
+        <!-- RECENT APPOINTMENTS -->
 
         <div class="section">
 
@@ -539,7 +652,6 @@
                 </a>
 
             </div>
-
 
             <div class="table-container">
 
@@ -559,7 +671,6 @@
                             </tr>
 
                         </thead>
-
 
                         <tbody>
 
@@ -639,8 +750,9 @@
 
                     <p style="
                         text-align: center;
-                        padding: 35px;
+                        padding: 35px 15px;
                         color: #64777b;
+                        line-height: 1.6;
                     ">
                         📅 No appointments available yet.
                     </p>
@@ -651,8 +763,7 @@
 
         </div>
 
-
-        <!-- ================= ADMIN MANAGEMENT ================= -->
+        <!-- ADMIN MANAGEMENT -->
 
         <div class="section">
 
@@ -664,9 +775,7 @@
 
             </div>
 
-
             <div class="actions-grid">
-
 
                 <!-- USERS -->
 
@@ -690,7 +799,6 @@
 
                 </a>
 
-
                 <!-- DOCTORS -->
 
                 <a
@@ -712,7 +820,6 @@
                     </p>
 
                 </a>
-
 
                 <!-- HOSPITALS -->
 
@@ -736,7 +843,6 @@
 
                 </a>
 
-
                 <!-- DONORS -->
 
                 <a
@@ -759,7 +865,6 @@
 
                 </a>
 
-
                 <!-- APPOINTMENTS -->
 
                 <a
@@ -781,7 +886,6 @@
                     </p>
 
                 </a>
-
 
                 <!-- MAP -->
 
@@ -811,8 +915,7 @@
 
     </div>
 
-
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer>
 
@@ -820,7 +923,6 @@
         Smart Healthcare & Emergency Assistance Platform
 
     </footer>
-
 
 </body>
 </html>

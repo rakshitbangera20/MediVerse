@@ -3,14 +3,12 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>MediVerse | Donor Registration</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -21,9 +19,9 @@
         body {
             background: #f4fafb;
             color: #20363b;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-
-        /* ================= NAVBAR ================= */
 
         .navbar {
             background: linear-gradient(135deg, #087f8c, #0aa6a6);
@@ -32,6 +30,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
@@ -47,6 +46,8 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
             transition: 0.3s;
         }
 
@@ -55,15 +56,11 @@
             transform: translateY(-1px);
         }
 
-        /* ================= CONTAINER ================= */
-
         .container {
             width: 90%;
             max-width: 720px;
             margin: 45px auto;
         }
-
-        /* ================= PAGE HEADER ================= */
 
         .page-header {
             text-align: center;
@@ -91,9 +88,8 @@
         .page-header p {
             color: #6b7f84;
             font-size: 15px;
+            line-height: 1.5;
         }
-
-        /* ================= FORM CARD ================= */
 
         .form-card {
             background: white;
@@ -110,9 +106,8 @@
             margin-bottom: 22px;
             padding-bottom: 10px;
             border-bottom: 1px solid #e7f0f1;
+            line-height: 1.4;
         }
-
-        /* ================= SUCCESS / ERROR ================= */
 
         .success-message {
             background: #e9f8ef;
@@ -136,12 +131,12 @@
             font-size: 14px;
             font-weight: bold;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
-
-        /* ================= FORM ================= */
 
         .form-group {
             margin-bottom: 20px;
+            min-width: 0;
         }
 
         label {
@@ -155,6 +150,7 @@
         input,
         select {
             width: 100%;
+            min-width: 0;
             padding: 13px 14px;
             border: 1px solid #d8e5e7;
             border-radius: 9px;
@@ -176,8 +172,6 @@
             background: white;
         }
 
-        /* ================= BLOOD GROUP ================= */
-
         .blood-box {
             background: #fff7f7;
             border: 1px solid #f1dddd;
@@ -188,8 +182,6 @@
         .blood-box select {
             background: white;
         }
-
-        /* ================= LOCATION ================= */
 
         .location-box {
             background: #f2fbfb;
@@ -226,9 +218,9 @@
             font-size: 13px;
             color: #6b7f84;
             text-align: center;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
-
-        /* ================= AVAILABILITY ================= */
 
         .availability-box {
             background: #f4fbf7;
@@ -253,12 +245,13 @@
             color: #087f8c;
             font-size: 17px;
             margin-bottom: 10px;
+            line-height: 1.4;
         }
 
         .availability-card p {
             color: #6b7f84;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
             margin-bottom: 15px;
         }
 
@@ -300,8 +293,6 @@
             box-shadow: 0 6px 15px rgba(8, 127, 140, 0.20);
         }
 
-        /* ================= SUBMIT ================= */
-
         .submit-btn {
             width: 100%;
             background: linear-gradient(135deg, #087f8c, #0aa6a6);
@@ -322,8 +313,6 @@
             box-shadow: 0 8px 20px rgba(8, 127, 140, 0.25);
         }
 
-        /* ================= INFO ================= */
-
         .info-box {
             margin-top: 20px;
             background: #edf9fa;
@@ -332,52 +321,59 @@
             border-radius: 10px;
             font-size: 13px;
             color: #547077;
-            line-height: 1.5;
+            line-height: 1.6;
         }
-
-        /* ================= FOOTER ================= */
 
         footer {
             margin-top: 50px;
             background: #17373d;
             color: white;
             text-align: center;
-            padding: 22px;
+            padding: 22px 15px;
         }
 
         footer p {
             color: #c7d7da;
             font-size: 13px;
+            line-height: 1.6;
         }
 
-        /* ================= MOBILE ================= */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #f4b942;
+            outline-offset: 3px;
+        }
 
         @media (max-width: 600px) {
-
             .navbar {
                 padding: 14px 5%;
             }
 
             .logo {
-                font-size: 21px;
+                font-size: 20px;
             }
 
             .back-btn {
-                padding: 8px 12px;
-                font-size: 13px;
+                padding: 9px 11px;
+                font-size: 12px;
             }
 
             .container {
                 width: 92%;
-                margin: 30px auto;
+                margin: 28px auto;
             }
 
             .page-header h1 {
                 font-size: 25px;
             }
 
+            .page-header p {
+                font-size: 13px;
+                padding: 0 5px;
+            }
+
             .form-card {
-                padding: 23px;
+                padding: 20px 17px;
                 border-radius: 15px;
             }
 
@@ -386,17 +382,67 @@
                 height: 62px;
                 font-size: 29px;
             }
+
+            .section-title {
+                font-size: 16px;
+                margin-bottom: 18px;
+            }
+
+            .form-group {
+                margin-bottom: 17px;
+            }
+
+            input,
+            select {
+                padding: 13px 11px;
+                font-size: 14px;
+            }
+
+            .blood-box,
+            .location-box,
+            .availability-box {
+                padding: 12px;
+            }
+
+            .availability-card {
+                padding: 16px;
+            }
+
+            .submit-btn,
+            .availability-btn,
+            .location-btn {
+                padding: 14px 10px;
+                font-size: 14px;
+            }
+
+            footer {
+                margin-top: 35px;
+                padding: 20px 12px;
+            }
         }
 
-    </style>
+        @media (max-width: 360px) {
+            .logo {
+                font-size: 18px;
+            }
 
+            .back-btn {
+                padding: 8px 9px;
+                font-size: 11px;
+            }
+
+            .form-card {
+                padding: 17px 13px;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
 
-
 <body>
-
-
-    <!-- ================= NAVBAR ================= -->
 
     <nav class="navbar">
 
@@ -413,9 +459,6 @@
 
     </nav>
 
-
-    <!-- ================= MAIN ================= -->
-
     <div class="container">
 
         <div class="page-header">
@@ -431,7 +474,6 @@
             </p>
 
         </div>
-
 
         <div class="form-card">
 
@@ -450,9 +492,6 @@
                 </div>
 
             {% endif %}
-
-
-            <!-- ================= AVAILABILITY MANAGEMENT ================= -->
 
             {% if donor %}
 
@@ -480,7 +519,6 @@
                         </span>
 
                     {% endif %}
-
 
                     <form
                         method="POST"
@@ -530,16 +568,11 @@
 
             {% endif %}
 
-
             <div class="section-title">
                 🩸 Donor Information
             </div>
 
-
             <form method="POST">
-
-
-                <!-- NAME -->
 
                 <div class="form-group">
 
@@ -556,9 +589,6 @@
                     >
 
                 </div>
-
-
-                <!-- BLOOD GROUP -->
 
                 <div class="form-group">
 
@@ -603,9 +633,6 @@
 
                 </div>
 
-
-                <!-- PHONE -->
-
                 <div class="form-group">
 
                     <label>
@@ -622,9 +649,6 @@
 
                 </div>
 
-
-                <!-- CITY -->
-
                 <div class="form-group">
 
                     <label>
@@ -640,9 +664,6 @@
                     >
 
                 </div>
-
-
-                <!-- LOCATION -->
 
                 <div class="form-group">
 
@@ -673,6 +694,7 @@
                         <p
                             id="locationStatus"
                             class="location-status"
+                            aria-live="polite"
                         >
                             Click the button to detect your current location.
                         </p>
@@ -680,9 +702,6 @@
                     </div>
 
                 </div>
-
-
-                <!-- AVAILABILITY -->
 
                 <div class="form-group">
 
@@ -721,9 +740,6 @@
 
                 </div>
 
-
-                <!-- SUBMIT -->
-
                 <button
                     type="submit"
                     class="submit-btn"
@@ -737,9 +753,7 @@
 
                 </button>
 
-
             </form>
-
 
             <div class="info-box">
                 💡 Your blood group, city and location help users
@@ -750,9 +764,6 @@
 
     </div>
 
-
-    <!-- ================= FOOTER ================= -->
-
     <footer>
 
         <p>
@@ -760,9 +771,6 @@
         </p>
 
     </footer>
-
-
-    <!-- ================= LOCATION SCRIPT ================= -->
 
     <script>
 
@@ -774,7 +782,6 @@
             const status =
                 document.getElementById("locationStatus");
 
-
             if (!navigator.geolocation) {
 
                 status.innerHTML =
@@ -783,10 +790,8 @@
                 return;
             }
 
-
             status.innerHTML =
                 "⏳ Detecting your current location...";
-
 
             navigator.geolocation.getCurrentPosition(
 
@@ -798,18 +803,15 @@
                     const longitude =
                         position.coords.longitude;
 
-
                     locationInput.value =
                         latitude.toFixed(6) +
                         ", " +
                         longitude.toFixed(6);
 
-
                     status.innerHTML =
                         "✅ Location detected successfully!";
 
                 },
-
 
                 function(error) {
 
@@ -824,7 +826,5 @@
 
     </script>
 
-
 </body>
-
 </html>

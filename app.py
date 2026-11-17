@@ -462,12 +462,15 @@ def search_donor():
         city = request.form["city"].strip()
 
         donors_list = list(
-            donors.find({
-                "blood_group": blood_group,
-                "city": city,
-                "availability": "Available"
-            })
-        )
+        donors.find({
+        "blood_group": blood_group,
+        "city": {
+            "$regex": "^" + re.escape(city) + "$",
+            "$options": "i"
+        },
+        "availability": "Available"
+        })
+    )
 
     return render_template(
         "donor_search.html",
@@ -628,6 +631,7 @@ def search_doctor():
 # ============================================================
 # HOSPITAL REGISTRATION
 # ============================================================
+
 @app.route("/hospital", methods=["GET", "POST"])
 def hospital():
 
@@ -636,12 +640,12 @@ def hospital():
 
     if request.method == "POST":
 
-        name = request.form["name"]
-        phone = request.form["phone"]
-        city = request.form["city"]
-        address = request.form["address"]
-        location = request.form["location"]
-        emergency = request.form["emergency"]
+        name = request.form["name"].strip()
+        phone = request.form["phone"].strip()
+        city = request.form["city"].strip()
+        address = request.form["address"].strip()
+        location = request.form["location"].strip()
+        emergency = request.form["emergency"].strip()
 
         hospitals.insert_one({
             "name": name,
@@ -653,9 +657,14 @@ def hospital():
             "user_id": session["user_id"]
         })
 
-        return "Hospital registration successful!"
+        return redirect(url_for("hospital", registered="1"))
 
-    return render_template("hospital.html")
+    success = request.args.get("registered") == "1"
+
+    return render_template(
+        "hospital.html",
+        success=success
+    )
 
 
 # ============================================================
@@ -674,9 +683,14 @@ def search_hospital():
         city = request.form["city"].strip()
 
         hospitals_list = list(
-            hospitals.find({"city": city})
-        )
-
+        hospitals.find({
+        "city": {
+            "$regex": "^" + re.escape(city) + "$",
+            "$options": "i"
+            }
+        })
+    )
+        
     return render_template(
         "hospital_search.html",
         hospitals=hospitals_list

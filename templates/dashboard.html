@@ -15,24 +15,30 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: #f4fafb;
             color: #20363b;
+            overflow-x: hidden;
         }
 
-        /* ================= NAVBAR ================= */
+        /* NAVBAR */
 
         .navbar {
-            height: 72px;
+            min-height: 72px;
             background: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 6%;
+            padding: 12px 6%;
             box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
             position: sticky;
             top: 0;
             z-index: 100;
+            gap: 15px;
         }
 
         .logo {
@@ -42,6 +48,7 @@
             color: #087f8c;
             font-size: 25px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .logo-icon {
@@ -54,6 +61,7 @@
             align-items: center;
             justify-content: center;
             font-size: 21px;
+            flex-shrink: 0;
         }
 
         .nav-right {
@@ -81,6 +89,7 @@
             font-weight: 600;
             transition: 0.25s;
             border: 1px solid #d7eff1;
+            white-space: nowrap;
         }
 
         .logout-btn:hover {
@@ -89,7 +98,7 @@
             transform: translateY(-1px);
         }
 
-        /* ================= HERO ================= */
+        /* HERO */
 
         .hero {
             width: 88%;
@@ -145,7 +154,9 @@
 
         .hero h1 {
             font-size: 32px;
+            line-height: 1.3;
             margin-bottom: 12px;
+            overflow-wrap: anywhere;
         }
 
         .hero p {
@@ -154,7 +165,7 @@
             color: rgba(255, 255, 255, 0.92);
         }
 
-        /* ================= MAIN CONTAINER ================= */
+        /* MAIN CONTAINER */
 
         .container {
             width: 88%;
@@ -162,7 +173,7 @@
             margin: 42px auto;
         }
 
-        /* ================= SECTION HEADER ================= */
+        /* SECTION HEADER */
 
         .section-header {
             display: flex;
@@ -180,13 +191,14 @@
         .section-header p {
             color: #74878b;
             font-size: 14px;
+            line-height: 1.5;
         }
 
-        /* ================= SERVICE CARDS ================= */
+        /* SERVICE CARDS */
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
 
@@ -198,6 +210,9 @@
             box-shadow: 0 5px 18px rgba(0, 0, 0, 0.055);
             transition: 0.25s ease;
             position: relative;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         .card:hover {
@@ -228,14 +243,16 @@
         .card h3 {
             color: #20363b;
             font-size: 18px;
+            line-height: 1.4;
         }
 
         .card p {
             color: #718286;
             font-size: 13px;
-            line-height: 1.6;
+            line-height: 1.7;
             min-height: 62px;
             margin-bottom: 20px;
+            flex-grow: 1;
         }
 
         .card-btn {
@@ -246,13 +263,15 @@
             background: #087f8c;
             color: white;
             text-decoration: none;
-            padding: 10px 16px;
+            padding: 11px 16px;
             border-radius: 9px;
             font-size: 13px;
             font-weight: 600;
             transition: 0.25s;
             border: none;
             cursor: pointer;
+            width: fit-content;
+            max-width: 100%;
         }
 
         .card-btn:hover {
@@ -269,7 +288,7 @@
             background: #dff3f4;
         }
 
-        /* ================= DOCTOR PANEL ================= */
+        /* DOCTOR PANEL */
 
         .doctor-panel {
             margin-top: 25px;
@@ -287,6 +306,7 @@
             display: flex;
             align-items: center;
             gap: 17px;
+            min-width: 0;
         }
 
         .doctor-icon {
@@ -304,16 +324,17 @@
         .doctor-panel h2 {
             color: #20363b;
             font-size: 18px;
+            line-height: 1.4;
             margin-bottom: 7px;
         }
 
         .doctor-panel p {
             color: #718286;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        /* ================= WHY MEDIVERSE ================= */
+        /* WHY MEDIVERSE */
 
         .why-section {
             margin-top: 48px;
@@ -333,11 +354,12 @@
         .why-header p {
             color: #74878b;
             font-size: 14px;
+            line-height: 1.5;
         }
 
         .info-section {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
 
@@ -371,10 +393,10 @@
         .info-box p {
             color: #718286;
             font-size: 13px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        /* ================= FOOTER ================= */
+        /* FOOTER */
 
         footer {
             margin-top: 55px;
@@ -393,96 +415,203 @@
         footer p {
             font-size: 12px;
             color: #b9cbce;
+            line-height: 1.6;
         }
 
-        /* ================= RESPONSIVE ================= */
+        /* TABLET */
 
-        @media (max-width: 950px) {
+        @media (max-width: 1050px) {
             .cards {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .info-section {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .doctor-panel {
-                align-items: flex-start;
-                flex-direction: column;
+            .hero,
+            .container {
+                width: 92%;
             }
         }
 
+        /* MOBILE */
+
         @media (max-width: 650px) {
+
             .navbar {
-                height: auto;
-                padding: 14px 5%;
+                min-height: 64px;
+                padding: 12px 4%;
+                gap: 8px;
             }
 
-            .welcome {
-                display: none;
+            .logo {
+                font-size: 20px;
+                gap: 7px;
+            }
+
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 18px;
             }
 
             .nav-right {
                 gap: 8px;
             }
 
+            .welcome {
+                display: none;
+            }
+
             .logout-btn {
-                padding: 8px 13px;
-            }
-
-            .logo {
-                font-size: 21px;
-            }
-
-            .logo-icon {
-                width: 35px;
-                height: 35px;
+                padding: 9px 13px;
+                font-size: 12px;
             }
 
             .hero {
                 width: 92%;
-                margin-top: 22px;
-                padding: 30px 25px;
+                margin-top: 20px;
+                padding: 28px 23px;
                 min-height: auto;
+                border-radius: 17px;
+            }
+
+            .hero-label {
+                font-size: 11px;
+                margin-bottom: 13px;
             }
 
             .hero h1 {
                 font-size: 25px;
+                line-height: 1.35;
             }
 
             .hero p {
-                font-size: 14px;
+                font-size: 13px;
+                line-height: 1.7;
             }
 
             .container {
                 width: 92%;
-                margin-top: 32px;
+                margin: 32px auto;
+            }
+
+            .section-header {
+                margin-bottom: 18px;
+            }
+
+            .section-header h2 {
+                font-size: 21px;
+            }
+
+            .section-header p {
+                font-size: 12px;
             }
 
             .cards {
                 grid-template-columns: 1fr;
-            }
-
-            .info-section {
-                grid-template-columns: 1fr;
-            }
-
-            .doctor-content {
-                align-items: flex-start;
-            }
-
-            .doctor-panel {
-                padding: 23px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .hero h1 {
-                font-size: 22px;
+                gap: 15px;
             }
 
             .card {
                 padding: 21px;
+                border-radius: 15px;
+            }
+
+            .card-top {
+                margin-bottom: 13px;
+            }
+
+            .card h3 {
+                font-size: 17px;
+            }
+
+            .card p {
+                min-height: auto;
+                margin-bottom: 16px;
+                font-size: 13px;
+            }
+
+            .card-btn {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .doctor-panel {
+                padding: 21px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .doctor-content {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .doctor-panel h2 {
+                font-size: 16px;
+            }
+
+            .doctor-panel p {
+                font-size: 12px;
+            }
+
+            .why-section {
+                margin-top: 38px;
+            }
+
+            .why-header h2 {
+                font-size: 22px;
+            }
+
+            .why-header p {
+                font-size: 12px;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .info-box {
+                padding: 23px;
+            }
+
+            footer {
+                margin-top: 40px;
+                padding: 23px 15px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .logout-btn {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 24px 18px;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .card {
+                padding: 18px;
             }
 
             .doctor-content {
@@ -494,7 +623,7 @@
 
 <body>
 
-    <!-- ================= NAVBAR ================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar">
 
@@ -517,7 +646,7 @@
 
     </nav>
 
-    <!-- ================= HERO ================= -->
+    <!-- HERO -->
 
     <section class="hero">
 
@@ -541,11 +670,11 @@
 
     </section>
 
-    <!-- ================= MAIN CONTENT ================= -->
+    <!-- MAIN CONTENT -->
 
     <main class="container">
 
-        <!-- ================= SERVICES ================= -->
+        <!-- SERVICES -->
 
         <div class="section-header">
 
@@ -561,7 +690,7 @@
 
         <div class="cards">
 
-            <!-- BLOOD DONOR SEARCH: PATIENT + DOCTOR -->
+            <!-- BLOOD DONOR SEARCH -->
 
             {% if role == "patient" or role == "doctor" %}
 
@@ -585,7 +714,7 @@
 
             {% endif %}
 
-            <!-- FIND DOCTOR: PATIENT + DONOR -->
+            <!-- FIND DOCTOR -->
 
             {% if role == "patient" or role == "donor" or role == "blood_donor" %}
 
@@ -609,7 +738,7 @@
 
             {% endif %}
 
-            <!-- FIND HOSPITAL: ALL THREE ROLES -->
+            <!-- FIND HOSPITAL -->
 
             {% if role in ["patient", "doctor", "donor", "blood_donor"] %}
 
@@ -633,7 +762,7 @@
 
             {% endif %}
 
-            <!-- BOOK APPOINTMENT: PATIENT + DONOR -->
+            <!-- BOOK APPOINTMENT -->
 
             {% if role == "patient" or role == "donor" or role == "blood_donor" %}
 
@@ -657,7 +786,7 @@
 
             {% endif %}
 
-            <!-- MY APPOINTMENTS: PATIENT + DONOR -->
+            <!-- MY APPOINTMENTS -->
 
             {% if role == "patient" or role == "donor" or role == "blood_donor" %}
 
@@ -680,7 +809,7 @@
 
             {% endif %}
 
-            <!-- BECOME DONOR: ALL THREE ROLES -->
+            <!-- BECOME DONOR -->
 
             {% if role in ["patient", "doctor", "donor", "blood_donor"] %}
 
@@ -704,7 +833,7 @@
 
             {% endif %}
 
-            <!-- LOCATION SERVICES: ALL THREE ROLES -->
+            <!-- LOCATION SERVICES -->
 
             {% if role in ["patient", "doctor", "donor", "blood_donor"] %}
 
@@ -728,7 +857,7 @@
 
             {% endif %}
 
-            <!-- DOCTOR REGISTRATION: DOCTOR ONLY -->
+            <!-- DOCTOR REGISTRATION -->
 
             {% if role == "doctor" %}
 
@@ -752,7 +881,7 @@
 
             {% endif %}
 
-            <!-- HOSPITAL REGISTRATION: DOCTOR ONLY -->
+            <!-- HOSPITAL REGISTRATION -->
 
             {% if role == "doctor" %}
 
@@ -778,7 +907,7 @@
 
         </div>
 
-        <!-- ================= DOCTOR APPOINTMENT PANEL ================= -->
+        <!-- DOCTOR APPOINTMENT PANEL -->
 
         {% if role == "doctor" %}
 
@@ -814,7 +943,7 @@
 
         {% endif %}
 
-        <!-- ================= WHY MEDIVERSE ================= -->
+        <!-- WHY MEDIVERSE -->
 
         <section class="why-section">
 
@@ -881,7 +1010,7 @@
 
     </main>
 
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer>
 
